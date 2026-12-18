@@ -77,6 +77,11 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+1.7 - Seasons linked game: in the cave below Sunken City, Vire put down a
+      Scent Seedling (an Ages item) instead of the Pyramid Jewel, or nothing
+      if you already had the seedling, and the game was stuck. Fixed; stuck
+      saves find the jewel back on the ledge. Default options: map markers
+      and heart pieces on the map off (no spoilers), Advance shop on.
 1.6 - Seasons first then Ages: items from Seasons broke the Ages story.
       The portal back from the past after saving the Maku Tree stayed
       closed; the companion called with his flute from the other game
@@ -142,7 +147,10 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 1.6 = Seasons puis Ages : portail du passe sous l'Arbre Mojo,
+Versions : 1.7 = Seasons en partie liee : Vire pose bien le Joyau
+Pyramide (et non une Pousse d'Odeur), sauvegardes bloquees reparees ;
+options par defaut sans revelations sur la carte, boutique Advance ;
+1.6 = Seasons puis Ages : portail du passe sous l'Arbre Mojo,
 compagnon de la flute de l'autre jeu montable, garde de l'arbre aux graines
 mystere, prix des boutiques d'Ages, credits sur l'ecran titre ; 1.5 = nom et caractere du gamin, ID et compteurs complets entre
 les jeux (199 rubis devenaient 99) ; 1.4 = arbres a graines d'Ages corriges (chiffres de la barre a la
