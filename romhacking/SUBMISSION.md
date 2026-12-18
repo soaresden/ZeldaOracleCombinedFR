@@ -59,11 +59,11 @@ Options (default in brackets):
 - Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
-- Rewards to collect marked on the map [on]
+- Rewards to collect marked on the map [off]
 - Secrets tracker in the Start menu [on]
-- Heart pieces still to collect on the map [on]
+- Heart pieces still to collect on the map [off]
 - 100% tracker in the Start menu: what is missing, with its map square [on]
-- Advance shop (GBA bonus) without the GBA's brightened colors [off]
+- Advance shop (GBA bonus) without the GBA's brightened colors [on]
 - Status bar at the bottom of the screen, like Link's Awakening [off]
 
 Also fixed from the original crossworld hack: crash at the end of the intro, used key items coming back after two changes of game, rings partly lost when changing games, seed trees in Ages drawn with status bar digits, kid's name/character and game ID not carried over, rupees and counters half copied, shop prices in Ages hidden by status bar icons, items from the other game blocking the story (past portal below the Maku Tree, companion flute, Ambi's guards).

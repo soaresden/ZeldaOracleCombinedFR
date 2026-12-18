@@ -134,6 +134,17 @@
   #status{margin-top:12px;min-height:1.5em;color:var(--mut);text-align:center}
   #status.err{color:var(--bad)} #status.done{color:var(--ok)}
 
+  .versions{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .versions li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .versions li:first-child{border-color:rgba(240,196,90,.35);background:rgba(240,196,90,.06)}
+  .versions .when{display:flex;flex-direction:column;gap:2px}
+  .versions .ver{font-weight:800;color:var(--tx);text-decoration:none}
+  .versions .ver.new{color:var(--gold)}
+  .versions a.ver:hover{text-decoration:underline}
+  .versions time{color:var(--mut);font-size:.88rem}
+  .versions p{margin:0;font-size:.94rem}
+  .versions p b{color:var(--gold)}
+  @media (max-width:640px){.versions li{grid-template-columns:1fr;gap:4px}.versions .when{flex-direction:row;gap:10px;align-items:baseline}}
   footer{color:var(--mut);font-size:.9rem;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
   footer a{color:var(--tx)}
   #lang{position:absolute;top:16px;right:16px;z-index:2;border:1px solid var(--line2);background:rgba(23,18,47,.85);color:var(--tx);border-radius:999px;padding:8px 14px;font:700 14px system-ui;cursor:pointer;min-height:40px}
@@ -165,7 +176,7 @@
         <li><i class="ico" data-icon="ages"></i>Ages <i class="ico" data-icon="seasons"></i>Seasons</li>
         <li data-en="5 languages">5 langues</li>
         <li data-en="In your browser">Dans ton navigateur</li>
-        <li><a href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.6" data-en="New: 100% tracker, heart pieces on the map, separate games">Nouveau : suivi 100 %, quarts de cœur sur la carte, jeux séparés</a></li>
+        <li><a href="#versions" data-en="Updated Dec 18, 2026: what's new">Mis à jour le 18 déc. 2026 : nouveautés</a></li>
       </ul>
     </div>
   </header>
@@ -215,6 +226,21 @@
 
   <button class="go" id="go" disabled data-en="Generate the ROM">Générer la ROM</button>
   <div id="status"></div>
+
+  <section id="versions">
+    <h2 class="serif" data-en="Version history">Historique des versions</h2>
+    <p data-en="Compare with the date you made your ROM: if a line is more recent, make it again here with the same options. Your saves keep working (keep the .sav/.srm file next to the new ROM, with the same name).">Compare avec la date où tu as fabriqué ta ROM : si une ligne est plus récente, refais-la ici avec les mêmes options. Tes sauvegardes restent valables (garde le fichier .sav/.srm à côté de la nouvelle ROM, avec le même nom).</p>
+    <ol class="versions">
+      <li><div class="when"><span class="ver new" data-en="Page">Page</span><time datetime="2026-12-18" data-en="Dec 18, 2026">18 déc. 2026</time></div><p data-en="Seasons linked game: Vire now puts down the &lt;b&gt;Pyramid Jewel&lt;/b&gt; in the cave below Sunken City (he put down a Scent Seedling, or nothing, and the game was stuck). Stuck saves find it back on the ledge. Default options: the map no longer gives anything away (rewards and heart pieces unticked), Advance shop ticked.">Seasons en partie liée : Vire pose bien le <b>Joyau Pyramide</b> dans la grotte sous Sunken City (il posait une Pousse d'Odeur, ou rien, et la partie était bloquée). Les sauvegardes bloquées le retrouvent sur la corniche. Options par défaut : la carte ne dévoile plus rien (récompenses et quarts de cœur décochés), boutique Advance cochée.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.6">v1.6</a><time datetime="2026-11-16" data-en="Nov 16, 2026">16 nov. 2026</time></div><p data-en="Seasons finished before Ages: items from Seasons blocked the Ages story (past portal below the Maku Tree, companion called with the other game&#x27;s flute, mystery seed tree guard). Ages shop prices hidden by the status bar: fixed. Credits on the title screen.">Seasons fini avant Ages : les objets de Seasons bloquaient l'histoire d'Ages (portail du passé sous l'Arbre Mojo, compagnon appelé à la flûte de l'autre jeu, garde de l'arbre aux graines mystère). Prix des boutiques d'Ages cachés par la barre : corrigé. Crédits sur l'écran titre.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.5">v1.5</a><time datetime="2026-10-23" data-en="Oct 23, 2026">23 oct. 2026</time></div><p data-en="The kid&#x27;s name and character and the game ID follow from one game to the other. Rupees and counters were half copied (199 rupees became 99): fixed.">Nom et caractère du gamin et ID du jeu suivent d'un jeu à l'autre. Rubis et compteurs copiés à moitié (199 rubis devenaient 99) : corrigé.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.4">v1.4</a><time datetime="2026-10-22" data-en="Oct 22, 2026">22 oct. 2026</time></div><p data-en="Ages seed trees drawn with status bar digits: fixed.">Arbres à graines d'Ages dessinés avec les chiffres de la barre : corrigé.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.3">v1.3</a><time datetime="2026-10-22" data-en="Oct 22, 2026">22 oct. 2026</time></div><p data-en="New options: heart pieces on the map, 100% tracker in the Start menu. All rings carry over between the games. “Separate games” mode.">Nouvelles options : quarts de cœur sur la carte, suivi 100 % dans le menu Start. Toutes les bagues passent d'un jeu à l'autre. Mode « jeux séparés ».</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.2">v1.2</a><time datetime="2026-10-21" data-en="Oct 21, 2026">21 oct. 2026</time></div><p data-en="The Ages dungeon map changed the first inventory item (shovel turned into a feather): fixed.">La carte de donjon d'Ages modifiait le 1er objet de l'inventaire (pelle devenue plume) : corrigé.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.1">v1.1</a><time datetime="2026-10-21" data-en="Oct 21, 2026">21 oct. 2026</time></div><p data-en="Level items at level 0 shown as another item (feather as a slingshot): fixed.">Objet à niveaux de niveau 0 affiché comme un autre objet (plume en lance-pierres) : corrigé.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.0">v1.0</a><time datetime="2026-10-16" data-en="Oct 16, 2026">16 oct. 2026</time></div><p data-en="First release.">Première version.</p></li>
+    </ol>
+  </section>
 
   <footer>
     <p data-en="Based on the &lt;i&gt;crossworld&lt;/i&gt; hack of &lt;a href=&quot;https://github.com/Stewmath/oracles-disasm&quot;&gt;oracles-disasm&lt;/a&gt;. No ROM is distributed. Sources and details: &lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR&quot;&gt;ZeldaOracleCombinedFR&lt;/a&gt;.">D'après le hack <i>crossworld</i> d'<a href="https://github.com/Stewmath/oracles-disasm">oracles-disasm</a>. Aucune ROM n'est distribuée. Sources et détails : <a href="https://github.com/soaresden/ZeldaOracleCombinedFR">ZeldaOracleCombinedFR</a>.</p>

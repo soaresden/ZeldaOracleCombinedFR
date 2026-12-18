@@ -64,14 +64,14 @@ OPTIONS (web page checkboxes, default in brackets)
 - Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
-- Rewards to collect marked on the map [on]
+- Rewards to collect marked on the map [off]
 - Secrets tracker in the Start menu (3rd page, A on the hourglass / season
   emblem) [on]
-- Heart pieces still to collect blinking on the overworld map [on]
+- Heart pieces still to collect blinking on the overworld map [off]
 - 100% tracker in the Start menu (3rd page, A on the heart pieces): heart
   pieces, containers, essences, rings, trading sequence, secrets; A on a row
   lists what is missing with its map square [on]
-- Advance shop (GBA bonus) without the GBA's brightened colors [off]
+- Advance shop (GBA bonus) without the GBA's brightened colors [on]
 - Status bar at the bottom of the screen, like Link's Awakening [off]
 
 

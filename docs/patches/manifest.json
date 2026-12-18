@@ -15,27 +15,27 @@
     "en": {
       "file": "patches/en.bps",
       "size": 356176,
-      "targetCrc32": "7604e242"
+      "targetCrc32": "a469d4b9"
     },
     "fr": {
       "file": "patches/fr.bps",
       "size": 397802,
-      "targetCrc32": "27111bbf"
+      "targetCrc32": "5f2d1d63"
     },
     "de": {
       "file": "patches/de.bps",
       "size": 584848,
-      "targetCrc32": "37e1e801"
+      "targetCrc32": "e4ed6540"
     },
     "it": {
       "file": "patches/it.bps",
       "size": 539193,
-      "targetCrc32": "82bc1168"
+      "targetCrc32": "fa8017b4"
     },
     "es": {
       "file": "patches/es.bps",
       "size": 436823,
-      "targetCrc32": "fa25ab12"
+      "targetCrc32": "8219adce"
     }
   }
 }
