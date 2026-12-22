@@ -77,6 +77,12 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+1.8 - With automatic secrets on (the default), Farore froze the game
+      whenever she was given a return secret, in both games: fixed. The seed
+      satchel upgrades of the two games added up past level 3, and talking
+      to Tingle then locked the game: capped at 3, saves already past it are
+      repaired when loaded. With more than 16 hearts, the low-health beep
+      rang at full health: fixed.
 1.7 - Seasons linked game: in the cave below Sunken City, Vire put down a
       Scent Seedling (an Ages item) instead of the Pyramid Jewel, or nothing
       if you already had the seedling, and the game was stuck. Fixed; stuck
@@ -147,7 +153,10 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 1.7 = Seasons en partie liee : Vire pose bien le Joyau
+Versions : 1.8 = gel du jeu chez Farore a chaque secret de retour
+automatique, sacoche a graines plafonnee au niveau 3 (Tingle figeait le jeu,
+sauvegardes reparees), bip de vie faible au-dela de 16 coeurs ;
+1.7 = Seasons en partie liee : Vire pose bien le Joyau
 Pyramide (et non une Pousse d'Odeur), sauvegardes bloquees reparees ;
 options par defaut sans revelations sur la carte, boutique Advance ;
 1.6 = Seasons puis Ages : portail du passe sous l'Arbre Mojo,
