@@ -9,8 +9,8 @@
       "default": true,
       "fr": "Écran titre combiné Ages + Seasons",
       "en": "Combined Ages + Seasons title screen",
-      "frDesc": "Sinon, écran titre d'origine d'Oracle of Ages.",
-      "enDesc": "Otherwise, the original Oracle of Ages title screen.",
+      "frDesc": "Dessin de pixelarchivist. Sinon, écran titre d'origine d'Oracle of Ages.",
+      "enDesc": "Drawn by pixelarchivist. Otherwise, the original Oracle of Ages title screen.",
       "preview": {
         "on": "title_combined_on.png",
         "off": "title_combined_off.png"
@@ -22,8 +22,8 @@
       "default": true,
       "fr": "Raccourci carte vers Vasu",
       "en": "Map shortcut to Vasu",
-      "frDesc": "Sur la carte, A sur la case de Vasu propose d'aller dans sa boutique (porte vers l'autre jeu).",
-      "enDesc": "On the map, A on Vasu's square offers to warp to his shop (door to the other game).",
+      "frDesc": "Sur la carte, A sur la case de Vasu propose d'aller dans sa boutique (bagues, et porte vers l'autre jeu si elle est chez lui).",
+      "enDesc": "On the map, A on Vasu's square offers to warp to his shop (rings, and the door to the other game if it is there).",
       "preview": {
         "on": "vasu_shortcut_on_{lang}.png",
         "off": "vasu_shortcut_off_{lang}.png"
@@ -33,13 +33,26 @@
       "id": "door_icons",
       "offset": "0x3ff2",
       "default": true,
-      "fr": "Icônes au-dessus des portes de Vasu",
-      "en": "Icons above Vasu's doors",
-      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) dans la boutique de Vasu.",
-      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) in Vasu's shop.",
+      "fr": "Icônes devant les portes entre les jeux",
+      "en": "Icons in front of the doors between the games",
+      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
+      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
       "preview": {
         "on": "door_icons_on.png",
         "off": "door_icons_off.png"
+      }
+    },
+    {
+      "id": "doors_place",
+      "offset": "0x3ffc",
+      "default": false,
+      "fr": "Porte vers l'autre jeu dans l'Arbre Mojo",
+      "en": "Door to the other game in the Maku Tree",
+      "frDesc": "Décochée, elle est chez Vasu, ouverte dès le début. Cochée, elle est dans la bibliothèque de Farore, dans l'Arbre Mojo : il faut avancer dans chaque aventure pour l'atteindre. Dans une aventure neuve, pas de retour avant d'être arrivé chez Farore. Idée de pixelarchivist.",
+      "enDesc": "Unticked, it is in Vasu's shop, open from the start. Ticked, it is in Farore's library, inside the Maku Tree: you have to make progress in each adventure to reach it. In a new adventure, there is no way back until you get to Farore. Idea by pixelarchivist.",
+      "preview": {
+        "on": "doors_place_on.png",
+        "off": "doors_place_off.png"
       }
     },
     {

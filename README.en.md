@@ -59,7 +59,8 @@ one to Seasons (in each game, one of them leads back to town).
 | --- | --- |
 | Combined title screen | Logo, AGES and SEASONS banners on a diagonal over an orange / blue background. Otherwise, the Ages title. |
 | Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop. |
-| Icons above Vasu's doors | Hourglass above the door to Ages, sun above the door to Seasons. |
+| Door icons | Hourglass (to Ages) and sun (to Seasons) carved on the floor tile in front of the doors. |
+| Door in the Maku Tree | Off by default (door in Vasu's shop). On, the door to the other game is at Farore's, in the Maku Tree: you reach it by making progress in each adventure. |
 | Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
 | Linked game warning | The first time you leave for the other game before finishing the current adventure, the game asks for confirmation. |
 | Automatic secrets | No more copying secrets: when a character asks for the secret given in the other adventure, it is passed on automatically (Farore too). |
@@ -131,6 +132,9 @@ For a single language (here German), regenerate then build:
 ## Credits
 
 - [oracles-disasm](https://github.com/Stewmath/oracles-disasm) (Stewmath and contributors) and its crossworld hack (branch `poc/crossworld1`, Daniel Jianoran), credited on the title screen.
+- **pixelarchivist**: combined title screen, door floor tiles, status bar icons, idea of the door in the Maku Tree.
+- **999sian**: status bar at the bottom (code run after the DMA queue), 2 MiB MBC3 build.
+- **Metalaria**: compatibility with EverDrive GB X7 save states.
 - Nintendo's official translations, taken from the European ROMs.
 - [zoragen-wpf](https://github.com/kabili207/zoragen-wpf) (kabili207): list of the secret exchanges between the games.
 - [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/) patch: idea for the Advance shop option.

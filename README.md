@@ -61,7 +61,8 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | --- | --- |
 | Écran titre combiné | Logo, bandeaux AGES et SEASONS en diagonale sur fond orange / bleu. Sinon, titre d'Ages. |
 | Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique. |
-| Icônes des portes de Vasu | Sablier au-dessus de la porte vers Ages, soleil au-dessus de celle vers Seasons. |
+| Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
+| Porte dans l'Arbre Mojo | Décochée par défaut (porte chez Vasu). Cochée, la porte vers l'autre jeu est chez Farore, dans l'Arbre Mojo : on l'atteint en avançant dans chaque aventure. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
 | Avertissement partie liée | La 1re fois qu'on part dans l'autre jeu sans avoir fini l'aventure, le jeu demande confirmation. |
 | Codes automatiques | Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi). |
@@ -133,6 +134,9 @@ Pour une seule langue (ici l'allemand), régénérer puis compiler :
 ## Crédits
 
 - [oracles-disasm](https://github.com/Stewmath/oracles-disasm) (Stewmath et contributeurs) et son hack crossworld (branche `poc/crossworld1`, Daniel Jianoran), crédité sur l'écran titre.
+- **pixelarchivist** : écran titre combiné, dalles des portes, icônes de la barre, idée de la porte dans l'Arbre Mojo.
+- **999sian** : barre d'état en bas (code exécuté après la file DMA), version MBC3 2 Mo.
+- **Metalaria** : compatibilité avec les sauvegardes instantanées de l'EverDrive GB X7.
 - Traductions officielles de Nintendo, reprises des ROMs européennes.
 - [zoragen-wpf](https://github.com/kabili207/zoragen-wpf) (kabili207) : liste des échanges de codes entre les jeux.
 - Patch [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/) : idée de l'option Boutique Advance.

@@ -1,15 +1,19 @@
-# Fabrication de `fr/title_combined.png`
+# Fabrication de l'écran titre combiné
 
-Image de l'écran titre combiné (maquette 2 : deux bandeaux décalés, fond en
-diagonale), réduite aux contraintes Game Boy Color : 4 couleurs par tuile 8×8,
-8 palettes de fond.
+Dessin de **pixelarchivist** ([issue 2](https://github.com/soaresden/ZeldaOracleCombinedFR/issues/2)),
+adapté aux contraintes de la Game Boy Color.
 
-1. `bgshot.py <rom> <nom>` : capture le titre d'une ROM US sans les sprites
-   (PyBoy, son activé) → `ages_bg.png` avec la ROM Ages US, `seas_bg.png` avec Seasons US.
-2. `compose4.py` : montage (logo d'Ages, bandeaux recalés sur la grille 8×8,
-   fond uni autour des dessins, © descendu d'une rangée) → `title_v4.png`.
-3. `fixpal.py title_v4.png title_v4f.png` : ramène à 4 couleurs les rares tuiles qui débordent.
-4. `choosepal.py title_v4f.png title_combined.png` : choisit les 8 palettes qui
-   abîment le moins l'image.
+- `pixelarchivist_title.png` : son image (160x144).
+- `pixelarchivist_bg.png` : la même sans ce qui est fait en sprites (graine de
+  droite, tige, PRESS START, bouts du bandeau).
+- `make_title.py` : ajoute nos crédits, écrit `fr/title_combined.png` (le fond),
+  les sprites, leur liste et leurs palettes.
+- `fit_palettes.py` : ramène le fond à 8 palettes de 4 couleurs (appelé par
+  `make_title.py`).
 
-Ensuite `python fr/import_title.py` convertit l'image pour le jeu.
+```
+python fr/title_src/make_title.py [aperçu.png]
+python fr/import_title.py
+```
+
+L'ancien titre (deux bandeaux en diagonale) est dans l'historique git.

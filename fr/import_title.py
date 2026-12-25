@@ -64,7 +64,7 @@ def main():
         # au-delà de 256, banque 1 de la VRAM en $9000
         tilemap[ty * MAP_W + tx] = (n + 0x80) & 0xff if n < 256 else n - 256
         attrs[ty * MAP_W + tx] = p | (0x08 if n >= 256 else 0)
-    assert len(tile_data) <= 384, '%d tuiles (384 maximum)' % len(tile_data)
+    assert len(tile_data) <= 288, '%d tuiles (288 maximum)' % len(tile_data)
 
     def write(name, data):
         with open(os.path.join(GFX_DIR, name), 'wb') as f:
@@ -74,7 +74,7 @@ def main():
         return data + bytes(128 * 16 - len(data))
     write('gfx_titlecombo_1.bin', chunk(0, 128))
     write('gfx_titlecombo_2.bin', chunk(128, 256))
-    write('gfx_titlecombo_3.bin', chunk(256, 384))
+    write('gfx_titlecombo_3.bin', chunk(256, 384)[:32 * 16])
     write('map_titlecombo.bin', bytes(tilemap))
     write('flg_titlecombo.bin', bytes(attrs))
 
@@ -87,7 +87,7 @@ def main():
             lines.append('\tm_RGB16 $%02x $%02x $%02x' % (r >> 3, g >> 3, b >> 3))
         lines.append('')
     block = 'paletteData4018:\n; FR : écran titre combiné (généré par fr/import_title.py)\n' + '\n'.join(lines) + '\n'
-    src, n = re.subn(r'paletteData4018:\n.*?(?=paletteData4058:)', lambda m: block, src, flags=re.S)
+    src, n = re.subn(r'paletteData4018:\n.*?(?=paletteDataTitleComboSpr:)', lambda m: block, src, flags=re.S)
     assert n == 1
     with open(PALETTE_FILE, 'w', encoding='utf-8', newline='\n') as f:
         f.write(src)

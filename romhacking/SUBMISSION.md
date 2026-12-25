@@ -3,8 +3,8 @@
 Formulaire : https://www.romhacking.net/hacks/addentrypage/ (Submissions → Submit Files).
 Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 
-- zip : `out/release/ZeldaOraclesCombined-v1.8.zip` (5 patchs BPS, `readme.txt`,
-  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 1.8 --no-shots`
+- zip : `out/release/ZeldaOraclesCombined-v1.9.zip` (5 patchs BPS, `readme.txt`,
+  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 1.9 --no-shots`
 - captures 160×144 : `docs/screenshots/`, en ligne sur GitHub Pages (URLs ci-dessous,
   à coller directement : la Scratchpad n'est pas nécessaire)
 
@@ -17,9 +17,9 @@ Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 | Platform | `Game Boy` (la GBC est rangée sous Game Boy sur le site) |
 | Game | `Legend of Zelda, The: Oracle of Ages` (une seule fiche jeu possible ; Seasons est cité dans la description) |
 | Author | `soaresden` |
-| Version | `1.8` |
+| Version | `1.9` |
 | Release Date | la date d'envoi |
-| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.8/ZeldaOraclesCombined-v1.8.zip` |
+| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.9/ZeldaOraclesCombined-v1.9.zip` |
 
 ## Media
 
@@ -57,6 +57,7 @@ Options (default in brackets):
 - Map shortcut to Vasu [on]
 - Icons above Vasu's doors (hourglass = Ages, sun = Seasons) [on]
 - Current game icon in the status bar [on]
+- Door to the other game in the Maku Tree instead of Vasu's shop [off]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
 - Rewards to collect marked on the map [off]
@@ -71,6 +72,7 @@ Also fixed from the original crossworld hack: crash at the end of the intro, use
 The BPS patches apply to BOTH European ROMs joined end to end (Ages first): see readme.txt (join_roms.bat / join_roms.sh included). A ROM made from the patches has the default options; use the web page to change them.
 
 Version history:
+1.9 - New title screen, floor tiles for the doors and status bar icons drawn by pixelarchivist. New option: the door to the other game can be in the Maku Tree, at Farore's, reached by making progress in each game, instead of Vasu's shop. Seasons dungeon 2: Facade froze the game (also characters in the Seasons ending): fixed. A long note could hang in the file menus: fixed. Beyond 20 hearts the status bar overwrote the color palettes: fixed, it shows 16 hearts at most. Status bar at the bottom: graphics no longer break when equipping an item (999sian). The game no longer hangs after using EverDrive GB X7 save states (Metalaria). Secret entry screen: B closes it when there is nothing left to erase. Existing saves keep working.
 1.8 - With automatic secrets on (the default), Farore froze the game whenever she was given a return secret, in both games: fixed. The seed satchel upgrades of the two games added up past level 3, and talking to Tingle then locked the game: the level is now capped at 3, and saves already past it are repaired when loaded. With more than 16 hearts, the low-health beep rang at full health: fixed. Existing saves keep working.
 1.7 - Seasons linked game: in the cave below Sunken City, Vire put down a Scent Seedling (an Ages item) instead of the Pyramid Jewel, or nothing if you already had the seedling from Ages, and the game was stuck. Fixed, and stuck saves find the jewel back on the ledge. Default options: map markers and heart pieces on the map off (no spoilers), Advance shop on. The web page shows a dated version history.
 1.6 - Playing Seasons first then Ages: items carried over from Seasons broke the Ages story, as Ages uses some of them as story markers. The portal back from the past after saving the Maku Tree stayed closed (it opened "until you get the seed satchel"); the companion called with his flute from the other game couldn't be ridden; after Ambi's guard took the mystery seeds at the palace, the soldier at the mystery seed tree still took Link to the palace, leaving menu and items disabled. All fixed, in both games for the companion. In Ages shops, status bar icons hid the prices (the strange flute showed 000 rupees): fixed. The title screen now credits the original crossworld mod (Daniel Jianoran). Existing saves keep working.
@@ -114,5 +116,5 @@ SHA-1: B353C8B7EE2A597B4DAC207B02DCABC6BFB8C7C6
 ## Lien de téléchargement
 
 Le formulaire demande un lien, pas un fichier. Le plus propre : une release
-GitHub `v1.8` du dépôt avec le zip en pièce jointe :
-`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.8/ZeldaOraclesCombined-v1.8.zip`
+GitHub `v1.9` du dépôt avec le zip en pièce jointe :
+`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.9/ZeldaOraclesCombined-v1.9.zip`

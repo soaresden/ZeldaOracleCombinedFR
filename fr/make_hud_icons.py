@@ -1,13 +1,14 @@
-"""Icônes des jeux : sablier = Ages, soleil = Seasons. Couleurs (palette de la
+"""Icônes des jeux : sablier = Ages, soleil = Seasons. Dessins de
+pixelarchivist (issue 2 de ZeldaOracleCombinedFR). Couleurs (palette de la
 barre) : 0 = blanc, 1 = rouge, 2 = fond, 3 = noir.
 
 - gfx/ages|seasons/gfx_fr_hud_icon.bin : l'icône du jeu en cours, dans la barre
   d'état (option « icône de jeu »), tuile $3f.
 - gfx/common/gfx_fr_map_heart.bin : cœur 8x16 (palette 5 de la carte, rouge) qui
   marque sur la carte les quarts de cœur pas encore pris (tuiles $6c-$6d).
-- gfx/common/gfx_fr_door_icons.bin : sablier puis soleil, chacun centré sur
-  deux tuiles (16x8), au-dessus des portes de la boutique de Vasu (option
-  « icônes des portes »), tuiles $3a-$3d. Porte de gauche = Ages, droite = Seasons
+- gfx/common/gfx_fr_door_icons.bin : sablier puis soleil gravés sur la
+  dalle (16x8) devant les portes de la boutique de Vasu (option « icônes des
+  portes »), tuiles $3a-$3d. Porte de gauche = Ages, droite = Seasons
   dans les deux jeux.
 
 Usage : python fr/make_hud_icons.py
@@ -18,24 +19,49 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ICONS = {
     'ages': [          # sablier
-        '33333333',
-        '23000032',
-        '22311322',
-        '22231222',
-        '22230222',
-        '22300322',
-        '23111132',
-        '33333333',
+        '22222222',
+        '23333333',
+        '23222223',
+        '22312132',
+        '22231322',
+        '22321232',
+        '23111113',
+        '23333333',
     ],
     'seasons': [       # soleil
-        '22212222',
-        '21212122',
-        '22111222',
-        '11101112',
-        '22111222',
-        '21212122',
-        '22212222',
         '22222222',
+        '23223223',
+        '22331332',
+        '22312132',
+        '23122213',
+        '22312132',
+        '22331332',
+        '23223223',
+    ],
+}
+
+# Dalles 16x8 devant les portes de la boutique de Vasu : 0 = clair, 1 = sol, 2 = foncé
+# (palette 3 du décor de la boutique, même rôle dans les deux jeux).
+DOOR_TILES = {
+    'ages': [
+        '1111222222221111',
+        '1111211111121111',
+        '1111121001211111',
+        '1111112112111111',
+        '1111121001211111',
+        '1111210000121111',
+        '1111222222221111',
+        '1111111111111111',
+    ],
+    'seasons': [
+        '1111211221121111',
+        '1111122112211111',
+        '1111121001211111',
+        '1112210000122111',
+        '1111121001211111',
+        '1111122112211111',
+        '1111211221121111',
+        '1111111111111111',
     ],
 }
 
@@ -64,7 +90,7 @@ for game, rows in ICONS.items():
 
 door = b''
 for game in ('ages', 'seasons'):
-    wide = ['2222' + row + '2222' for row in ICONS[game]]   # icône centrée sur 16 px
+    wide = DOOR_TILES[game]
     door += to_2bpp([r[:8] for r in wide]) + to_2bpp([r[8:] for r in wide])
 write(('common', 'gfx_fr_door_icons.bin'), door)
 

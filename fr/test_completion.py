@@ -189,6 +189,7 @@ def test_game(game, problems):
         st = state(r)
         check(problems, st['mode'] == 0, '%s : B revient au résumé' % game)
 
+    r.pb.memory[0, 0x3ffa] = 1   # OPT_MAP_HEARTS, décochée par défaut depuis la v1.7
     # Carte : un cœur par quart fixe pas pris sur cette carte (mode 0)
     r.run('pb,w150')
     open_map(r)

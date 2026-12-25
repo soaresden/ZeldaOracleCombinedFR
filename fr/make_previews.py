@@ -30,6 +30,8 @@ for line in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym')):
 # pX = appuyer sur X, hX:N = maintenir X pendant N images, mADDR=V / oADDR=V = poke.
 BOOT = 'w1300,pstart,w150'
 NEW_AGES = BOOT + ',pstart,w150,pa,w60,pa,w60,pa,w20,pa,w20,pstart,w30,pa,w90,pa,w60,pa,w200' + ',pa,w50' * 30
+# Bibliothèque de Farore (5:cf), devant la porte vers l'autre jeu
+TO_FARORE = 'mcc47=85,mcc48=cf,mcc49=01,mcc4a=85,mcc4b=03,w250,md00d=58,w5'
 TO_VASU = ('oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10,pa,w90,pa,w40,pa,w300')
 MAP_ON_VASU = 'oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10,pa,w200'
 # Ages fini (FINISHEDGAME) et code de Troy commencé dans la sauvegarde Seasons
@@ -157,6 +159,9 @@ def main(langs):
         g = Game(rom(base), {'hud_game_icon': on}).run(NEW_AGES).shot('hud_game_icon_' + suffix)
         g.stop()
         g = Game(rom(base), {'door_icons': on}).run(NEW_AGES + ',' + TO_VASU).shot('door_icons_' + suffix)
+        g.stop()
+        place = TO_FARORE if on else TO_VASU
+        g = Game(rom(base), {'doors_place': on}).run(NEW_AGES + ',' + place).shot('doors_place_' + suffix)
         g.stop()
         g = Game(rom(base), {'gba_shop': on}).run(NEW_AGES + ',' + TO_GBA_SHOP).shot('gba_shop_' + suffix)
         g.stop()
