@@ -60,7 +60,9 @@ OPTIONS (web page checkboxes, default in brackets)
 --------------------------------------------------
 - Combined Ages + Seasons title screen [on]
 - Map shortcut to Vasu: A on Vasu's square warps to his shop [on]
-- Icons above Vasu's doors: hourglass = Ages, sun = Seasons [on]
+- Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
+- Door to the other game at Farore's, in the Maku Tree, instead of Vasu's
+  shop: reached by making progress in each game [off]
 - Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
@@ -77,6 +79,15 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+1.9 - Title screen, floor tiles for the doors and status bar icons drawn by
+      pixelarchivist. New option: door to the other game in the Maku Tree.
+      Seasons dungeon 2: the miniboss Facade froze (also characters in the
+      Seasons ending): fixed. Long note hanging in the file menus: fixed.
+      Beyond 20 hearts the status bar overwrote the color palettes: fixed,
+      it shows 16 hearts at most. Status bar at the bottom: graphics no
+      longer break when equipping an item (999sian). EverDrive GB X7: no
+      more hang after using save states (Metalaria). Secret entry screen: B
+      closes it when there is nothing left to erase.
 1.8 - With automatic secrets on (the default), Farore froze the game
       whenever she was given a return secret, in both games: fixed. The seed
       satchel upgrades of the two games added up past level 3, and talking
@@ -138,6 +149,9 @@ CREDITS
   https://github.com/kabili207/zoragen-wpf
 - Advance shop option: idea from the "Force GBA Enhanced Mode" patch
   https://www.romhacking.net/hacks/3580/
+- Title screen, door tiles, icons, Maku Tree door idea: pixelarchivist
+- Status bar at the bottom fix, MBC3 build: 999sian
+- EverDrive GB X7 save states: Metalaria
 - Combined version in 5 languages, options and fixes: soaresden
 
 
@@ -153,7 +167,11 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 1.8 = gel du jeu chez Farore a chaque secret de retour
+Versions : 1.9 = ecran titre, dalles et icones de pixelarchivist, porte vers
+l'autre jeu dans l'Arbre Mojo (option), Facade fige (donjon 2 de Seasons),
+longue note dans les menus, couleurs au-dela de 20 coeurs, barre en bas,
+EverDrive GB X7, B ferme l'ecran des codes ;
+1.8 = gel du jeu chez Farore a chaque secret de retour
 automatique, sacoche a graines plafonnee au niveau 3 (Tingle figeait le jeu,
 sauvegardes reparees), bip de vie faible au-dela de 16 coeurs ;
 1.7 = Seasons en partie liee : Vire pose bien le Joyau
