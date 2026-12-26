@@ -87,7 +87,7 @@ def screenshots():
     Game({'hud_bottom': True}).run(NEW_AGES + ',' + EQUIP).shot('3-status-bar-at-the-bottom')
     Game({}).run(NEW_AGES + ',' + TO_VASU).shot('4-vasu-doors-to-each-game')
     Game({}).run(NEW_AGES + ',' + TO_TRACKER).shot('5-secrets-tracker')
-    Game({}).run(NEW_AGES + ',' + MAP_REWARD).shot('6-reward-markers-on-the-map')
+    Game({'reward_markers': True}).run(NEW_AGES + ',' + MAP_REWARD).shot('6-reward-markers-on-the-map')
     Game({'gba_shop': True}).run(NEW_AGES + ',' + TO_GBA_SHOP).shot('7-advance-shop')
     os.remove(os.path.join(ROOT, 'out', 'release_tmp.gbc'))
 
