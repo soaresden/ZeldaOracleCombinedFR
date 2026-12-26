@@ -81,6 +81,11 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+2.0.1 - Ages: after the Tokays' theft on Crescent Island, choosing the
+      slingshot brought from Seasons froze the inventory if it was set on
+      a stolen seed: fixed, also for a save already in this state. If the
+      cartridge's memory gets switched off by accident, the game switches it
+      back on instead of crashing. Existing saves keep working.
 2.0 - Four choices for the door to the other game: original, Vasu, Farore,
       or both. Lost items: the ending of Seasons and the golden cave's
       boomerang game could erase or double stored items; fixed, and erased
@@ -180,7 +185,9 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.0 = porte vers l'autre jeu au choix (original, Vasu, Farore, les
+Versions : 2.0.1 = inventaire fige apres le vol des Tokays (lance-pierres regle
+sur une graine volee), memoire de la cartouche rallumee si elle se coupe ;
+2.0 = porte vers l'autre jeu au choix (original, Vasu, Farore, les
 deux), objets effaces par la fin de Seasons ou le jeu du boomerang (rendus au
 chargement), blocages : compagnon appele trop tot dans Ages, Tingle sans Ricky,
 Moosh et les fantomes, radeau de Rafton, niveau d'eau de Jabu-Jabu, graine
