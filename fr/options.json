@@ -45,15 +45,47 @@
     {
       "id": "doors_place",
       "offset": "0x3ffc",
-      "default": false,
-      "fr": "Porte vers l'autre jeu dans l'Arbre Mojo",
-      "en": "Door to the other game in the Maku Tree",
-      "frDesc": "Décochée, elle est chez Vasu, ouverte dès le début. Cochée, elle est dans la bibliothèque de Farore, dans l'Arbre Mojo : il faut avancer dans chaque aventure pour l'atteindre. Dans une aventure neuve, pas de retour avant d'être arrivé chez Farore. Idée de pixelarchivist.",
-      "enDesc": "Unticked, it is in Vasu's shop, open from the start. Ticked, it is in Farore's library, inside the Maku Tree: you have to make progress in each adventure to reach it. In a new adventure, there is no way back until you get to Farore. Idea by pixelarchivist.",
-      "preview": {
-        "on": "doors_place_on.png",
-        "off": "doors_place_off.png"
-      }
+      "default": 0,
+      "fr": "Porte vers l'autre jeu",
+      "en": "Door to the other game",
+      "frDesc": "Où se trouve la porte qui mène à l'autre aventure, dans les deux jeux. La bibliothèque de Farore est une idée de pixelarchivist.",
+      "enDesc": "Where the door leading to the other adventure is, in both games. Farore's library is pixelarchivist's idea.",
+      "choices": [
+        {
+          "value": 3,
+          "fr": "Original",
+          "en": "Original",
+          "frDesc": "Comme les jeux d'origine : on finit d'abord une aventure, puis la porte s'ouvre chez Vasu pour la partie liée. Dans la partie liée, elle est toujours ouverte.",
+          "enDesc": "Like the original games: finish one adventure first, then the door opens in Vasu's shop for the linked game. In the linked game, it is always open.",
+          "preview": "doors_place_3.png",
+          "noteFr": "Fermée tant que la première aventure n'est pas finie.",
+          "noteEn": "Closed until the first adventure is finished."
+        },
+        {
+          "value": 0,
+          "fr": "Chez Vasu",
+          "en": "Vasu's shop",
+          "frDesc": "Chez le bijoutier, ouverte dès le début : on passe d'un jeu à l'autre quand on veut.",
+          "enDesc": "In the jeweler's shop, open from the start: go from one game to the other whenever you like.",
+          "preview": "doors_place_0.png"
+        },
+        {
+          "value": 1,
+          "fr": "Chez Farore",
+          "en": "Farore's library",
+          "frDesc": "Dans l'Arbre Mojo : il faut avancer dans chaque aventure pour l'atteindre. Dans une aventure neuve, pas de retour avant d'être arrivé chez Farore.",
+          "enDesc": "Inside the Maku Tree: you have to make progress in each adventure to reach it. In a new adventure, there is no way back until you get to Farore.",
+          "preview": "doors_place_1.png"
+        },
+        {
+          "value": 2,
+          "fr": "Les deux",
+          "en": "Both",
+          "frDesc": "Une porte chez Vasu et une autre chez Farore, toutes les deux ouvertes. On revient toujours là d'où on est parti.",
+          "enDesc": "One door in Vasu's shop and another one in Farore's library, both open. You always come back where you left from.",
+          "preview": "doors_place_2.png"
+        }
+      ]
     },
     {
       "id": "hud_game_icon",

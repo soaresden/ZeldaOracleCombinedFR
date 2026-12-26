@@ -62,7 +62,7 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | Écran titre combiné | Logo, bandeaux AGES et SEASONS en diagonale sur fond orange / bleu. Sinon, titre d'Ages. |
 | Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique. |
 | Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
-| Porte dans l'Arbre Mojo | Décochée par défaut (porte chez Vasu). Cochée, la porte vers l'autre jeu est chez Farore, dans l'Arbre Mojo : on l'atteint en avançant dans chaque aventure. |
+| Porte vers l'autre jeu | Quatre choix. **Chez Vasu** (par défaut) : dans sa boutique, dès le début. **Chez Farore** : dans l'Arbre Mojo, on l'atteint en avançant dans chaque aventure. **Les deux**. **Original** : chez Vasu, mais seulement une fois l'aventure finie, ou dans la partie liée. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
 | Avertissement partie liée | La 1re fois qu'on part dans l'autre jeu sans avoir fini l'aventure, le jeu demande confirmation. |
 | Codes automatiques | Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi). |

@@ -124,6 +124,13 @@
   .soon{display:inline-block;margin-left:6px;border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--mut);font-weight:700}
   .opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ages);flex:none}
   .opt b{display:block}
+  .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 6px}
+  .choices label{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:600;font-size:.93rem;cursor:pointer}
+  .choices label:hover{border-color:var(--gold)}
+  .choices label.sel{border-color:var(--gold);background:rgba(242,116,26,.14)}
+  .choices label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+  .choices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  @media (max-width:560px){.choices{grid-template-columns:1fr 1fr}}
   .opt span{color:var(--mut);font-size:.93rem}
 
   /* Bouton */
@@ -176,7 +183,7 @@
         <li><i class="ico" data-icon="ages"></i>Ages <i class="ico" data-icon="seasons"></i>Seasons</li>
         <li data-en="5 languages">5 langues</li>
         <li data-en="In your browser">Dans ton navigateur</li>
-        <li><a href="#versions" data-en="v1.9 of Dec 26, 2026: what's new">v1.9 du 26 déc. 2026 : nouveautés</a></li>
+        <li><a href="#versions" data-en="v2.0 of Dec 26, 2026: what's new">v2.0 du 26 déc. 2026 : nouveautés</a></li>
       </ul>
     </div>
   </header>
@@ -231,7 +238,8 @@
     <h2 class="serif" data-en="Version history">Historique des versions</h2>
     <p data-en="Compare with the date you made your ROM: if a line is more recent, make it again here with the same options. Your saves keep working (keep the .sav/.srm file next to the new ROM, with the same name).">Compare avec la date où tu as fabriqué ta ROM : si une ligne est plus récente, refais-la ici avec les mêmes options. Tes sauvegardes restent valables (garde le fichier .sav/.srm à côté de la nouvelle ROM, avec le même nom).</p>
     <ol class="versions">
-      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.9">v1.9</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;New title screen, floor icons and status bar icons&lt;/b&gt; drawn by pixelarchivist. New option: door to the other game in the Maku Tree, at Farore&#x27;s, instead of Vasu&#x27;s shop. Fixed: Façade frozen in Seasons dungeon 2, long note stuck in the file menus, wrong colors beyond 20 hearts (the bar shows 16 at most), graphics broken when equipping an item with the bar at the bottom. On the secret entry screen, B closes it when there is nothing to erase. The game no longer hangs after using EverDrive GB X7 save states."><b>Nouvel écran titre, dalles et icônes</b> dessinés par pixelarchivist. Nouvelle option : porte vers l'autre jeu dans l'Arbre Mojo, chez Farore, au lieu de la boutique de Vasu. Corrigé : Façade figé dans le donjon 2 de Seasons, note qui traînait dans les menus de sauvegarde, couleurs abîmées au-delà de 20 cœurs (la barre en montre 16 au plus), graphismes abîmés en équipant un objet avec la barre en bas. Sur l'écran des codes, B ferme quand il n'y a rien à effacer. Le jeu ne se fige plus après une sauvegarde instantanée de l'EverDrive GB X7.</p></li>
+      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.0">v2.0</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Choice of where the door to the other game is&lt;/b&gt;: original, at Vasu&#x27;s, at Farore&#x27;s or both. &lt;b&gt;Lost items&lt;/b&gt;: the ending of Seasons and the golden cave&#x27;s boomerang game could erase or double stored items; fixed, and erased items come back when the save is loaded. Dead ends fixed: companion called too early in Ages with the flute from Seasons, Tingle without Ricky, Moosh and the ghosts, Gale Seed used before visiting any seed tree of that game (freeze), Rafton&#x27;s raft before the Tune of Echoes, possible freeze at Jabu-Jabu&#x27;s water level. Bomb bag: the upgrades of the two games stop at 99. A shield lost in one game can be bought again in the other."><b>Porte vers l'autre jeu au choix</b> : original, chez Vasu, chez Farore ou les deux. <b>Objets perdus</b> : la fin de Seasons et le jeu du boomerang de la caverne dorée pouvaient effacer ou doubler des objets rangés ; corrigé, et les objets effacés reviennent au chargement. Blocages corrigés : compagnon appelé trop tôt dans Ages avec la flûte de Seasons, Tingle sans Ricky, Moosh et les fantômes, graine Vent utilisée avant d'avoir vu un arbre à graines de ce jeu (gel), radeau de Rafton avant l'Air de l'Écho, gel possible au niveau d'eau de Jabu-Jabu. Sac de bombes : les améliorations des deux jeux s'arrêtent à 99. Un bouclier perdu dans un jeu se rachète dans l'autre.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.9">v1.9</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;New title screen, floor icons and status bar icons&lt;/b&gt; drawn by pixelarchivist. New option: door to the other game in the Maku Tree, at Farore&#x27;s, instead of Vasu&#x27;s shop. Fixed: Façade frozen in Seasons dungeon 2, long note stuck in the file menus, wrong colors beyond 20 hearts (the bar shows 16 at most), graphics broken when equipping an item with the bar at the bottom. On the secret entry screen, B closes it when there is nothing to erase. The game no longer hangs after using EverDrive GB X7 save states."><b>Nouvel écran titre, dalles et icônes</b> dessinés par pixelarchivist. Nouvelle option : porte vers l'autre jeu dans l'Arbre Mojo, chez Farore, au lieu de la boutique de Vasu. Corrigé : Façade figé dans le donjon 2 de Seasons, note qui traînait dans les menus de sauvegarde, couleurs abîmées au-delà de 20 cœurs (la barre en montre 16 au plus), graphismes abîmés en équipant un objet avec la barre en bas. Sur l'écran des codes, B ferme quand il n'y a rien à effacer. Le jeu ne se fige plus après une sauvegarde instantanée de l'EverDrive GB X7.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.8">v1.8</a><time datetime="2026-12-22" data-en="Dec 22, 2026">22 déc. 2026</time></div><p data-en="&lt;b&gt;Farore&lt;/b&gt;: with automatic secrets ticked, the game froze as soon as she received a return secret (both games): fixed. Seed satchel: the upgrades of the two games added up beyond level 3, and Tingle froze the game: now capped, saves already affected are repaired when loaded. Beyond 16 hearts, the low health beep no longer rings at full health."><b>Farore</b> : avec les secrets automatiques cochés, le jeu se figeait dès qu'elle recevait un secret de retour (dans les deux jeux) : corrigé. Sacoche à graines : les améliorations des deux jeux s'additionnaient au-delà du niveau 3, et Tingle figeait le jeu : niveau plafonné, les sauvegardes déjà touchées sont réparées au chargement. Au-delà de 16 cœurs, le bip de vie faible ne sonne plus à pleine vie.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.7">v1.7</a><time datetime="2026-12-18" data-en="Dec 18, 2026">18 déc. 2026</time></div><p data-en="Seasons linked game: Vire now puts down the &lt;b&gt;Pyramid Jewel&lt;/b&gt; in the cave below Sunken City (he put down a Scent Seedling, or nothing, and the game was stuck). Stuck saves find it back on the ledge. Default options: the map no longer gives anything away (rewards and heart pieces unticked), Advance shop ticked.">Seasons en partie liée : Vire pose bien le <b>Joyau Pyramide</b> dans la grotte sous Sunken City (il posait une Pousse d'Odeur, ou rien, et la partie était bloquée). Les sauvegardes bloquées le retrouvent sur la corniche. Options par défaut : la carte ne dévoile plus rien (récompenses et quarts de cœur décochés), boutique Advance cochée.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.6">v1.6</a><time datetime="2026-11-16" data-en="Nov 16, 2026">16 nov. 2026</time></div><p data-en="Seasons finished before Ages: items from Seasons blocked the Ages story (past portal below the Maku Tree, companion called with the other game&#x27;s flute, mystery seed tree guard). Ages shop prices hidden by the status bar: fixed. Credits on the title screen.">Seasons fini avant Ages : les objets de Seasons bloquaient l'histoire d'Ages (portail du passé sous l'Arbre Mojo, compagnon appelé à la flûte de l'autre jeu, garde de l'arbre aux graines mystère). Prix des boutiques d'Ages cachés par la barre : corrigé. Crédits sur l'écran titre.</p></li>
@@ -370,6 +378,16 @@
     return options.options.filter(function (o) { return !hudOnly() || o.hudOffset; });
   }
   function optOffset(o) { return parseInt(hudOnly() ? o.hudOffset : o.offset, 16); }
+  // Réglage à plusieurs choix (« choices ») : la valeur est un nombre, pas une case
+  function choiceOf(o, value) {
+    if (value === true || value === false) value = value ? 1 : 0;   // ancienne case à cocher (v1.8, v1.9)
+    return o.choices.filter(function (c) { return c.value === value; })[0] ||
+           o.choices.filter(function (c) { return c.value === optDefault(o); })[0];
+  }
+  function optValue(o) {
+    if (o.choices) return +document.querySelector('#options input[name=opt-' + o.id + ']:checked').value;
+    return document.querySelector('#options input[data-id=' + o.id + ']').checked;
+  }
   function optDefault(o) { return hudOnly() && 'hudDefault' in o ? o.hudDefault : o['default']; }
   function setMode(mode) {
     document.querySelectorAll('input[name=mode]').forEach(function (i) {
@@ -406,10 +424,19 @@
     modeOptions().forEach(function (o) {
       var available = o.available !== false;
       var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
-      var div = document.createElement('label');
+      var div = document.createElement(o.choices ? 'div' : 'label');
       div.className = 'opt' + (available ? '' : ' na');
       div.dataset.id = o.id;
-      div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
+      if (o.choices) {
+        var cur = choiceOf(o, on);
+        div.setAttribute('role', 'radiogroup');
+        div.setAttribute('aria-label', SBT(o.fr, o.en));
+        div.innerHTML = '<div style="flex:1;min-width:0"><b>' + SBT(o.fr, o.en) + '</b><span>' + SBT(o.frDesc, o.enDesc) + '</span><div class="choices">' +
+          o.choices.map(function (c) {
+            return '<label' + (c === cur ? ' class="sel"' : '') + '><input type="radio" name="opt-' + o.id + '" data-id="' + o.id + '" value="' + c.value + '"' +
+              (c === cur ? ' checked' : '') + '>' + SBT(c.fr, c.en) + '</label>';
+          }).join('') + '</div><span class="choice-desc">' + SBT(cur.frDesc, cur.enDesc) + '</span></div>';
+      } else div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
         '<div><b>' + SBT(o.fr, o.en) + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b><span>' +
         (hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + '</span></div>';
       div.addEventListener('mouseenter', function () { showPreview(o.id); });
@@ -418,7 +445,13 @@
     });
     $('options').onchange = function (e) {
       var s = {};
-      document.querySelectorAll('#options input').forEach(function (i) { s[i.dataset.id] = i.checked; });
+      modeOptions().forEach(function (o) {
+        s[o.id] = optValue(o);
+        if (!o.choices) return;
+        var box = document.querySelector('#options .opt[data-id=' + o.id + ']'), c = choiceOf(o, s[o.id]);
+        box.querySelectorAll('.choices label').forEach(function (l) { l.classList.toggle('sel', l.firstChild.checked); });
+        box.querySelector('.choice-desc').textContent = SBT(c.frDesc, c.enDesc);
+      });
       store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, JSON.stringify(s));
       if (e.target.dataset.id) showPreview(e.target.dataset.id);
     };
@@ -430,10 +463,21 @@
   var currentPreview = null;
   function showPreview(id) {
     var o = options.options.filter(function (x) { return x.id === id; })[0];
-    if (!o || !o.preview) return;
+    if (!o || !(o.preview || o.choices)) return;
     currentPreview = id;
     document.querySelectorAll('#options .opt').forEach(function (d) { d.classList.toggle('cur', d.dataset.id === id); });
-    var on = document.querySelector('#options input[data-id=' + id + ']').checked;
+    if (o.choices) {
+      var c = choiceOf(o, optValue(o));
+      $('pv-img').src = 'previews/' + c.preview;
+      $('pv-img').alt = $('pv-title').textContent = SBT(o.fr, o.en);
+      $('pv-note').textContent = c.noteFr ? SBT(c.noteFr, c.noteEn) : '';
+      $('pv-note').style.display = c.noteFr ? 'block' : 'none';
+      $('pv-screen').classList.remove('dim');
+      $('pv-state').textContent = SBT(c.fr, c.en);
+      $('pv-state').className = 'badge on';
+      return;
+    }
+    var on = optValue(o);
     var lang = (document.querySelector('input[name=lang]:checked') || {}).value || 'fr';
     var file = (on ? o.preview.on : o.preview.off) || o.preview.off;
     $('pv-img').src = 'previews/' + file.replace('{lang}', lang);
@@ -451,9 +495,8 @@
   function writeOptions(rom, signature, signatureOffset) {
     var sig = parseInt(signatureOffset, 16);
     if (String.fromCharCode.apply(null, rom.subarray(sig, sig + 8)) !== signature) throw new Error('signature');
-    document.querySelectorAll('#options input').forEach(function (i) {
-      var o = options.options.filter(function (x) { return x.id === i.dataset.id; })[0];
-      if (o.available !== false) rom[optOffset(o)] = i.checked ? 1 : 0;
+    modeOptions().forEach(function (o) {
+      if (o.available !== false) rom[optOffset(o)] = Number(optValue(o));
     });
     var sum = 0;
     for (var k = 0; k < rom.length; k++) if (k !== 0x14e && k !== 0x14f) sum = (sum + rom[k]) & 0xffff;

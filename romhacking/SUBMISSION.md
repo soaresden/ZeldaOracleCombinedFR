@@ -3,8 +3,8 @@
 Formulaire : https://www.romhacking.net/hacks/addentrypage/ (Submissions → Submit Files).
 Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 
-- zip : `out/release/ZeldaOraclesCombined-v1.9.zip` (5 patchs BPS, `readme.txt`,
-  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 1.9 --no-shots`
+- zip : `out/release/ZeldaOraclesCombined-v2.0.zip` (5 patchs BPS, `readme.txt`,
+  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 2.0 --no-shots`
 - captures 160×144 : `docs/screenshots/`, en ligne sur GitHub Pages (URLs ci-dessous,
   à coller directement : la Scratchpad n'est pas nécessaire)
 
@@ -17,9 +17,9 @@ Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 | Platform | `Game Boy` (la GBC est rangée sous Game Boy sur le site) |
 | Game | `Legend of Zelda, The: Oracle of Ages` (une seule fiche jeu possible ; Seasons est cité dans la description) |
 | Author | `soaresden` |
-| Version | `1.9` |
+| Version | `2.0` |
 | Release Date | la date d'envoi |
-| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.9/ZeldaOraclesCombined-v1.9.zip` |
+| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.0/ZeldaOraclesCombined-v2.0.zip` |
 
 ## Media
 
@@ -57,7 +57,7 @@ Options (default in brackets):
 - Map shortcut to Vasu [on]
 - Icons above Vasu's doors (hourglass = Ages, sun = Seasons) [on]
 - Current game icon in the status bar [on]
-- Door to the other game in the Maku Tree instead of Vasu's shop [off]
+- Where the door to the other game is: original (Vasu's shop, once the game is finished or linked), Vasu's shop from the start, Farore's in the Maku Tree, or both [Vasu's shop]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
 - Rewards to collect marked on the map [off]
@@ -72,6 +72,7 @@ Also fixed from the original crossworld hack: crash at the end of the intro, use
 The BPS patches apply to BOTH European ROMs joined end to end (Ages first): see readme.txt (join_roms.bat / join_roms.sh included). A ROM made from the patches has the default options; use the web page to change them.
 
 Version history:
+2.0 - Four choices for the door to the other game: original, Vasu's shop, Farore's in the Maku Tree, or both. Lost items: the ending of Seasons and the golden cave's boomerang game could erase or double stored items; fixed, and erased items come back when the save is loaded. Dead ends fixed: companion called too early in Ages with the flute from Seasons (Impa and Maku Tree scenes), Tingle without Ricky, Moosh and the ghosts when coming with another companion, Rafton's raft before the Tune of Echoes (no way back from Crescent Island), possible freeze at Jabu-Jabu's water level, freeze when using a Gale Seed before visiting any seed tree of that game, no companion at all in a Seasons linked game started very early. Bomb bag: the upgrades of the two games stop at 99, and the fairy no longer reduces it. A shield lost in one game can be bought again in the other. Existing saves keep working.
 1.9 - New title screen, floor tiles for the doors and status bar icons drawn by pixelarchivist. New option: the door to the other game can be in the Maku Tree, at Farore's, reached by making progress in each game, instead of Vasu's shop. Seasons dungeon 2: Facade froze the game (also characters in the Seasons ending): fixed. A long note could hang in the file menus: fixed. Beyond 20 hearts the status bar overwrote the color palettes: fixed, it shows 16 hearts at most. Status bar at the bottom: graphics no longer break when equipping an item (999sian). The game no longer hangs after using EverDrive GB X7 save states (Metalaria). Secret entry screen: B closes it when there is nothing left to erase. Existing saves keep working.
 1.8 - With automatic secrets on (the default), Farore froze the game whenever she was given a return secret, in both games: fixed. The seed satchel upgrades of the two games added up past level 3, and talking to Tingle then locked the game: the level is now capped at 3, and saves already past it are repaired when loaded. With more than 16 hearts, the low-health beep rang at full health: fixed. Existing saves keep working.
 1.7 - Seasons linked game: in the cave below Sunken City, Vire put down a Scent Seedling (an Ages item) instead of the Pyramid Jewel, or nothing if you already had the seedling from Ages, and the game was stuck. Fixed, and stuck saves find the jewel back on the ledge. Default options: map markers and heart pieces on the map off (no spoilers), Advance shop on. The web page shows a dated version history.
@@ -116,5 +117,5 @@ SHA-1: B353C8B7EE2A597B4DAC207B02DCABC6BFB8C7C6
 ## Lien de téléchargement
 
 Le formulaire demande un lien, pas un fichier. Le plus propre : une release
-GitHub `v1.9` du dépôt avec le zip en pièce jointe :
-`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v1.9/ZeldaOraclesCombined-v1.9.zip`
+GitHub `v2.0` du dépôt avec le zip en pièce jointe :
+`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.0/ZeldaOraclesCombined-v2.0.zip`

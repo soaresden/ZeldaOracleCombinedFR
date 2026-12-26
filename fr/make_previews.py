@@ -59,7 +59,7 @@ class Game:
     def __init__(self, rom_path, opts):
         rom = bytearray(open(rom_path, 'rb').read())
         for opt, on in opts.items():
-            rom[OPTIONS[opt]] = 1 if on else 0
+            rom[OPTIONS[opt]] = int(on)
         tmp = os.path.join(ROOT, 'out', 'preview_tmp.gbc')
         open(tmp, 'wb').write(rom)
         self.pb = PyBoy(tmp, window='null', cgb=True, sound_emulated=True, sound_volume=0)
@@ -160,9 +160,6 @@ def main(langs):
         g.stop()
         g = Game(rom(base), {'door_icons': on}).run(NEW_AGES + ',' + TO_VASU).shot('door_icons_' + suffix)
         g.stop()
-        place = TO_FARORE if on else TO_VASU
-        g = Game(rom(base), {'doors_place': on}).run(NEW_AGES + ',' + place).shot('doors_place_' + suffix)
-        g.stop()
         g = Game(rom(base), {'gba_shop': on}).run(NEW_AGES + ',' + TO_GBA_SHOP).shot('gba_shop_' + suffix)
         g.stop()
         g = Game(rom(base), {'hud_bottom': on}).run(NEW_AGES + ',' + EQUIP).shot('hud_bottom_' + suffix)
@@ -171,6 +168,16 @@ def main(langs):
         g.stop()
         g = Game(rom(base), {'map_hearts': on}).run(NEW_AGES + ',' + MAP_HEARTS).wait_blink()
         g.shot('map_hearts_' + suffix).stop()
+    # Porte vers l'autre jeu : une image par choix (3 = comme à l'origine, fermée au début)
+    for n, place in ((0, TO_VASU), (1, TO_FARORE), (3, TO_VASU)):
+        Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()
+    # les deux : les deux salles, coupées en diagonale
+    ims = [Image.open(os.path.join(OUT, 'doors_place_%d.png' % n)).convert('RGB') for n in (0, 1)]
+    w, h = ims[0].size
+    mask = Image.new('1', (w, h))
+    mask.putdata([x * h + y * w > w * h for y in range(h) for x in range(w)])
+    ims[0].paste(ims[1], (0, 0), mask)
+    ims[0].save(os.path.join(OUT, 'doors_place_2.png'), optimize=True)
 
     # Écrans avec du texte : dans chaque langue
     for lang in langs:

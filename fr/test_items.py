@@ -35,6 +35,7 @@ NEW_GAME = {
     'ages': BOOT + ',pa,w60,pa,w60,pa,w20,pa,w20,pstart,w30,pa,w90,pa,w60,pa,w200' + ',pa,w50' * 30,
     'seasons': BOOT + ',pa,w60,pdown,w20,pa,w60,pa,w20,pa,w20,pstart,w30,pa,w90,pa,w60,pa,w200' + ',pa,w50' * 40,
 }
+LOAD_GAME = BOOT + ',pa,w60,pa,w60,pa,w300'
 OTHER = {'ages': 'seasons', 'seasons': 'ages'}
 SWAP_VALUE = {'ages': 0x03, 'seasons': 0x02}   # wSwapGame : SRAMBANK_SEASONS / SRAMBANK_AGES
 BANK_BASE = {'ages': 0, 'seasons': 0x100}      # Seasons : banques $100-$1ff de la ROM combinée
@@ -56,7 +57,7 @@ for _line in open(os.path.join(DIS, 'constants', 'treasure.s')):
 
 def load_syms(game):
     syms = {}
-    for line in open(os.path.join(DIS, game + '.sym')):
+    for line in open(os.path.join(os.environ.get('ZOC_SYMS', DIS), game + '.sym')):   # ZOC_SYMS : symboles d'une autre version
         m = re.match(r'([0-9a-f]{2}):([0-9a-f]{4}) (\S+)', line)
         if m:
             # Même nom dans plusieurs banques (ex. loadTreasureDisplayData) : la banque 0 d'abord
@@ -69,13 +70,15 @@ def load_syms(game):
 class Runner:
     """Une partie dans PyBoy ; self.game change avec l'aventure en cours."""
 
-    def __init__(self, game):
+    def __init__(self, game, ram=None):
+        """ram : fichier de sauvegarde à charger au lieu de créer une partie."""
         self.rom = open(ROM, 'rb').read()
         self.all_syms = {g: load_syms(g) for g in ('ages', 'seasons')}
         self.set_game(game)
-        self.pb = PyBoy(ROM, window='null', cgb=True, sound_emulated=True, sound_volume=0)
+        self.pb = PyBoy(ROM, window='null', cgb=True, sound_emulated=True, sound_volume=0,
+                        **({'ram_file': open(ram, 'rb')} if ram else {}))
         self.pb.set_emulation_speed(0)
-        self.run(NEW_GAME[game])
+        self.run(LOAD_GAME if ram else NEW_GAME[game])
 
     def set_game(self, game):
         self.game, self.syms = game, self.all_syms[game]
@@ -102,7 +105,7 @@ class Runner:
                 self.pb.button(step[1:], 4)
                 self.pb.tick(12, False)
 
-    def call(self, func, a=0, c=0):
+    def call(self, func, a=0, c=0, e=None, hl=None):
         """Appelle une fonction de la banque 0 entre deux images, comme le jeu."""
         pb, st = self.pb, {'armed': True, 'done': False}
 
@@ -116,6 +119,10 @@ class Runner:
             pb.memory[r.SP] = SENTINEL & 0xff
             pb.memory[r.SP + 1] = SENTINEL >> 8
             r.A, r.C = a, c
+            if e is not None:
+                r.E = e
+            if hl is not None:
+                r.HL = hl
             r.PC = self.addr(func)
 
         def back(_):
@@ -134,6 +141,11 @@ class Runner:
         pb.hook_deregister(0, SENTINEL)
         assert st['done'], func
         return st['out']
+
+    def callbank(self, func, skip=0):
+        """Appelle une fonction d'une banque (callab), en sautant `skip` octets."""
+        bank, a = self.syms[func]
+        return self.call('interBankCall', e=bank, hl=a + skip)
 
     def reset_inventory(self):
         m = self.pb.memory

@@ -61,8 +61,10 @@ OPTIONS (web page checkboxes, default in brackets)
 - Combined Ages + Seasons title screen [on]
 - Map shortcut to Vasu: A on Vasu's square warps to his shop [on]
 - Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
-- Door to the other game at Farore's, in the Maku Tree, instead of Vasu's
-  shop: reached by making progress in each game [off]
+- Door to the other game, four choices [Vasu's shop]:
+  original (Vasu's shop, only once the game is finished or in the linked
+  game), Vasu's shop from the start, Farore's in the Maku Tree (reached by
+  making progress in each game), or both
 - Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
@@ -79,6 +81,17 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+2.0 - Four choices for the door to the other game: original, Vasu, Farore,
+      or both. Lost items: the ending of Seasons and the golden cave's
+      boomerang game could erase or double stored items; fixed, and erased
+      items come back when the save is loaded. Dead ends fixed: companion
+      called too early in Ages with the flute from Seasons, Tingle without
+      Ricky, Moosh and the ghosts, Rafton's raft before the Tune of Echoes,
+      possible freeze at Jabu-Jabu's water level, freeze when using a Gale
+      Seed before visiting a seed tree of that game, no companion in a
+      Seasons linked game started very early. Bomb bag: the upgrades of the two
+      games stop at 99. A shield lost in one game can be bought again in the
+      other.
 1.9 - Title screen, floor tiles for the doors and status bar icons drawn by
       pixelarchivist. New option: door to the other game in the Maku Tree.
       Seasons dungeon 2: the miniboss Facade froze (also characters in the
@@ -167,7 +180,13 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 1.9 = ecran titre, dalles et icones de pixelarchivist, porte vers
+Versions : 2.0 = porte vers l'autre jeu au choix (original, Vasu, Farore, les
+deux), objets effaces par la fin de Seasons ou le jeu du boomerang (rendus au
+chargement), blocages : compagnon appele trop tot dans Ages, Tingle sans Ricky,
+Moosh et les fantomes, radeau de Rafton, niveau d'eau de Jabu-Jabu, graine
+Vent sans arbre a graines visite ; sac de
+bombes plafonne a 99, bouclier perdu rachetable dans l'autre jeu ;
+1.9 = ecran titre, dalles et icones de pixelarchivist, porte vers
 l'autre jeu dans l'Arbre Mojo (option), Facade fige (donjon 2 de Seasons),
 longue note dans les menus, couleurs au-dela de 20 coeurs, barre en bas,
 EverDrive GB X7, B ferme l'ecran des codes ;

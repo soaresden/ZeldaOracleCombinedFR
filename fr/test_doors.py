@@ -1,5 +1,6 @@
-"""Portes vers l'autre jeu, chez Vasu (OPT_DOORS_PLACE = 0) ou dans la
-bibliothèque de Farore (1), dans les deux jeux, en marchant vraiment :
+"""Portes vers l'autre jeu, chez Vasu (OPT_DOORS_PLACE = 0), dans la bibliothèque
+de Farore (1), aux deux endroits (2) ou comme à l'origine (3 : chez Vasu, une fois
+le jeu fini ou dans la partie liée), dans les deux jeux, en marchant vraiment :
 avertissement « Non » puis « Oui », passage dans l'autre jeu, retour au bon
 endroit, sortie normale de la salle, mur chez Vasu quand la porte est ailleurs.
 Captures dans out/shots_doors/.
@@ -20,12 +21,15 @@ VASU = {'ages': (2, 0xee), 'seasons': (3, 0x91)}
 FARORE = {'ages': (5, 0xcf), 'seasons': (4, 0xe8)}
 # x devant la porte vers l'autre jeu, puis devant la sortie normale
 VASU_X = {'ages': (0x70, 0x30), 'seasons': (0x30, 0x70)}
-CASES = ['%s %d %s' % (g, o, t) for g in ('ages', 'seasons') for o in (0, 1) for t in ('passage', 'sortie')] + ['ages 1 mur', 'seasons 1 mur']
+# jeu, option, lieu, action, état de la partie
+CASES = ['%s %s %s' % (g, l, t) for g in ('ages', 'seasons') for l in ('0 vasu', '1 farore', '2 vasu', '2 farore') for t in ('passage', 'sortie')]
+CASES += ['%s %s' % (g, c) for g in ('ages', 'seasons') for c in (
+    '0 farore mur', '1 vasu mur', '1 vasu mur fini', '3 farore mur fini', '3 vasu mur', '3 vasu passage fini', '3 vasu passage liée', '3 vasu sortie', '3 vasu sortie fini')]
 
 
 def one(name):
-    game, opt, act = name.split()
-    opt = int(opt)
+    game, opt, lieu, act, etat = (name.split() + [''])[:5]
+    opt, farore = int(opt), lieu == 'farore'
     sys.argv = ['x', rom]
     sys.path.insert(0, os.path.join(ROOT, 'fr'))
     import test_items as T
@@ -35,6 +39,10 @@ def one(name):
     n = [0]
     A = lambda s: r.addr(s)
     where = lambda: (m[A('wActiveGroup')], m[A('wActiveRoom')])
+    FINI = {'ages': 0x14, 'seasons': 0x28}[game]     # GLOBALFLAG_FINISHEDGAME
+    m[A('wIsLinkedGame')] = etat == 'liée'
+    if etat == 'fini':
+        m[A('wGlobalFlags') + (FINI >> 3)] |= 1 << (FINI & 7)
 
     def shot(label):
         tick(1, True)
@@ -63,8 +71,8 @@ def one(name):
 
     def cross():
         """Passe la porte ; renvoie True si on est arrivé dans l'autre jeu"""
-        place = FARORE[r.game] if opt else VASU[r.game]
-        x = 0x58 if opt else VASU_X[r.game][0]
+        place = FARORE[r.game] if farore else VASU[r.game]
+        x = 0x58 if farore else VASU_X[r.game][0]
         swapped = []
         bank, addr = 0, A('wSwapGame')
         asked = False
@@ -120,14 +128,15 @@ def one(name):
         return ''
 
     if act == 'mur':
-        goto(VASU[game], VASU_X[game][0])
+        place = FARORE[game] if farore else VASU[game]
+        goto(place, 0x58 if farore else VASU_X[game][0])
         shot('mur')
-        down(200, lambda: where() != VASU[game])
+        down(200, lambda: where() != place)
         shot('mur')
-        return '' if where() == VASU[game] else 'la porte murée laisse passer'
+        return '' if where() == place and not m[A('wTextIsActive')] else 'la porte murée laisse passer'
     if act == 'sortie':
-        place = FARORE[game] if opt else VASU[game]
-        goto(place, 0xc8 if opt else VASU_X[game][1])
+        place = FARORE[game] if farore else VASU[game]
+        goto(place, 0xc8 if farore else VASU_X[game][1])
         down(300, lambda: where() != place)
         tick(200, False)
         shot('dehors')
@@ -150,10 +159,10 @@ def one(name):
     tick(200, False)
     shot('retour')
     y, x = m[0xd00b], m[0xd00d]
-    want = FARORE[game] if opt else (0, 0x58 if game == 'ages' else 0xe8)
+    want = FARORE[game] if farore else (0, 0x58 if game == 'ages' else 0xe8)
     if where() != want:
         return 'retour en %02x:%02x au lieu de %02x:%02x' % (where() + want)
-    r.pb.button_press('up'); tick(20, False); r.pb.button_release('up'); r.pb.button_press('down' if not opt else 'up'); tick(20, False)
+    r.pb.button_press('up'); tick(20, False); r.pb.button_release('up'); r.pb.button_press('down' if not farore else 'up'); tick(20, False)
     r.pb.button_release('up'); r.pb.button_release('down')
     if (m[0xd00b], m[0xd00d]) == (y, x):
         return 'Link ne bouge pas au retour'
@@ -173,7 +182,7 @@ def main():
         for c, line in ex.map(run, CASES):
             ok = line == 'OK'
             bad += not ok
-            print('%-18s %s' % (c, line), flush=True)
+            print('%-32s %s' % (c, line), flush=True)
     print('%d anomalie(s)' % bad)
     return bad
 

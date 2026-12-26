@@ -38,7 +38,7 @@ class Game:
     def __init__(self, opts):
         rom = bytearray(open(os.path.join(ROOT, 'out', 'zoc-en.gbc'), 'rb').read())
         for opt, on in opts.items():
-            rom[OPTIONS[opt]] = 1 if on else 0
+            rom[OPTIONS[opt]] = int(on)
         tmp = os.path.join(ROOT, 'out', 'release_tmp.gbc')
         open(tmp, 'wb').write(rom)
         self.pb = PyBoy(tmp, window='null', cgb=True, sound_emulated=True, sound_volume=0)

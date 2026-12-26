@@ -3,7 +3,7 @@
 # À lancer depuis Git Bash ou MSYS2. Pas de vrais liens symboliques sous Windows
 # sans le mode développeur : on remplace le lien "build" du Makefile par une
 # jonction de répertoire.
-set -e
+set -e -o pipefail
 # Python Windows (avec pyyaml), résolu avant de passer devant les outils MSYS2
 PYTHON="${PYTHON:-$(command -v python)}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -18,7 +18,12 @@ build_game() {  # $1 = ages|seasons, $2 = AGES|SEASONS
     mkdir -p "$dir"
     /c/Windows/System32/cmd.exe //c "mklink /J build $dir" >/dev/null
     echo "===== $1 ====="
-    env ROM_$2=1 make --no-print-directory -j8 PYTHON="$PYTHON" "$1.gbc"
+    env ROM_$2=1 make --no-print-directory -j8 PYTHON="$PYTHON" "$1.gbc" 2>&1 | tee "$dir/make.log"
+    # wla-gb ne fait qu'un message quand du code déborde sur des données placées à
+    # une adresse fixe (tables des sons) : le jeu se compile et plante en route.
+    if grep "MEM_INSERT: Overwrite" "$dir/make.log"; then
+        echo "ERREUR : du code écrase des données (voir ci-dessus)"; exit 1
+    fi
 }
 
 build_game ages AGES
