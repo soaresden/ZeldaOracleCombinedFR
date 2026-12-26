@@ -46,27 +46,17 @@
       "id": "doors_place",
       "offset": "0x3ffc",
       "default": 0,
-      "fr": "Porte vers l'autre jeu",
-      "en": "Door to the other game",
+      "fr": "Porte vers l'autre jeu : où",
+      "en": "Door to the other game: where",
       "frDesc": "Où se trouve la porte qui mène à l'autre aventure, dans les deux jeux. La bibliothèque de Farore est une idée de pixelarchivist.",
       "enDesc": "Where the door leading to the other adventure is, in both games. Farore's library is pixelarchivist's idea.",
       "choices": [
         {
-          "value": 3,
-          "fr": "Original",
-          "en": "Original",
-          "frDesc": "Comme les jeux d'origine : on finit d'abord une aventure, puis la porte s'ouvre chez Vasu pour la partie liée. Dans la partie liée, elle est toujours ouverte.",
-          "enDesc": "Like the original games: finish one adventure first, then the door opens in Vasu's shop for the linked game. In the linked game, it is always open.",
-          "preview": "doors_place_3.png",
-          "noteFr": "Fermée tant que la première aventure n'est pas finie.",
-          "noteEn": "Closed until the first adventure is finished."
-        },
-        {
           "value": 0,
           "fr": "Chez Vasu",
           "en": "Vasu's shop",
-          "frDesc": "Chez le bijoutier, ouverte dès le début : on passe d'un jeu à l'autre quand on veut.",
-          "enDesc": "In the jeweler's shop, open from the start: go from one game to the other whenever you like.",
+          "frDesc": "Chez le bijoutier, comme dans les jeux d'origine.",
+          "enDesc": "In the jeweler's shop, like the original games.",
           "preview": "doors_place_0.png"
         },
         {
@@ -81,9 +71,38 @@
           "value": 2,
           "fr": "Les deux",
           "en": "Both",
-          "frDesc": "Une porte chez Vasu et une autre chez Farore, toutes les deux ouvertes. On revient toujours là d'où on est parti.",
-          "enDesc": "One door in Vasu's shop and another one in Farore's library, both open. You always come back where you left from.",
+          "frDesc": "Une porte chez Vasu et une autre chez Farore. On revient toujours là d'où on est parti.",
+          "enDesc": "One door in Vasu's shop and another one in Farore's library. You always come back where you left from.",
           "preview": "doors_place_2.png"
+        }
+      ]
+    },
+    {
+      "id": "doors_later",
+      "offset": "0x3ffd",
+      "default": 0,
+      "fr": "Porte vers l'autre jeu : quand",
+      "en": "Door to the other game: when",
+      "frDesc": "Quand elle s'ouvre, à l'endroit choisi au-dessus. Aussi une idée de pixelarchivist.",
+      "enDesc": "When it opens, wherever you put it above. Also pixelarchivist's idea.",
+      "choices": [
+        {
+          "value": 0,
+          "fr": "Dès le début",
+          "en": "From the start",
+          "frDesc": "On passe d'un jeu à l'autre quand on veut.",
+          "enDesc": "Go from one game to the other whenever you like.",
+          "preview": "doors_place_0.png"
+        },
+        {
+          "value": 1,
+          "fr": "Après la première aventure",
+          "en": "After the first adventure",
+          "frDesc": "Comme les jeux d'origine : on finit d'abord une aventure, puis la porte s'ouvre pour la partie liée. Dans la partie liée, elle est toujours ouverte.",
+          "enDesc": "Like the original games: finish one adventure first, then the door opens for the linked game. In the linked game, it is always open.",
+          "preview": "doors_later_1.png",
+          "noteFr": "Fermée tant que la première aventure n'est pas finie.",
+          "noteEn": "Closed until the first adventure is finished."
         }
       ]
     },
@@ -191,7 +210,7 @@
       "default": true,
       "fr": "Boutique Advance (bonus GBA)",
       "en": "Advance shop (GBA bonus)",
-      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons) : bagues GBA et graines Gasha. Les couleurs restent celles de la GBC (le mode GBA les éclaircit pour l'écran sombre de la GBA). Idée reprise du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>." ,
+      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons) : bagues GBA et graines Gasha. Les couleurs restent celles de la GBC (le mode GBA les éclaircit pour l'écran sombre de la GBA). Idée reprise du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>.",
       "enDesc": "Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons): GBA rings and Gasha seeds. Colors stay GBC ones (GBA mode brightens them for the GBA's dark screen). Idea taken from the <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a> patch.",
       "preview": {
         "on": "gba_shop_on.png",

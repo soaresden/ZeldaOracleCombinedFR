@@ -1,8 +1,9 @@
 """Portes vers l'autre jeu, chez Vasu (OPT_DOORS_PLACE = 0), dans la bibliothèque
-de Farore (1), aux deux endroits (2) ou comme à l'origine (3 : chez Vasu, une fois
-le jeu fini ou dans la partie liée), dans les deux jeux, en marchant vraiment :
-avertissement « Non » puis « Oui », passage dans l'autre jeu, retour au bon
-endroit, sortie normale de la salle, mur chez Vasu quand la porte est ailleurs.
+de Farore (1) ou aux deux endroits (2), ouvertes dès le début (OPT_DOORS_LATER = 0)
+ou une fois le jeu fini ou dans la partie liée (1, noté « + » ; « 0+ » = comme à
+l'origine), dans les deux jeux, en marchant vraiment : avertissement « Non » puis
+« Oui », passage dans l'autre jeu, retour au bon endroit, sortie normale de la
+salle, mur quand la porte est ailleurs ou pas encore ouverte.
 Captures dans out/shots_doors/.
 
 Usage : python fr/test_doors.py [rom]
@@ -24,18 +25,21 @@ VASU_X = {'ages': (0x70, 0x30), 'seasons': (0x30, 0x70)}
 # jeu, option, lieu, action, état de la partie
 CASES = ['%s %s %s' % (g, l, t) for g in ('ages', 'seasons') for l in ('0 vasu', '1 farore', '2 vasu', '2 farore') for t in ('passage', 'sortie')]
 CASES += ['%s %s' % (g, c) for g in ('ages', 'seasons') for c in (
-    '0 farore mur', '1 vasu mur', '1 vasu mur fini', '3 farore mur fini', '3 vasu mur', '3 vasu passage fini', '3 vasu passage liée', '3 vasu sortie', '3 vasu sortie fini')]
+    '0 farore mur', '1 vasu mur', '1 vasu mur fini',
+    '0+ vasu mur', '0+ vasu passage fini', '0+ vasu passage liée', '0+ vasu sortie', '0+ vasu sortie fini', '0+ farore mur', '0+ farore mur fini',
+    '1+ farore mur', '1+ farore passage fini', '1+ farore passage liée', '1+ farore sortie', '1+ farore sortie fini', '1+ vasu mur', '1+ vasu mur fini', '1+ vasu mur liée',
+    '2+ vasu mur', '2+ farore mur', '2+ vasu passage fini', '2+ farore passage fini', '2+ vasu passage liée', '2+ farore passage liée')]
 
 
 def one(name):
     game, opt, lieu, act, etat = (name.split() + [''])[:5]
-    opt, farore = int(opt), lieu == 'farore'
+    opt, later, farore = int(opt[0]), opt.endswith('+'), lieu == 'farore'
     sys.argv = ['x', rom]
     sys.path.insert(0, os.path.join(ROOT, 'fr'))
     import test_items as T
     r = T.Runner(game)
     m, tick = r.pb.memory, r.pb.tick
-    m[0, 0x3ffc] = opt
+    m[0, 0x3ffc], m[0, 0x3ffd] = opt, later
     n = [0]
     A = lambda s: r.addr(s)
     where = lambda: (m[A('wActiveGroup')], m[A('wActiveRoom')])
@@ -47,7 +51,7 @@ def one(name):
     def shot(label):
         tick(1, True)
         os.makedirs(SHOTS, exist_ok=True)
-        r.pb.screen.image.convert('RGB').save(os.path.join(SHOTS, '%s_%d_%s.png' % (name.replace(' ', '_'), n[0], label)))
+        r.pb.screen.image.convert('RGB').save(os.path.join(SHOTS, '%s_%d_%s.png' % (name.replace(' ', '_').replace('+', 'plus'), n[0], label)))
         n[0] += 1
 
     def goto(place, x):

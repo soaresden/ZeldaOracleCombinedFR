@@ -60,7 +60,7 @@ one to Seasons (in each game, one of them leads back to town).
 | Combined title screen | Logo, AGES and SEASONS banners on a diagonal over an orange / blue background. Otherwise, the Ages title. |
 | Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop. |
 | Door icons | Hourglass (to Ages) and sun (to Seasons) carved on the floor tile in front of the doors. |
-| Door to the other game | Four choices. **At Vasu's** (default): in his shop, from the start. **At Farore's**: in the Maku Tree, you reach it by making progress in each adventure. **Both**. **Original**: at Vasu's, but only once the adventure is finished, or in the linked game. |
+| Door to the other game | Two settings. **Where**: at Vasu's (default), at Farore's (in the Maku Tree, you reach it by making progress in each adventure) or both. **When**: from the start (default), or after the first adventure; in the linked game, it is always open. Like the original games: at Vasu's + after the first adventure. |
 | Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
 | Linked game warning | The first time you leave for the other game before finishing the current adventure, the game asks for confirmation. |
 | Automatic secrets | No more copying secrets: when a character asks for the secret given in the other adventure, it is passed on automatically (Farore too). |

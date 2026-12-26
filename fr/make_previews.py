@@ -168,9 +168,10 @@ def main(langs):
         g.stop()
         g = Game(rom(base), {'map_hearts': on}).run(NEW_AGES + ',' + MAP_HEARTS).wait_blink()
         g.shot('map_hearts_' + suffix).stop()
-    # Porte vers l'autre jeu : une image par choix (3 = comme à l'origine, fermée au début)
-    for n, place in ((0, TO_VASU), (1, TO_FARORE), (3, TO_VASU)):
+    # Porte vers l'autre jeu : une image par endroit, et fermée au début (doors_later)
+    for n, place in ((0, TO_VASU), (1, TO_FARORE)):
         Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()
+    Game(rom(base), {'doors_later': 1}).run(NEW_AGES + ',' + TO_VASU).shot('doors_later_1').stop()
     # les deux : les deux salles, coupées en diagonale
     ims = [Image.open(os.path.join(OUT, 'doors_place_%d.png' % n)).convert('RGB') for n in (0, 1)]
     w, h = ims[0].size

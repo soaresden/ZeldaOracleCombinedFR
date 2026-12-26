@@ -61,10 +61,11 @@ OPTIONS (web page checkboxes, default in brackets)
 - Combined Ages + Seasons title screen [on]
 - Map shortcut to Vasu: A on Vasu's square warps to his shop [on]
 - Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
-- Door to the other game, four choices [Vasu's shop]:
-  original (Vasu's shop, only once the game is finished or in the linked
-  game), Vasu's shop from the start, Farore's in the Maku Tree (reached by
-  making progress in each game), or both
+- Where the door to the other game is [Vasu's shop]: Vasu's shop, Farore's in
+  the Maku Tree (reached by making progress in each game), or both
+- When it opens [from the start]: from the start, or after the first
+  adventure (in the linked game, it is always open). The original games:
+  Vasu's shop, after the first adventure
 - Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
 - Automatic secrets between the games: no more copying secrets [on]
@@ -81,6 +82,9 @@ OPTIONS (web page checkboxes, default in brackets)
 
 VERSION HISTORY
 ---------------
+2.1 - Door to the other game: two settings instead of one, an idea of
+      pixelarchivist. Where: Vasu's shop, Farore's or both. When: from the
+      start, or after the first adventure. Existing saves keep working.
 2.0.1 - Ages: after the Tokays' theft on Crescent Island, choosing the
       slingshot brought from Seasons froze the inventory if it was set on
       a stolen seed: fixed, also for a save already in this state. If the
@@ -185,8 +189,10 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.0.1 = inventaire fige apres le vol des Tokays (lance-pierres regle
-sur une graine volee), memoire de la cartouche rallumee si elle se coupe ;
+Versions : 2.1 = porte vers l'autre jeu : ou (Vasu, Farore, les deux) et quand
+(des le debut, ou apres la premiere aventure) ;
+2.0.1 = inventaire fige apres le vol des Tokays (lance-pierres regle sur une
+graine volee), memoire de la cartouche rallumee si elle se coupe ;
 2.0 = porte vers l'autre jeu au choix (original, Vasu, Farore, les
 deux), objets effaces par la fin de Seasons ou le jeu du boomerang (rendus au
 chargement), blocages : compagnon appele trop tot dans Ages, Tingle sans Ricky,
