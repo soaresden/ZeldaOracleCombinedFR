@@ -5,7 +5,8 @@ barre) : 0 = blanc, 1 = rouge, 2 = fond, 3 = noir.
 - gfx/ages|seasons/gfx_fr_hud_icon.bin : l'icône du jeu en cours, dans la barre
   d'état (option « icône de jeu »), tuile $3f.
 - gfx/common/gfx_fr_map_heart.bin : cœur 8x16 (palette 5 de la carte, rouge) qui
-  marque sur la carte les quarts de cœur pas encore pris (tuiles $6c-$6d).
+  marque sur la carte les quarts de cœur pas encore pris (tuiles $6c-$6d), puis la
+  pousse qui marque la terre meuble (tuiles $6e-$6f).
 - gfx/common/gfx_fr_door_icons.bin : sablier puis soleil gravés sur la
   dalle (16x8) devant les portes de la boutique de Vasu (option « icônes des
   portes »), tuiles $3a-$3d. Porte de gauche = Ages, droite = Seasons
@@ -117,7 +118,36 @@ MAP_HEART = [
     '00000000',
     '00000000',
 ]
-write(('common', 'gfx_fr_map_heart.bin'), to_2bpp(MAP_HEART[:8]) + to_2bpp(MAP_HEART[8:]))
+# Pousse verte, terre meuble où planter une noix Gasha (tuiles $6e-$6f)
+MAP_SPROUT = [
+    '00000000',
+    '00000000',
+    '00000000',
+    '00000000',
+    '03300330',
+    '31133113',
+    '31113113',
+    '03131130',
+    '00311300',
+    '00033000',
+    '03333330',
+    '32222223',
+    '03333330',
+    '00000000',
+    '00000000',
+    '00000000',
+]
+write(('common', 'gfx_fr_map_heart.bin'), b''.join(to_2bpp(t) for d in (MAP_HEART, MAP_SPROUT) for t in (d[:8], d[8:])))
+
+# Seasons : le S des gants magnétiques et la harpe de la barre d'état (tuiles $5b-$5f de
+# gfx_extra_hud), recopiés en $32-$36 : la boîte de texte écrit dans les tuiles $40-$7f
+write(('seasons', 'gfx_fr_hud_extra.bin'), bytes.fromhex(
+    '00ff7eff60ff7eff06ff7eff00ff00ff'
+    '00ff35ff2aff3fff7bceffaef5bfe4bf'
+    'ffbfeabfeabfff9f55ff35ff0eff00ff'
+    '00e080e080e080e0c060e0a0e0a0e0a0'
+    'e0a0e0a0e0a0e02040e080e000e000e0'
+))
 
 # Choix de partie : le dessin de la barre d'état en sprite (rouge -> 2, blanc -> 3,
 # noir -> 1), et sa version « éteinte » (silhouette d'une seule couleur)

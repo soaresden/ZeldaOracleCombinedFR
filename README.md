@@ -29,6 +29,11 @@ ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
   commence : l'écran montre l'ordre (Ages puis Seasons, ou l'inverse), et chaque
   fichier de sauvegarde aussi. Le second jeu est une **partie liée** (comme avec le code de l'autre
   jeu) : on garde la vraie fin (Twinrova, Ganon).
+- **Bouton « Héros »** : une fois les deux jeux finis, un troisième bouton
+  apparaît à la création d'une partie, comme le « code du Héros » des jeux
+  d'origine : on commence avec un cœur de plus et l'Anneau de la Victoire
+  à faire évaluer. (Deuxième jeu fini avant la v2.2 ? Il suffit de rebattre
+  Ganon : les jeux d'origine n'enregistrent pas cette fin.)
 - **Intro du second jeu** : la première fois qu'on passe dans l'autre jeu, son
   intro se joue normalement (le hack d'origine la sautait pour Seasons). Comme
   dans les jeux d'origine, la partie liée commence avec l'épée en bois (pas de
@@ -73,9 +78,20 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | Rien n'est perdu pour toujours | Dans les jeux d'origine, finir un jeu avant l'autre fermait des lieux et faisait perdre 4 anneaux. Ici, une seule partie suffit pour tout trouver :<br>• Grotte du Héros : ouverte dès la première aventure (dans Seasons, la seconde grotte remplace la première une fois ses 3 coffres ouverts)<br>• Mers des Tempêtes d'Ages : les deux s'ouvrent, la seconde après le départ des pirates<br>• 4 anneaux perdus : donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple<br>• Anneau de la Victoire : donné par Vasu une fois Ganon vaincu<br>D'après les recherches de d0k3. |
 | Compteur 100 % | Menu Start, 3e page : A sur les quarts de cœur. Ce que tu as déjà, et le pourcentage total :<br>• quarts et réceptacles de cœur<br>• essences<br>• anneaux<br>• quête d'échange, et où aller ensuite<br>• codes entre les jeux<br>A sur une ligne montre ce qui manque, avec la case de la carte (◄ ► pour les pages). |
 | Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
+| Terre meuble sur la carte | Une pousse clignote sur la carte là où on peut encore planter une Graine Gasha (cases déjà visitées seulement). |
 | **Confort de jeu** | |
 | Moins de répétition | • Vasu : évalue tous les anneaux à la suite (B maintenu pour arrêter)<br>• Anneau au hasard : d'abord un qu'on n'a pas<br>• Quarts de cœur : plus fréquents chez Maple (x4 ; elle le ramasse aussi plus tard) et dans les noix Gasha (x2)<br>• Anneau des rubis : 5 000 rubis au lieu de 10 000<br>• Anneaux des pancartes et de l'évaluation : 50 au lieu de 100<br>• Danse des Gorons : 2 fautes permises, et le prix est l'anneau qui manque<br>Liste de d0k3. |
 | Boutique Advance | Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons), sans éclaircir les couleurs comme le vrai mode GBA. Idée reprise du patch [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/). |
+| Scènes répétées plus courtes | • Harpe et flûte : presque 3 fois plus vite<br>• Voyage dans le temps : 5 secondes au lieu de 11<br>• Changement de saison : 2 fois plus rapide |
+| Graine Vent dans un donjon | Ramène à l'entrée du donjon, sans rien perdre de ce qu'on y a fait. Le jeu le dit quand on obtient ses premières Graines Vent. |
+| Nager sans marteler les touches | Costume de sirène (Ages) : garder la direction appuyée suffit. |
+| Pas de bip quand il reste peu de cœurs | Coupe le son répété des derniers cœurs. |
+| **Du jeu en plus** | |
+| Grotte des boss | Une aventure finie : un portail s'ouvre à l'entrée de son tout premier donjon (Ages : Sentier Bojo, Seasons : Grotte du Héros).<br>• les 8 boss à la suite, dans leurs vraies salles<br>• entre deux : 3 cœurs, des bombes et des graines<br>• à la fin : un anneau à faire évaluer<br>• pour abandonner : une Graine Vent |
+| Trois anneaux à la fois | Au lieu d'un seul. Pas de cumul : pour les dégâts, seul le meilleur bonus compte, et les défauts restent. |
+| Attaquer quand on est transformé | A ou B lance l'attaque de la créature :<br>• Octorok : une pierre<br>• Moblin : une flèche<br>• Like Like : une bouche qui avale<br>• Subrosien : du feu (dès qu'on a des Graines Braise)<br>• Link d'autrefois : un rayon d'épée |
+| Des Missiles laissés par les ennemis | Une fois qu'on en a eu, les ennemis laissent parfois des Missiles (Bombchus) à la place de bombes. |
+| Arbre à graines au mont Goron | Dans Seasons : des Graines Pégase, et une arrivée de plus pour les Graines Vent. |
 | **Affichage et écriture** | |
 | Lettres resserrées | Les lettres se suivent sans grand vide entre elles : les dialogues tiennent sur moins de lignes. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
@@ -111,7 +127,7 @@ combined (`fr/port_hud_bottom.py`). Compilation : `./build_hud_all.sh`.
 | Police | `fr/import_fr_font.py` : police européenne (glyphes accentués en plus). |
 | Titre, icônes | `fr/import_title.py` (`fr/title_combined.png`, voir `fr/title_src/`), `fr/make_hud_icons.py`. |
 | Code | Branche [`fr/crossworld1`](https://github.com/soaresden/oracles-disasm/tree/fr/crossworld1) du fork : 3e base de texte (la VF ne tient pas dans l'adressage US), options, menus, icônes, avertissement, codes automatiques, marqueurs, suivi des codes (liste de Farore déplacée hors de la banque 2), corrections. |
-| Tests | `fr/test_items.py` (PyBoy) : dans les deux jeux, chaque objet donné comme le jeu le fait, avec un niveau 0, objets de donjon (carte, boussole, clés) dans les 8 donjons, puis après un aller-retour entre les jeux ; vérifie l'inventaire et l'affichage du menu. `fr/fuzz_menus.py` : appuis au hasard dans les menus (carte, Select, raccourci Vasu, suivi, bagues) en surveillant qu'aucun objet n'apparaisse ou ne disparaisse. `fr/test_completion.py` : suivi 100 % et cœurs sur la carte. `fr/test_secrets_max.py` : secrets de retour de Farore et Tingle avec un équipement déjà au maximum, bip de vie faible au-delà de 16 cœurs. `build.sh` s'arrête si la banque 0 (commune aux deux jeux) diffère entre Ages et Seasons. |
+| Tests | `fr/test_items.py` (PyBoy) : dans les deux jeux, chaque objet donné comme le jeu le fait, avec un niveau 0, objets de donjon (carte, boussole, clés) dans les 8 donjons, puis après un aller-retour entre les jeux ; vérifie l'inventaire et l'affichage du menu. `fr/fuzz_menus.py` : appuis au hasard dans les menus (carte, Select, raccourci Vasu, suivi, bagues) en surveillant qu'aucun objet n'apparaisse ou ne disparaisse. `fr/test_completion.py` : suivi 100 % et cœurs sur la carte. `fr/test_secrets_max.py` : secrets de retour de Farore et Tingle avec un équipement déjà au maximum, bip de vie faible au-delà de 16 cœurs. `fr/test_fins.py` : fin des deux aventures, ce qu'elle écrit dans la sauvegarde. `build.sh` s'arrête si la banque 0 (commune aux deux jeux) diffère entre Ages et Seasons. |
 | Publication | `fr/make_release.py` : captures 160×144 et zip (patchs, lisez-moi, scripts pour coller les ROMs) ; fiche romhacking.net dans `romhacking/SUBMISSION.md`. |
 | Patchs | `fr/bps.py`, `fr/make_patches.py` : patch BPS par langue, de « ROM Ages EU + ROM Seasons EU » vers la ROM finale (`docs/patches/`). |
 

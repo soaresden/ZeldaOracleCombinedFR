@@ -52,6 +52,8 @@ ALWAYS INCLUDED
 - The second game's intro plays normally; the linked game starts with the
   wooden sword, as in the original games.
 - Shared inventory: Link keeps everything when changing games.
+- Both games finished: a "Hero" button for a new game, like the Hero's Secret
+  (one more heart, Victory Ring).
 - Fixes to the original crossworld hack: crash at the end of the intro, used
   key items coming back after two changes of game.
 
@@ -79,11 +81,27 @@ Going for 100%:
   pieces, containers, essences, rings, trading sequence, secrets; A on a row
   lists what is missing with its map square [on]
 - Heart pieces still to collect blinking on the overworld map [off]
+- Soft soil where a Gasha Seed can still be planted, on the map [off]
 Comfort:
 - Less grinding: rings appraised in a row, missing rings first, better odds
   for heart pieces, lower totals for the reward rings, easier Goron dance
   [off]
 - Advance shop (GBA bonus) without the GBA's brightened colors [on]
+- Shorter repeated scenes: harp, flute, time travel, changing the season [off]
+- Gale Seed in a dungeon: back to the entrance [on]
+- Swim without mashing: with the Mermaid Suit, holding the direction is
+  enough [on]
+- No low-heart beep [off]
+More to play:
+- Boss cave: once an adventure is finished, a portal opens at the entrance of
+  its very first dungeon (Maku Path, Hero's Cave): the 8 bosses in a row, and
+  a ring at the end. Use a Gale Seed to give up [on]
+- Three rings at once: no stacking, only the best damage bonus counts, and
+  the drawbacks remain [off]
+- Attack while transformed: Octorok = rock, Moblin = arrow, Like Like =
+  swallow, Subrosian = fire, old-school Link = sword beam [on]
+- Bombchus dropped by enemies, once you have had some [off]
+- Seed tree in Goron Mountain (Pegasus Seeds, Gale Seed destination) [off]
 Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
 - Current game icon in the status bar [on]
@@ -93,19 +111,22 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
-2.2 - Three new options. 100% possible in a single playthrough: the places
-      and rings that the order of the two games closed for good (Hero's
-      Cave, both Seas of Storms, 4 rings, Victory Ring), based on d0k3's
-      research. Less grinding: rings appraised in a row, missing rings
-      first, better odds for heart pieces from Maple and Gasha nuts, lower
-      totals for the reward rings, 2 mistakes allowed in the Goron dance
-      (d0k3's list). Tight letters: dialogues take fewer lines. New game
-      screen: shows the order of the two games, and so does each file; the
-      Game Link button, useless here, is gone. Fixed in Ages: the animal
-      could stay silent in the Fairies' Woods when his quest had been
-      skipped with an item from Seasons, and Symmetry's bridge was never
-      built. German: in the shop, the Gasha Seed's text ran into another
-      one. Existing saves keep working.
+2.2 - 13 new options.
+      More to play: boss cave, three rings at once, attack while transformed,
+      Bombchus dropped by enemies, seed tree in Goron Mountain.
+      Comfort: less grinding (d0k3's list), Gale Seed in a dungeon, swim
+      without mashing, shorter repeated scenes, no low-heart beep.
+      100%: possible in a single playthrough (places and rings that the order
+      of the two games closed for good), based on d0k3's research; soft soil
+      on the map.
+      Display: tight letters.
+      Always there: "Hero" button once both games are finished; new game and
+      file screens show the order of the two games; the Game Link button,
+      useless here, is gone.
+      Fixed in Ages: the animal could stay silent in the Fairies' Woods, and
+      Symmetry's bridge was never built. In Seasons: the icon of the harp and
+      of the Magnetic Gloves turned black after a text. German: the shop's
+      Gasha Seed text ran into another one.
 2.1 - Door to the other game: two settings instead of one, an idea of
       pixelarchivist. Where: Vasu's shop, Farore's or both. When: from the
       start, or after the first adventure. Existing saves keep working.
@@ -215,7 +236,14 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.1 = porte vers l'autre jeu : ou (Vasu, Farore, les deux) et quand
+Versions : 2.2 = 13 nouvelles options : grotte des boss, trois anneaux a la
+fois, attaque quand on est transforme, Missiles laisses par les ennemis, arbre
+a graines au mont Goron, moins de repetition, graine Vent dans un donjon, nage
+sans marteler, scenes plus courtes, bip des coeurs coupe, 100 % en une seule
+partie, terre meuble sur la carte, lettres resserrees ; bouton Heros une fois
+les deux jeux finis ; corrections : animal muet et pont de Symetrie dans Ages,
+icones noires dans Seasons, un texte allemand ;
+2.1 = porte vers l'autre jeu : ou (Vasu, Farore, les deux) et quand
 (des le debut, ou apres la premiere aventure) ;
 2.0.1 = inventaire fige apres le vol des Tokays (lance-pierres regle sur une
 graine volee), memoire de la cartouche rallumee si elle se coupe ;

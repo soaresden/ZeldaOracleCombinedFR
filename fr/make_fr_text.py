@@ -167,7 +167,10 @@ def main():
         extras = [] if os.environ.get('ZOC_TEXT_BASE') else load(os.path.join(ROOT, 'fr', 'extra_text.yaml')).get(game, [])
         for extra in extras:
             group = next(g for g in us[game]['groups'] if g['group'] == extra['group'])
-            group['data'].append({'name': extra['name'], 'index': 'auto', 'text': extra['text'][LANG_CODE]})
+            text = extra['text'][LANG_CODE]
+            if 'after' in extra:    # s'ajoute à la suite d'un texte du jeu
+                text = by_name(us[game])[extra['after']] + '\\stop\n' + text
+            group['data'].append({'name': extra['name'], 'index': 'auto', 'text': text})
             stats['ajouté'] = stats.get('ajouté', 0) + 1
         if not os.environ.get('ZOC_TEXT_BASE'):
             for group in us[game]['groups']:

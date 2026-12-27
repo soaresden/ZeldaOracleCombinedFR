@@ -6,6 +6,10 @@ Joue les ROMs out/zoc-<langue>.gbc dans PyBoy (pip install pyboy), en forçant
 l'octet de l'option à 1 ou 0. Il faut le son émulé, sinon le jeu boucle sur un
 registre audio après le logo Capcom.
 
+Les aperçus sans texte de no_beep, hold_swim, short_scenes, soft_soil,
+three_rings, ring_attacks, goron_tree et bombchus ont été pris dans des parties
+avancées : ils ne sont pas refaits ici.
+
 Usage : python fr/make_previews.py [en fr de it es]
 """
 import json
@@ -54,6 +58,10 @@ MAP_HEARTS = 'oc6d1=04,mcbca=00,mcc02=00,w30,pselect,w150'
 # menu Start page 3, A sur les quarts de cœur
 TO_COMPLETION = ('oc6d1=04,oc70d=20,oc78b=20,oc913=20,oc6bf=01,oc616=0b,mc6c0=02,oc6a2=02,'
                  'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w60,pright,w10,pdown,w20,pa,w150')
+# Entrée d'un donjon (4:24), et salle du portail des boss (4:04)
+TO_DUNGEON = 'mcc47=84,mcc48=24,mcc49=01,mcc4a=75,mcc4b=03,w250'
+TO_PORTAL = 'hup:24'
+TO_BOSS_CAVE = 'mcc47=84,mcc48=04,mcc49=01,mcc4a=63,mcc4b=03,w250'
 MAP_REWARD ='oc6d1=04,oc6d2=10,m4000=00,oa676=40,m4000=01,mcbca=00,mcc02=00,w30,pselect,w90'
 
 
@@ -62,10 +70,11 @@ class Game:
         rom = bytearray(open(rom_path, 'rb').read())
         for opt, on in opts.items():
             rom[OPTIONS[opt]] = int(on)
-        tmp = os.path.join(ROOT, 'out', 'preview_tmp.gbc')
+        tmp = os.path.join(ROOT, 'out', 'preview_tmp_%d.gbc' % os.getpid())
         open(tmp, 'wb').write(rom)
         self.pb = PyBoy(tmp, window='null', cgb=True, sound_emulated=True, sound_volume=0)
         self.pb.set_emulation_speed(0)
+        self.last = None
 
     def run(self, steps):
         pb = self.pb
@@ -91,7 +100,7 @@ class Game:
 
     def shot(self, name):
         self.pb.tick(1, True)
-        im = self.pb.screen.image.convert('RGB').resize((320, 288), Image.NEAREST)
+        im = (self.last or self.pb.screen.image.convert('RGB')).resize((320, 288), Image.NEAREST)
         im.save(os.path.join(OUT, name + '.png'), optimize=True)
         print(name)
         return self
@@ -116,6 +125,15 @@ class Game:
     def open_secret_menu(self):
         """Ouvre l'écran de saisie d'un code (comme un personnage qui en demande un)."""
         return self.call('openSecretInputMenu', a=0x85)
+
+    def last_page(self):
+        """Fait défiler le texte affiché et garde l'image de sa dernière page."""
+        self.run('w200')
+        while self.pb.memory[SYMS['wTextIsActive']]:
+            self.pb.tick(1, True)
+            self.last = self.pb.screen.image.convert('RGB')
+            self.run('pa,w200')
+        return self
 
     def text(self, index):
         """Affiche un texte (TX_xxxx) dans la salle en cours."""
@@ -156,6 +174,10 @@ class Game:
         self.pb.stop(save=False)
 
 
+# Aventure finie
+FINISHED = 'm%04x=01,oc6d2=10' % SYMS['wFileIsCompleted']
+
+
 def rom(lang):
     return os.path.join(ROOT, 'out', 'zoc-%s.gbc' % lang)
 
@@ -181,6 +203,8 @@ def main(langs):
         g.shot('map_hearts_' + suffix).stop()
         g = Game(rom(base), {'full_completion': on}).run(NEW_AGES + ',' + TO_HEROS_CAVE)
         g.shot('full_completion_' + suffix).stop()
+    g = Game(rom(base), {'boss_cave': False}).run(NEW_AGES + ',' + FINISHED + ',' + TO_BOSS_CAVE)
+    g.run('hup:10,w60').shot('boss_cave_off').stop()
     # Porte vers l'autre jeu : par endroit, ouverte, fermée au début (doors_later), sans icônes
     for n, place in ((0, TO_VASU), (1, TO_FARORE)):
         Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()
@@ -201,11 +225,17 @@ def main(langs):
             suffix = ('on' if on else 'off') + '_' + lang
             g = Game(rom(lang), {'vasu_shortcut': on}).run(NEW_AGES + ',' + MAP_ON_VASU)
             g.shot('vasu_shortcut_' + suffix).stop()
-            # Vasu explique les anneaux ; Vasu donne l'anneau des rubis (2e page)
+            # Vasu explique les anneaux ; Vasu donne l'anneau des rubis (dernière page ; TX_FR_GALE_DUNGEON avec l'option)
             g = Game(rom(lang), {'tight_text': on}).run(NEW_AGES + ',' + TO_VASU).text(0x303a).run('w400')
             g.shot('tight_text_' + suffix).stop()
             g = Game(rom(lang), {'less_grind': on}).run(NEW_AGES + ',' + TO_VASU).text(0x3037).run('w200,pa,w200')
             g.shot('less_grind_' + suffix).stop()
+            # Premières Graines Vent (dernière page ; TX_FR_GALE_DUNGEON avec l'option)
+            g = Game(rom(lang), {'gale_dungeon': on}).run(NEW_AGES + ',' + TO_DUNGEON).text(0x0093 if on else 0x002c).last_page()
+            g.shot('gale_dungeon_' + suffix).stop()
+        # Grotte des boss : la question du portail
+        g = Game(rom(lang), {'boss_cave': True}).run(NEW_AGES + ',' + FINISHED + ',' + TO_BOSS_CAVE)
+        g.run(TO_PORTAL + ',w200,pa,w200').shot('boss_cave_on_' + lang).stop()
         # Avertissement : dernière page de la question (une page de plus en DE/IT/ES)
         extra = ',pa,w300' if lang in ('de', 'it', 'es') else ''
         g = Game(rom(lang), {'linked_warning': True}).run(
@@ -229,7 +259,7 @@ def main(langs):
     g = Game(rom(base), {'linked_warning': False}).run(
         NEW_AGES + ',' + TO_VASU + ',hright:22,hdown:60,w600,pa,w60,pa,w60')
     g.shot('linked_warning_off').stop()
-    os.remove(os.path.join(ROOT, 'out', 'preview_tmp.gbc'))
+    os.remove(os.path.join(ROOT, 'out', 'preview_tmp_%d.gbc' % os.getpid()))
 
 
 if __name__ == '__main__':

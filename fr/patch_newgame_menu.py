@@ -5,9 +5,12 @@ du menu (dessinées ci-dessous, relevées dans la version française), posées s
 bois des boutons. Même disposition dans les 5 langues. Les icônes des jeux sont
 des sprites (gfx_fr_order_icons, code/bank2.s).
 
+Un troisième bouton, « HÉROS » (dans la langue de la ROM), n'apparaît que quand les
+deux jeux ont été finis (code/crossworldExtras.s, frCheckHeroUnlocked).
+
 À lancer après import_fr_gfx.py.
 
-Usage : python fr/patch_newgame_menu.py [aperçu.png]
+Usage : python fr/patch_newgame_menu.py [--lang=fr|en|de|it|es] [aperçu.png]
 """
 import os
 import subprocess
@@ -21,6 +24,7 @@ from common import decompressGfxData  # noqa: E402
 
 CMP = os.path.join(DISASM, 'precompressed', 'gfx_compressible', 'common', 'gfx_newfilescreen.cmp')
 SIZE = 0x67
+NEW_SIZE = 0x7f  # avec le bouton du héros (à garder égal aux gfxHeaders.s, $a7)
 BLACK = 3
 # Boutons : (première colonne, nombre de colonnes) dans la bande de tuiles 8x16.
 # La 1re colonne de chaque bouton est le séparateur « | ».
@@ -30,6 +34,7 @@ TEXT_ROWS = range(4, 15)  # lignes des lettres (0-2 : bordure, 3 et 15 : bois)
 # bouton (« i » : place d'une icône, à garder égale aux sprites de code/bank2.s)
 WIDE = 17
 ORDERS = [('AGES', 'SEASONS'), ('SEASONS', 'AGES')]
+HERO = {'en': 'HERO', 'fr': 'HÉROS', 'de': 'HELD', 'it': 'EROE', 'es': 'HÉROE'}
 
 # Lettres du menu, lignes 4 à 14 de la bande
 GLYPHS = {
@@ -37,6 +42,11 @@ GLYPHS = {
     'G': ['.####.', '######', '##..##', '##..##', '##....', '##.###', '##.###', '##..##', '##..##', '######', '.####.'],
     'E': ['#####', '#####', '##...', '##...', '#####', '#####', '##...', '##...', '##...', '#####', '#####'],
     'S': ['.#####', '######', '##....', '##....', '#####.', '.#####', '....##', '....##', '....##', '######', '#####.'],
+    'H': ['##..##', '##..##', '##..##', '##..##', '######', '######', '##..##', '##..##', '##..##', '##..##', '##..##'],
+    'É': ['...##', '..##.', '.....', '#####', '#####', '##...', '#####', '#####', '##...', '#####', '#####'],
+    'R': ['#####.', '######', '##..##', '##..##', '##..##', '######', '#####.', '##.##.', '##..##', '##..##', '##..##'],
+    'L': ['##...', '##...', '##...', '##...', '##...', '##...', '##...', '##...', '##...', '#####', '#####'],
+    'D': ['#####.', '######', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '######', '#####.'],
     '>': ['.......', '.......', '.......', '....#..', '....##.', '#######', '....##.', '....#..', '.......', '.......', '.......'],
     'O': ['.####.', '######', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '######', '.####.'],
     'N': ['#...##', '##..##', '###.##', '######', '######', '######', '##.###', '##..##', '##..##', '##..##', '##..##'],
@@ -94,6 +104,7 @@ def wood(px, button):
 
 
 def main():
+    lang = next((a[7:] for a in sys.argv if a.startswith('--lang=')), 'fr')
     with open(CMP, 'rb') as f:
         raw = f.read()
     data = decompressGfxData(raw, 1, SIZE, raw[0])[1]
@@ -139,7 +150,24 @@ def main():
         for y in range(16):
             px[y][x0:x0 + WIDE * 8] = bg[y]
 
+    # Bouton du héros : 12 colonnes ajoutées après les autres
+    word = HERO[lang]
+    bg = [left[y] + inner[y] for y in range(16)]
+    total = 16 + 4 + sum(len(GLYPHS[ch][0]) + 1 for ch in word) - 1
+    x = icon = (len(bg[0]) - total) // 2
+    x += 16 + 4
+    for ch in word:
+        for gy, row in enumerate(GLYPHS[ch]):
+            for gx, c in enumerate(row):
+                if c == '#':
+                    bg[TEXT_ROWS[0] + gy][x + gx] = BLACK
+        x += len(GLYPHS[ch][0]) + 1
+    print('  %s : Triforce à x = %d (largeur %d)' % (word, icon, total))
+    for y in range(16):
+        px[y] += bg[y]
+
     new = bytes(to_data(px))
+    assert len(new) == (NEW_SIZE + 1) * 16
     with tempfile.TemporaryDirectory() as tmp:
         src, dst = os.path.join(tmp, 'in.bin'), os.path.join(tmp, 'out.cmp')
         with open(src, 'wb') as f:
@@ -148,17 +176,18 @@ def main():
                        check=True, stdout=subprocess.DEVNULL)
         with open(dst, 'rb') as f:
             cmp = f.read()
-    assert decompressGfxData(cmp, 1, SIZE, cmp[0])[1] == new
+    assert decompressGfxData(cmp, 1, NEW_SIZE, cmp[0])[1] == new
     with open(CMP, 'wb') as f:
         f.write(cmp)
 
-    if len(sys.argv) > 1:
+    preview = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if preview:
         from PIL import Image
         im = Image.new('L', (len(px[0]), 16))
         for y in range(16):
             for x in range(len(px[0])):
                 im.putpixel((x, y), (255, 170, 85, 0)[px[y][x]])
-        im.resize((im.width * 3, 48), Image.NEAREST).save(sys.argv[1])
+        im.resize((im.width * 3, 48), Image.NEAREST).save(preview[0])
     print('menu nouvelle partie : AGES -> SEASONS / SEASONS -> AGES')
 
 

@@ -24,6 +24,11 @@
       "en": "Comfort"
     },
     {
+      "id": "plus",
+      "fr": "Du jeu en plus",
+      "en": "More to play"
+    },
+    {
       "id": "look",
       "fr": "Affichage et écriture",
       "en": "Display and lettering"
@@ -241,6 +246,21 @@
       }
     },
     {
+      "id": "soft_soil",
+      "group": "full",
+      "offset": "0x3feb",
+      "default": false,
+      "new": true,
+      "fr": "Terre meuble sur la carte",
+      "en": "Soft soil on the map",
+      "frDesc": "Une pousse clignote sur la carte là où tu peux encore planter une Graine Gasha.\n- seulement sur les cases où tu es déjà passé\n- une fois la graine plantée : elle disparaît",
+      "enDesc": "A sprout blinks on the map wherever you can still plant a Gasha Seed.\n- only on the squares you have already been to\n- once the seed is planted: it disappears",
+      "preview": {
+        "on": "soft_soil_on.png",
+        "off": "soft_soil_off.png"
+      }
+    },
+    {
       "id": "less_grind",
       "group": "comfort",
       "offset": "0x3fff",
@@ -268,6 +288,141 @@
       "preview": {
         "on": "gba_shop_on.png",
         "off": "gba_shop_off.png"
+      }
+    },
+    {
+      "id": "short_scenes",
+      "group": "comfort",
+      "offset": "0x3fec",
+      "default": false,
+      "new": true,
+      "fr": "Scènes répétées plus courtes",
+      "en": "Shorter repeated scenes",
+      "frDesc": "- Harpe et flûte : l'air se joue presque 3 fois plus vite\n- Voyage dans le temps (Ages) : 5 secondes au lieu de 11\n- Changement de saison (Seasons) : 2 fois plus rapide",
+      "enDesc": "- Harp and flute: the tune plays almost 3 times faster\n- Time travel (Ages): 5 seconds instead of 11\n- Changing the season (Seasons): twice as fast",
+      "preview": {
+        "on": "short_scenes_on.png",
+        "off": "short_scenes_off.png"
+      }
+    },
+    {
+      "id": "gale_dungeon",
+      "group": "comfort",
+      "offset": "0x3fea",
+      "default": true,
+      "new": true,
+      "fr": "Graine Vent dans un donjon",
+      "en": "Gale Seed in a dungeon",
+      "frDesc": "Dans un donjon, une Graine Vent te ramène à l'entrée.\n- ce que tu y as fait est gardé : coffres, portes, clés\n- le jeu te le dit quand tu obtiens tes premières Graines Vent",
+      "enDesc": "In a dungeon, a Gale Seed takes you back to the entrance.\n- what you did there is kept: chests, doors, keys\n- the game tells you when you get your first Gale Seeds",
+      "preview": {
+        "on": "gale_dungeon_on_{lang}.png",
+        "off": "gale_dungeon_off_{lang}.png"
+      }
+    },
+    {
+      "id": "hold_swim",
+      "group": "comfort",
+      "offset": "0x3fed",
+      "default": true,
+      "new": true,
+      "fr": "Nager sans marteler les touches",
+      "en": "Swim without mashing",
+      "frDesc": "Avec le costume de sirène (Ages), garder la direction appuyée suffit pour nager.\n- appuyer plusieurs fois marche toujours, comme avant",
+      "enDesc": "With the Mermaid Suit (Ages), holding the direction is enough to swim.\n- tapping it still works, as before",
+      "preview": {
+        "on": "hold_swim_on.png",
+        "off": "hold_swim_off.png"
+      }
+    },
+    {
+      "id": "no_beep",
+      "group": "comfort",
+      "offset": "0x3fee",
+      "default": false,
+      "new": true,
+      "fr": "Pas de bip quand il reste peu de cœurs",
+      "en": "No low-heart beep",
+      "frDesc": "Le son répété des derniers cœurs est coupé. Rien d'autre ne change.",
+      "enDesc": "The repeated sound of the last hearts is off. Nothing else changes.",
+      "preview": {
+        "on": "no_beep_on.png",
+        "off": "no_beep_off.png"
+      }
+    },
+    {
+      "id": "boss_cave",
+      "group": "plus",
+      "offset": "0x3fdc",
+      "default": true,
+      "new": true,
+      "fr": "Grotte des boss",
+      "en": "Boss cave",
+      "frDesc": "Une fois une aventure finie, un portail s'ouvre à l'entrée de son tout premier donjon (Ages : Sentier Bojo, Seasons : Grotte du Héros).\n- les 8 boss à la suite, dans leurs vraies salles\n- entre deux : 3 cœurs, des bombes et des graines\n- à la fin : un anneau à faire évaluer\n- pour abandonner : une Graine Vent\n- autant de fois que tu veux",
+      "enDesc": "Once an adventure is finished, a portal opens at the entrance of its very first dungeon (Ages: Maku Path, Seasons: Hero's Cave).\n- the 8 bosses in a row, in their real rooms\n- in between: 3 hearts, bombs and seeds\n- at the end: a ring to appraise\n- to give up: a Gale Seed\n- as many times as you like",
+      "preview": {
+        "on": "boss_cave_on_{lang}.png",
+        "off": "boss_cave_off.png"
+      }
+    },
+    {
+      "id": "three_rings",
+      "group": "plus",
+      "offset": "0x3fde",
+      "default": false,
+      "new": true,
+      "fr": "Trois anneaux à la fois",
+      "en": "Three rings at once",
+      "frDesc": "Au lieu d'un seul, tu peux porter 3 anneaux de ta boîte.\n- pas de cumul : pour les dégâts, seul le meilleur bonus compte\n- les défauts des anneaux restent\n- dans le menu : A pour mettre ou enlever chaque anneau",
+      "enDesc": "Wear 3 rings from your ring box instead of just one.\n- no stacking: for damage, only the best bonus counts\n- the drawbacks of the rings remain\n- in the menu: A puts each ring on or off",
+      "preview": {
+        "on": "three_rings_on.png",
+        "off": "three_rings_off.png"
+      }
+    },
+    {
+      "id": "ring_attacks",
+      "group": "plus",
+      "offset": "0x3fdd",
+      "default": true,
+      "new": true,
+      "fr": "Attaquer quand on est transformé",
+      "en": "Attack while transformed",
+      "frDesc": "Un anneau te change en créature ? Avec A ou B, tu as maintenant son attaque :\n- Octorok : une pierre\n- Moblin : une flèche\n- Like Like : une bouche qui avale\n- Subrosien : du feu, dès que tu as des Graines Braise\n- Link d'autrefois : un rayon d'épée",
+      "enDesc": "A ring turns you into a creature? With A or B you now have its attack:\n- Octorok: a rock\n- Moblin: an arrow\n- Like Like: a mouth that swallows\n- Subrosian: fire, once you have Ember Seeds\n- Old-school Link: a sword beam",
+      "preview": {
+        "on": "ring_attacks_on.png",
+        "off": "ring_attacks_off.png"
+      }
+    },
+    {
+      "id": "bombchus",
+      "group": "plus",
+      "offset": "0x3fdf",
+      "default": false,
+      "new": true,
+      "fr": "Des Missiles laissés par les ennemis",
+      "en": "Bombchus dropped by enemies",
+      "frDesc": "Dans les jeux d'origine, les Missiles (Bombchus) ne se trouvent presque nulle part.\n- une fois que tu en as eu, les ennemis en laissent parfois à la place de bombes\n- on peut en porter 99, comme avant",
+      "enDesc": "In the original games, Bombchus can hardly be found anywhere.\n- once you have had some, enemies sometimes drop them instead of bombs\n- you can carry 99, as before",
+      "preview": {
+        "on": "bombchus_on.png",
+        "off": "bombchus_off.png"
+      }
+    },
+    {
+      "id": "goron_tree",
+      "group": "plus",
+      "offset": "0x3fe9",
+      "default": false,
+      "new": true,
+      "fr": "Arbre à graines au mont Goron",
+      "en": "Seed tree in Goron Mountain",
+      "frDesc": "Dans Seasons, le mont Goron n'avait pas d'arbre.\n- des Graines Pégase à cueillir\n- une arrivée de plus pour les Graines Vent",
+      "enDesc": "In Seasons, Goron Mountain had no tree.\n- Pegasus Seeds to pick\n- one more destination for Gale Seeds",
+      "preview": {
+        "on": "goron_tree_on.png",
+        "off": "goron_tree_off.png"
       }
     },
     {

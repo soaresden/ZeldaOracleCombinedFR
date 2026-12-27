@@ -161,6 +161,10 @@ def test_game(game, problems):
         return
     open_completion(r)
     st = state(r)
+    if not r.pb.memory[0, 0x3ffb]:   # OPT_COMPLETION éteinte : le menu ne doit pas s'ouvrir
+        check(problems, (st['mode'], st['num']) != (0, 7), '%s : option éteinte, pas de menu' % game)
+        r.pb.stop(save=False)
+        return
     shot(r, 'resume')
     expected = len(SET_HEARTS) + len(SET_CONTAINERS) + len(SET_ESSENCES) + len(SET_RINGS) + trade_done
     check(problems, st['mode'] == 0 and st['num'] == 7, '%s : résumé ouvert (7 lignes)' % game)

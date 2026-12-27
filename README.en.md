@@ -29,6 +29,11 @@ ROM in your browser (nothing is uploaded). No ROM is distributed here.
   shows the order (Ages then Seasons, or the other way round), and so does each
   save file. The second game is a **linked game** (as if you had entered the other game's secret):
   the real ending (Twinrova, Ganon) is kept.
+- **"Hero" button**: once both games are finished, a third button shows up when
+  creating a file, like the "Hero's Secret" of the original games: you start
+  with one more heart and the Victory Ring to appraise. (Second game finished
+  before v2.2? Just beat Ganon again: the original games don't record that
+  ending.)
 - **Second game's intro**: the first time you go to the other game, its intro
   plays normally (the original hack skipped it for Seasons). As in the original
   games, the linked game starts with the wooden sword (no shield: Impa gives it
@@ -71,9 +76,20 @@ one to Seasons (in each game, one of them leads back to town).
 | Nothing is lost for good | In the original games, finishing one game before the other closed some places and lost 4 rings. Here, a single playthrough is enough to find everything:<br>• Hero's Cave: open from the first adventure (in Seasons, the second cave replaces the first one once its 3 chests are open)<br>• Seas of Storms in Ages: both open, the second one once the pirates are gone<br>• 4 lost rings: given as a bonus by Mamamu, Plen, the master diver and the temple fairy<br>• Victory Ring: given by Vasu once Ganon is defeated<br>Based on d0k3's research. |
 | 100% counter | Start menu, 3rd page: A on the heart pieces. What you already have, and the total percentage:<br>• heart pieces and containers<br>• essences<br>• rings<br>• trading sequence, and where to go next<br>• secrets between the games<br>A on a row shows what is missing, with its map square (◄ ► for the pages). |
 | Heart pieces on the map | A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square); it disappears once taken. |
+| Soft soil on the map | A sprout blinks on the map wherever a Gasha Seed can still be planted (visited squares only). |
 | **Comfort** | |
 | Less grinding | • Vasu: appraises all rings in a row (hold B to stop)<br>• Random ring: first one you don't have<br>• Heart pieces: more often from Maple (x4; she also picks it up later) and Gasha nuts (x2)<br>• Rupee ring: 5,000 rupees instead of 10,000<br>• Sign and appraisal rings: 50 instead of 100<br>• Goron dance: 2 mistakes allowed, and the prize is the ring you miss<br>d0k3's list. |
 | Advance shop | Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons), without brightening the colors like the real GBA mode. Idea taken from the [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/) patch. |
+| Shorter repeated scenes | • Harp and flute: almost 3 times faster<br>• Time travel: 5 seconds instead of 11<br>• Changing the season: twice as fast |
+| Gale Seed in a dungeon | Takes you back to the entrance, keeping everything you did there. The game says so when you get your first Gale Seeds. |
+| Swim without mashing | Mermaid Suit (Ages): holding the direction is enough. |
+| No low-heart beep | Turns off the repeated sound of the last hearts. |
+| **More to play** | |
+| Boss cave | Adventure finished: a portal opens at the entrance of its very first dungeon (Ages: Maku Path, Seasons: Hero's Cave).<br>• the 8 bosses in a row, in their real rooms<br>• in between: 3 hearts, bombs and seeds<br>• at the end: a ring to appraise<br>• to give up: a Gale Seed |
+| Three rings at once | Instead of just one. No stacking: for damage, only the best bonus counts, and the drawbacks remain. |
+| Attack while transformed | A or B uses the creature's attack:<br>• Octorok: a rock<br>• Moblin: an arrow<br>• Like Like: a mouth that swallows<br>• Subrosian: fire (once you have Ember Seeds)<br>• Old-school Link: a sword beam |
+| Bombchus dropped by enemies | Once you have had some, enemies sometimes drop Bombchus instead of bombs. |
+| Seed tree in Goron Mountain | In Seasons: Pegasus Seeds, and one more destination for Gale Seeds. |
 | **Display and lettering** | |
 | Tight letters | Letters follow each other without wide gaps: dialogues take fewer lines. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions. |
 | Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
@@ -109,7 +125,7 @@ version (`fr/port_hud_bottom.py`). Build: `./build_hud_all.sh`.
 | Font | `fr/import_fr_font.py`: European font (extra accented glyphs). |
 | Title, icons | `fr/import_title.py` (`fr/title_combined.png`, see `fr/title_src/`), `fr/make_hud_icons.py`. |
 | Code | Branch [`fr/crossworld1`](https://github.com/soaresden/oracles-disasm/tree/fr/crossworld1) of the fork: 3rd text base (the translations don't fit in the US text addressing), options, menus, icons, warning, automatic secrets, markers, secrets tracker (Farore's list moved out of bank 2), fixes. |
-| Tests | `fr/test_items.py` (PyBoy): in both games, every item given the way the game does, with a level of 0, dungeon items (map, compass, keys) in all 8 dungeons, then after a round trip between the games; checks the inventory and the menu display. `fr/fuzz_menus.py`: random presses in the menus (map, Select, Vasu shortcut, tracker, rings) watching that no item appears or disappears. `fr/test_completion.py`: 100% tracker and map hearts. `fr/test_secrets_max.py`: Farore's return secrets and Tingle with items already maxed out, low health beep beyond 16 hearts. `build.sh` stops if bank 0 (shared by both games) differs between Ages and Seasons. |
+| Tests | `fr/test_items.py` (PyBoy): in both games, every item given the way the game does, with a level of 0, dungeon items (map, compass, keys) in all 8 dungeons, then after a round trip between the games; checks the inventory and the menu display. `fr/fuzz_menus.py`: random presses in the menus (map, Select, Vasu shortcut, tracker, rings) watching that no item appears or disappears. `fr/test_completion.py`: 100% tracker and map hearts. `fr/test_secrets_max.py`: Farore's return secrets and Tingle with items already maxed out, low health beep beyond 16 hearts. `fr/test_fins.py`: ending of both games, what it writes in the save. `build.sh` stops if bank 0 (shared by both games) differs between Ages and Seasons. |
 | Release | `fr/make_release.py`: 160×144 screenshots and zip (patches, readme, ROM joining scripts); romhacking.net form in `romhacking/SUBMISSION.md` (French). |
 | Patches | `fr/bps.py`, `fr/make_patches.py`: one BPS patch per language, from "Ages EU ROM + Seasons EU ROM" to the final ROM (`docs/patches/`). |
 

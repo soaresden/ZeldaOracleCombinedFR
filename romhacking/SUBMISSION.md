@@ -69,9 +69,20 @@ Going for 100%:
 - Nothing is lost for good (100% in a single playthrough): opens the places and gives the rings that the order of the two games closed for good [on]
 - 100% counter in the Start menu: what is missing, with its map square [on]
 - Heart pieces still to collect on the map [off]
+- Soft soil (Gasha Seeds) on the map [off]
 Comfort:
 - Less grinding: rings appraised in a row, missing rings first, better odds for heart pieces, lower totals for the reward rings, easier Goron dance [off]
 - Advance shop (GBA bonus) without the GBA's brightened colors [on]
+- Shorter repeated scenes: harp, flute, time travel, changing the season [off]
+- Gale Seed in a dungeon: back to the entrance [on]
+- Swim without mashing: holding the direction is enough with the Mermaid Suit [on]
+- No low-heart beep [off]
+More to play:
+- Boss cave: once an adventure is finished, the 8 bosses in a row, and a ring at the end [on]
+- Three rings at once, without stacking [off]
+- Attack while transformed by a ring: rock, arrow, fire, sword beam... [on]
+- Bombchus dropped by enemies [off]
+- Seed tree in Goron Mountain [off]
 Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
 - Current game icon in the status bar [on]
@@ -84,7 +95,15 @@ The BPS patches apply to BOTH European ROMs joined end to end (Ages first): see 
 
 Version history:
 
-2.2 - Three new options. 100% possible in a single playthrough: the places and rings that the order of the two games closed for good (Hero's Cave, both Seas of Storms, 4 rings, Victory Ring), based on d0k3's research. Less grinding: rings appraised in a row, missing rings first, better odds for heart pieces from Maple and Gasha nuts, lower totals for the reward rings, 2 mistakes allowed in the Goron dance (d0k3's list). Tight letters: dialogues take fewer lines. New game screen: shows the order of the two games, and so does each file; the Game Link button, useless here, is gone. Fixed in Ages: the animal could stay silent in the Fairies' Woods when his quest had been skipped with an item from Seasons, and Symmetry's bridge was never built. German: in the shop, the Gasha Seed's text ran into another one. Existing saves keep working.
+2.2 - 13 new options.
+More to play: boss cave (the 8 bosses in a row once an adventure is finished), three rings at once, the creature's attack while transformed by a ring, Bombchus dropped by enemies, seed tree in Goron Mountain.
+Comfort: less grinding (d0k3's list), Gale Seed in a dungeon, swim without mashing, shorter repeated scenes, no low-heart beep.
+100%: possible in a single playthrough, based on d0k3's research; soft soil on the map.
+Display: tight letters, dialogues take fewer lines.
+Both games finished: a "Hero" button for a new game, like the Hero's Secret.
+New game and file screens show the order of the two games; the Game Link button, useless here, is gone.
+Fixed in Ages: the animal could stay silent in the Fairies' Woods, and Symmetry's bridge was never built. In Seasons: the icon of the harp and of the Magnetic Gloves turned black after a text. German: the shop's Gasha Seed text ran into another one.
+Existing saves keep working.
 
 2.1 - Door to the other game: two settings instead of one, an idea of pixelarchivist. Where: Vasu's shop, Farore's in the Maku Tree, or both. When: from the start, or after the first adventure. Existing saves keep working.
 

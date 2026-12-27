@@ -66,6 +66,96 @@ ages:
       \x99Continuar?
         \opt()S\xd3 \opt()No
 
+# « after » : ce texte s'ajoute à la suite d'un texte du jeu (« Vous obtenez les Graines
+# Vent! »), option OPT_GALE_DUNGEON
+- group: 0x00
+  name: TX_FR_GALE_DUNGEON
+  after: TX_002c
+  text: &gale_dungeon
+    en: |-
+      In a dungeon,
+      they take you
+      back to the
+      entrance!
+    fr: |-
+      Dans un donjon,
+      elles vous
+      ram\xa5nent \xa0
+      l'entr\xa6e!
+    de: |-
+      Im Labyrinth
+      bringen sie dich
+      zur\xb0ck zum
+      Eingang!
+    it: |-
+      In un labirinto
+      ti riportano
+      all'ingresso!
+    es: |-
+      \x98En una mazmorra
+      te devuelven a
+      la entrada!
+
+# Grotte des boss (option OPT_BOSS_CAVE) : question du portail, puis récompense
+- group: 0x03
+  name: TX_FR_BOSS_CAVE
+  text: &boss_cave
+    en: |-
+      The eight bosses
+      await you!\stop
+      Fight them all?
+        \opt()Yes \opt()No
+    fr: |-
+      Les huit boss
+      vous attendent!\stop
+      Les combattre?
+        \opt()Oui \opt()Non
+    de: |-
+      Die acht Bosse
+      warten auf dich!\stop
+      Alle bek\xacmpfen?
+        \opt()Ja \opt()Nein
+    it: |-
+      Gli otto boss ti
+      aspettano!\stop
+      Vuoi sfidarli?
+        \opt()S\xd6 \opt()No
+    es: |-
+      \x98Los ocho jefes
+      te esperan!\stop
+      \x99Combatirlos?
+        \opt()S\xd3 \opt()No
+
+- group: 0x03
+  name: TX_FR_BOSS_CAVE_DONE
+  text: &boss_cave_done
+    en: |-
+      All eight bosses
+      are defeated!\stop
+      Here is your
+      reward!
+    fr: |-
+      Les huit boss
+      sont vaincus!\stop
+      Voici votre
+      r\xa6compense!
+    de: |-
+      Alle acht Bosse
+      sind besiegt!\stop
+      Hier ist deine
+      Belohnung!
+    it: |-
+      Hai sconfitto
+      gli otto boss!\stop
+      Ecco la tua
+      ricompensa!
+    es: |-
+      \x98Has vencido a
+      los ocho jefes!\stop
+      \x98Aqu\xd3 tienes tu
+      recompensa!
+
+
 seasons:
 - group: 0x03
   name: TX_VASU_WARP
@@ -73,3 +163,16 @@ seasons:
 - group: 0x03
   name: TX_FR_LINKED_WARNING
   text: *linked_warning
+
+- group: 0x00
+  name: TX_FR_GALE_DUNGEON
+  after: TX_002c
+  text: *gale_dungeon
+
+- group: 0x03
+  name: TX_FR_BOSS_CAVE
+  text: *boss_cave
+
+- group: 0x03
+  name: TX_FR_BOSS_CAVE_DONE
+  text: *boss_cave_done

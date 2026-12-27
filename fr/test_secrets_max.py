@@ -216,7 +216,8 @@ def beep(game):
             c.m[c.A('wLinkMaxHealth')], c.m[c.A('wLinkHealth')] = hearts * 4, health
             heard.clear()
             c.r.pb.tick(140, False)
-            if (0x60 in heard) != (4 * (health - 1) < hearts * 4):
+            low = 4 * (health - 1) < hearts * 4 and not c.m[0, 0x3fee]   # OPT_NO_BEEP : jamais de bip
+            if (0x60 in heard) != low:
                 bad.append('%d/%d' % (health, hearts * 4))
     c.report('bip de vie faible', not bad, ' ' + ' '.join(bad) if bad else '')
 
@@ -238,6 +239,10 @@ TESTS = {'Farore %s (%s)' % (NAMES[i], g): (farore, g, i) for g in ('ages', 'sea
 TESTS.update({'bip de vie (%s)' % g: (beep, g) for g in ('ages', 'seasons')})
 TESTS.update({'Tingle, %d améliorations' % n: (tingle, n) for n in (1, 2, 3, 4)})
 TESTS.update({'vieille sauvegarde (%s)' % g: (load, g) for g in ('ages', 'seasons')})
+with open(rom, 'rb') as f:
+    f.seek(0x3ff5)   # OPT_AUTO_SECRETS éteinte : ces personnages demandent de taper le code, rien à échanger ici
+    if not f.read(1)[0]:
+        TESTS = {k: v for k, v in TESTS.items() if not k.startswith(('Farore', 'Tingle, 1 '))}
 
 if ONE:
     faulthandler.dump_traceback_later(TIMEOUT - 5, exit=True)

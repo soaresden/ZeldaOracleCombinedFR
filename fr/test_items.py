@@ -55,9 +55,19 @@ for _line in open(os.path.join(DIS, 'constants', 'treasure.s')):
         TREASURE_NAMES[int(_m.group(2), 16)] = _m.group(1).lower()
 
 
+def syms_folder():
+    """Dossier des .sym de la ROM testée : ZOC_SYMS (autre version), sinon ceux de sa langue
+    (out/zoc-<langue>.gbc, copiés par build_all.sh), sinon la dernière compilation"""
+    if 'ZOC_SYMS' in os.environ:
+        return os.environ['ZOC_SYMS']
+    m = re.match(r'zoc-(\w\w)\.gbc$', os.path.basename(ROM))
+    folder = os.path.join(ROOT, 'out', 'syms', m.group(1) if m else '')
+    return folder if m and os.path.exists(os.path.join(folder, 'ages.sym')) else DIS
+
+
 def load_syms(game):
     syms = {}
-    for line in open(os.path.join(os.environ.get('ZOC_SYMS', DIS), game + '.sym')):   # ZOC_SYMS : symboles d'une autre version
+    for line in open(os.path.join(syms_folder(), game + '.sym')):
         m = re.match(r'([0-9a-f]{2}):([0-9a-f]{4}) (\S+)', line)
         if m:
             # Même nom dans plusieurs banques (ex. loadTreasureDisplayData) : la banque 0 d'abord
