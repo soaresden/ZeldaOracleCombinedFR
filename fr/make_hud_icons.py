@@ -10,6 +10,9 @@ barre) : 0 = blanc, 1 = rouge, 2 = fond, 3 = noir.
   dalle (16x8) devant les portes de la boutique de Vasu (option « icônes des
   portes »), tuiles $3a-$3d. Porte de gauche = Ages, droite = Seasons
   dans les deux jeux.
+- gfx/common/gfx_fr_order_icons.bin : sprites 8x16 du choix de partie (ordre des
+  deux jeux) : sablier, soleil, flèche, sablier éteint, soleil éteint. Couleurs :
+  1 = noir, 2 = rouge, 3 = clair, 0 = transparent.
 
 Usage : python fr/make_hud_icons.py
 """
@@ -115,3 +118,27 @@ MAP_HEART = [
     '00000000',
 ]
 write(('common', 'gfx_fr_map_heart.bin'), to_2bpp(MAP_HEART[:8]) + to_2bpp(MAP_HEART[8:]))
+
+# Choix de partie : le dessin de la barre d'état en sprite (rouge -> 2, blanc -> 3,
+# noir -> 1), et sa version « éteinte » (silhouette d'une seule couleur)
+EMPTY = ['0' * 8] * 8
+ARROW = [
+    '00000000',
+    '00001000',
+    '00001100',
+    '11111110',
+    '00001100',
+    '00001000',
+    '00000000',
+    '00000000',
+]
+
+
+def order_icon(game, off):
+    rows = [r.translate(str.maketrans('0123', '0202' if off else '3201')) for r in ICONS[game]]
+    return to_2bpp(rows) + to_2bpp(EMPTY)
+
+
+write(('common', 'gfx_fr_order_icons.bin'),
+      order_icon('ages', False) + order_icon('seasons', False) + to_2bpp(ARROW) + to_2bpp(EMPTY)
+      + order_icon('ages', True) + order_icon('seasons', True))

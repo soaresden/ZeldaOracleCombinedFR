@@ -2,48 +2,32 @@
   "signature": "ZOCFROPT",
   "signatureOffset": "0x3fe0",
   "version": 1,
+  "groups": [
+    {
+      "id": "doors",
+      "fr": "D'un jeu à l'autre",
+      "en": "From one game to the other"
+    },
+    {
+      "id": "comfort",
+      "fr": "100 % et confort",
+      "en": "100% and comfort"
+    },
+    {
+      "id": "map",
+      "fr": "Carte et suivi",
+      "en": "Map and trackers"
+    },
+    {
+      "id": "look",
+      "fr": "Affichage et écriture",
+      "en": "Display and lettering"
+    }
+  ],
   "options": [
     {
-      "id": "title_combined",
-      "offset": "0x3ff0",
-      "default": true,
-      "fr": "Écran titre combiné Ages + Seasons",
-      "en": "Combined Ages + Seasons title screen",
-      "frDesc": "Dessin de pixelarchivist. Sinon, écran titre d'origine d'Oracle of Ages.",
-      "enDesc": "Drawn by pixelarchivist. Otherwise, the original Oracle of Ages title screen.",
-      "preview": {
-        "on": "title_combined_on.png",
-        "off": "title_combined_off.png"
-      }
-    },
-    {
-      "id": "vasu_shortcut",
-      "offset": "0x3ff1",
-      "default": true,
-      "fr": "Raccourci carte vers Vasu",
-      "en": "Map shortcut to Vasu",
-      "frDesc": "Sur la carte, A sur la case de Vasu propose d'aller dans sa boutique (bagues, et porte vers l'autre jeu si elle est chez lui).",
-      "enDesc": "On the map, A on Vasu's square offers to warp to his shop (rings, and the door to the other game if it is there).",
-      "preview": {
-        "on": "vasu_shortcut_on_{lang}.png",
-        "off": "vasu_shortcut_off_{lang}.png"
-      }
-    },
-    {
-      "id": "door_icons",
-      "offset": "0x3ff2",
-      "default": true,
-      "fr": "Icônes devant les portes entre les jeux",
-      "en": "Icons in front of the doors between the games",
-      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
-      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
-      "preview": {
-        "on": "door_icons_on.png",
-        "off": "door_icons_off.png"
-      }
-    },
-    {
       "id": "doors_place",
+      "group": "doors",
       "offset": "0x3ffc",
       "default": 0,
       "fr": "Porte vers l'autre jeu : où",
@@ -79,6 +63,7 @@
     },
     {
       "id": "doors_later",
+      "group": "doors",
       "offset": "0x3ffd",
       "default": 0,
       "fr": "Porte vers l'autre jeu : quand",
@@ -107,20 +92,22 @@
       ]
     },
     {
-      "id": "hud_game_icon",
-      "offset": "0x3ff3",
+      "id": "door_icons",
+      "group": "doors",
+      "offset": "0x3ff2",
       "default": true,
-      "fr": "Icône du jeu en cours dans la barre",
-      "en": "Current game icon in the status bar",
-      "frDesc": "Sablier dans Ages, soleil dans Seasons, à côté des rubis.",
-      "enDesc": "Hourglass in Ages, sun in Seasons, next to the rupees.",
+      "fr": "Icônes devant les portes entre les jeux",
+      "en": "Icons in front of the doors between the games",
+      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
+      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
       "preview": {
-        "on": "hud_game_icon_on.png",
-        "off": "hud_game_icon_off.png"
+        "on": "door_icons_on.png",
+        "off": "door_icons_off.png"
       }
     },
     {
       "id": "linked_warning",
+      "group": "doors",
       "offset": "0x3ff4",
       "default": true,
       "fr": "Avertissement avant la partie liée",
@@ -134,6 +121,7 @@
     },
     {
       "id": "auto_secrets",
+      "group": "doors",
       "offset": "0x3ff5",
       "default": true,
       "fr": "Codes entre les jeux automatiques",
@@ -148,7 +136,67 @@
       }
     },
     {
+      "id": "full_completion",
+      "group": "comfort",
+      "offset": "0x3ffe",
+      "default": true,
+      "new": true,
+      "fr": "100 % possible en une seule partie",
+      "en": "100% possible in a single playthrough",
+      "frDesc": "Dans les jeux d'origine, l'ordre des deux aventures ferme des lieux et des anneaux. Ici, tout finit par s'ouvrir : la Grotte du Héros dès la première aventure (dans Seasons, une fois les 3 coffres de la première grotte ouverts), les deux Mers des Tempêtes d'Ages (après le départ des pirates), et les 4 anneaux perdus, donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple. Vasu donne l'anneau de la Victoire une fois Ganon vaincu. D'après les recherches de d0k3.",
+      "enDesc": "In the original games, the order of the two adventures closes some places and rings for good. Here everything opens in the end: the Hero's Cave from the first adventure (in Seasons, once the 3 chests of the first cave are open), both Seas of Storms in Ages (once the pirates are gone), and the 4 lost rings, given as a bonus by Mamamu, Plen, the master diver and the temple fairy. Vasu gives the Victory Ring once Ganon is defeated. Based on d0k3's research.",
+      "preview": {
+        "on": "full_completion_on.png",
+        "off": "full_completion_off.png"
+      }
+    },
+    {
+      "id": "less_grind",
+      "group": "comfort",
+      "offset": "0x3fff",
+      "default": false,
+      "new": true,
+      "fr": "Moins de répétition",
+      "en": "Less grinding",
+      "frDesc": "Vasu évalue tous les anneaux à la suite (B maintenu pour arrêter). Un anneau au hasard est d'abord un anneau que tu n'as pas. Le quart de cœur sort plus souvent chez Maple (x4) et dans les noix Gasha (x2). Anneaux à mériter : 5 000 rubis au lieu de 10 000, 50 pancartes et 50 anneaux au lieu de 100. Danse des Gorons : 2 fautes permises. Liste de d0k3.",
+      "enDesc": "Vasu appraises all your rings in a row (hold B to stop). A random ring is one you don't have yet, if there is one left. The heart piece comes more often from Maple (x4) and Gasha nuts (x2). Rings to earn: 5,000 rupees instead of 10,000, 50 signs and 50 rings instead of 100. Goron dance: 2 mistakes allowed. d0k3's list.",
+      "preview": {
+        "on": "less_grind_on_{lang}.png",
+        "off": "less_grind_off_{lang}.png"
+      }
+    },
+    {
+      "id": "gba_shop",
+      "group": "comfort",
+      "offset": "0x3ff9",
+      "hudOffset": "0x3ff1",
+      "default": true,
+      "fr": "Boutique Advance (bonus GBA)",
+      "en": "Advance shop (GBA bonus)",
+      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons) : bagues GBA et graines Gasha. Les couleurs restent celles de la GBC (le mode GBA les éclaircit pour l'écran sombre de la GBA). Idée reprise du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>.",
+      "enDesc": "Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons): GBA rings and Gasha seeds. Colors stay GBC ones (GBA mode brightens them for the GBA's dark screen). Idea taken from the <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a> patch.",
+      "preview": {
+        "on": "gba_shop_on.png",
+        "off": "gba_shop_off.png"
+      }
+    },
+    {
+      "id": "vasu_shortcut",
+      "group": "map",
+      "offset": "0x3ff1",
+      "default": true,
+      "fr": "Raccourci carte vers Vasu",
+      "en": "Map shortcut to Vasu",
+      "frDesc": "Sur la carte, A sur la case de Vasu propose d'aller dans sa boutique (bagues, et porte vers l'autre jeu si elle est chez lui).",
+      "enDesc": "On the map, A on Vasu's square offers to warp to his shop (rings, and the door to the other game if it is there).",
+      "preview": {
+        "on": "vasu_shortcut_on_{lang}.png",
+        "off": "vasu_shortcut_off_{lang}.png"
+      }
+    },
+    {
       "id": "reward_markers",
+      "group": "map",
       "offset": "0x3ff7",
       "default": false,
       "fr": "Récompenses à récupérer sur la carte",
@@ -161,20 +209,8 @@
       }
     },
     {
-      "id": "secrets_tracker",
-      "offset": "0x3ff8",
-      "default": true,
-      "fr": "Suivi des codes dans le menu Start",
-      "en": "Secrets tracker in the Start menu",
-      "frDesc": "Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux et où en est chacun. Dans l'aventure 1, disponible une fois celle-ci finie.",
-      "enDesc": "Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games and where each one stands. In adventure 1, available once it is finished.",
-      "preview": {
-        "on": "secrets_tracker_on_{lang}.png",
-        "off": "secrets_tracker_off_{lang}.png"
-      }
-    },
-    {
       "id": "map_hearts",
+      "group": "map",
       "offset": "0x3ffa",
       "hudOffset": "0x3ff2",
       "default": false,
@@ -188,7 +224,22 @@
       }
     },
     {
+      "id": "secrets_tracker",
+      "group": "map",
+      "offset": "0x3ff8",
+      "default": true,
+      "fr": "Suivi des codes dans le menu Start",
+      "en": "Secrets tracker in the Start menu",
+      "frDesc": "Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux et où en est chacun. Dans l'aventure 1, disponible une fois celle-ci finie.",
+      "enDesc": "Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games and where each one stands. In adventure 1, available once it is finished.",
+      "preview": {
+        "on": "secrets_tracker_on_{lang}.png",
+        "off": "secrets_tracker_off_{lang}.png"
+      }
+    },
+    {
       "id": "completion",
+      "group": "map",
       "offset": "0x3ffb",
       "hudOffset": "0x3ff3",
       "hudFrDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
@@ -204,21 +255,37 @@
       }
     },
     {
-      "id": "gba_shop",
-      "offset": "0x3ff9",
-      "hudOffset": "0x3ff1",
-      "default": true,
-      "fr": "Boutique Advance (bonus GBA)",
-      "en": "Advance shop (GBA bonus)",
-      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons) : bagues GBA et graines Gasha. Les couleurs restent celles de la GBC (le mode GBA les éclaircit pour l'écran sombre de la GBA). Idée reprise du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>.",
-      "enDesc": "Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons): GBA rings and Gasha seeds. Colors stay GBC ones (GBA mode brightens them for the GBA's dark screen). Idea taken from the <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a> patch.",
+      "id": "tight_text",
+      "group": "look",
+      "offset": "0x3fef",
+      "default": false,
+      "new": true,
+      "fr": "Lettres resserrées",
+      "en": "Tight letters",
+      "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre : les dialogues tiennent sur moins de lignes et se lisent plus vite. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333.",
+      "enDesc": "Letters follow each other without wide gaps, like in a book: dialogues take fewer lines and read faster. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions.",
       "preview": {
-        "on": "gba_shop_on.png",
-        "off": "gba_shop_off.png"
+        "on": "tight_text_on_{lang}.png",
+        "off": "tight_text_off_{lang}.png"
+      }
+    },
+    {
+      "id": "hud_game_icon",
+      "group": "look",
+      "offset": "0x3ff3",
+      "default": true,
+      "fr": "Icône du jeu en cours dans la barre",
+      "en": "Current game icon in the status bar",
+      "frDesc": "Sablier dans Ages, soleil dans Seasons, à côté des rubis.",
+      "enDesc": "Hourglass in Ages, sun in Seasons, next to the rupees.",
+      "preview": {
+        "on": "hud_game_icon_on.png",
+        "off": "hud_game_icon_off.png"
       }
     },
     {
       "id": "hud_bottom",
+      "group": "look",
       "offset": "0x3ff6",
       "hudOffset": "0x3ff0",
       "hudDefault": true,
@@ -232,6 +299,20 @@
       "preview": {
         "on": "hud_bottom_on.png",
         "off": "hud_bottom_off.png"
+      }
+    },
+    {
+      "id": "title_combined",
+      "group": "look",
+      "offset": "0x3ff0",
+      "default": true,
+      "fr": "Écran titre combiné Ages + Seasons",
+      "en": "Combined Ages + Seasons title screen",
+      "frDesc": "Dessin de pixelarchivist. Sinon, écran titre d'origine d'Oracle of Ages.",
+      "enDesc": "Drawn by pixelarchivist. Otherwise, the original Oracle of Ages title screen.",
+      "preview": {
+        "on": "title_combined_on.png",
+        "off": "title_combined_off.png"
       }
     }
   ]

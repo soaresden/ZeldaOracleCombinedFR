@@ -3,8 +3,8 @@
 Formulaire : https://www.romhacking.net/hacks/addentrypage/ (Submissions → Submit Files).
 Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 
-- zip : `out/release/ZeldaOraclesCombined-v2.1.zip` (5 patchs BPS, `readme.txt`,
-  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 2.1 --no-shots`
+- zip : `out/release/ZeldaOraclesCombined-v2.2.zip` (5 patchs BPS, `readme.txt`,
+  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 2.2 --no-shots`
 - captures 160×144 : `docs/screenshots/`, en ligne sur GitHub Pages (URLs ci-dessous,
   à coller directement : la Scratchpad n'est pas nécessaire)
 
@@ -17,9 +17,9 @@ Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 | Platform | `Game Boy` (la GBC est rangée sous Game Boy sur le site) |
 | Game | `Legend of Zelda, The: Oracle of Ages` (une seule fiche jeu possible ; Seasons est cité dans la description) |
 | Author | `soaresden` |
-| Version | `2.1` |
+| Version | `2.2` |
 | Release Date | la date d'envoi |
-| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.1/ZeldaOraclesCombined-v2.1.zip` |
+| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2/ZeldaOraclesCombined-v2.2.zip` |
 
 ## Media
 
@@ -69,12 +69,17 @@ Options (default in brackets):
 - 100% tracker in the Start menu: what is missing, with its map square [on]
 - Advance shop (GBA bonus) without the GBA's brightened colors [on]
 - Status bar at the bottom of the screen, like Link's Awakening [off]
+- 100% possible in a single playthrough: opens the places and gives the rings that the order of the two games closed for good [on]
+- Less grinding: rings appraised in a row, missing rings first, better odds for heart pieces, lower totals for the reward rings, easier Goron dance [off]
+- Tight letters: dialogues take fewer lines [off]
 
 Also fixed from the original crossworld hack: crash at the end of the intro, used key items coming back after two changes of game, rings partly lost when changing games, seed trees in Ages drawn with status bar digits, kid's name/character and game ID not carried over, rupees and counters half copied, shop prices in Ages hidden by status bar icons, items from the other game blocking the story (past portal below the Maku Tree, companion flute, Ambi's guards), Pyramid Jewel replaced by an Ages item in a Seasons linked game.
 
 The BPS patches apply to BOTH European ROMs joined end to end (Ages first): see readme.txt (join_roms.bat / join_roms.sh included). A ROM made from the patches has the default options; use the web page to change them.
 
 Version history:
+
+2.2 - Three new options. 100% possible in a single playthrough: the places and rings that the order of the two games closed for good (Hero's Cave, both Seas of Storms, 4 rings, Victory Ring), based on d0k3's research. Less grinding: rings appraised in a row, missing rings first, better odds for heart pieces from Maple and Gasha nuts, lower totals for the reward rings, 2 mistakes allowed in the Goron dance (d0k3's list). Tight letters: dialogues take fewer lines. New game screen: shows the order of the two games, and so does each file; the Game Link button, useless here, is gone. Fixed in Ages: the animal could stay silent in the Fairies' Woods when his quest had been skipped with an item from Seasons, and Symmetry's bridge was never built. German: in the shop, the Gasha Seed's text ran into another one. Existing saves keep working.
 
 2.1 - Door to the other game: two settings instead of one, an idea of pixelarchivist. Where: Vasu's shop, Farore's in the Maku Tree, or both. When: from the start, or after the first adventure. Existing saves keep working.
 
@@ -103,7 +108,7 @@ Version history:
 1.0 - First release.
 
 Sources: https://github.com/soaresden/ZeldaOracleCombinedFR
-Credits: Stewmath and contributors (oracles-disasm), Daniel Jianoran (crossworld hack), pixelarchivist (title screen, door tiles, status bar icons, door settings idea), 999sian (status bar at the bottom), Metalaria (EverDrive GB X7 compatibility), Nintendo (translations), kabili207 (zoragen-wpf, secret exchanges reference), "Force GBA Enhanced Mode" patch (Advance shop idea).
+Credits: Stewmath and contributors (oracles-disasm), Daniel Jianoran (crossworld hack), pixelarchivist (title screen, door tiles, status bar icons, door settings idea), 999sian (status bar at the bottom), Metalaria (EverDrive GB X7 compatibility), Nintendo (translations), d0k3 (100% and less grinding lists), ShadowOne333 (tight letters idea), kabili207 (zoragen-wpf, secret exchanges reference), "Force GBA Enhanced Mode" patch (Advance shop idea).
 ```
 
 ## Scan Your ROM / ROM / ISO Information
@@ -135,5 +140,5 @@ SHA-1: B353C8B7EE2A597B4DAC207B02DCABC6BFB8C7C6
 ## Lien de téléchargement
 
 Le formulaire demande un lien, pas un fichier. Le plus propre : une release
-GitHub `v2.1` du dépôt avec le zip en pièce jointe :
-`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.1/ZeldaOraclesCombined-v2.1.zip`
+GitHub `v2.2` du dépôt avec le zip en pièce jointe :
+`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2/ZeldaOraclesCombined-v2.2.zip`

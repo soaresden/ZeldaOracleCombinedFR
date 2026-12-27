@@ -1,8 +1,9 @@
-"""Menu « nouvelle partie » : remplace les deux premiers boutons (NOUVEAU JEU /
-SECRETS, NEW GAME / SECRETS, NEUES SPIEL / GEHEIMNIS...) par AGES / SEASONS
-(on choisit par quel jeu commencer). Les lettres sont celles de la police du
-menu (dessinées ci-dessous, relevées dans la version française), posées sur le
-bois du bouton. Même disposition dans les 5 langues.
+"""Menu « nouvelle partie » : remplace les trois boutons (NOUVEAU JEU / SECRETS /
+GAME LINK...) par deux boutons larges qui donnent l'ordre des deux jeux :
+« AGES -> SEASONS » et « SEASONS -> AGES ». Les lettres sont celles de la police
+du menu (dessinées ci-dessous, relevées dans la version française), posées sur le
+bois des boutons. Même disposition dans les 5 langues. Les icônes des jeux sont
+des sprites (gfx_fr_order_icons, code/bank2.s).
 
 À lancer après import_fr_gfx.py.
 
@@ -25,7 +26,10 @@ BLACK = 3
 # La 1re colonne de chaque bouton est le séparateur « | ».
 BUTTONS = [(16, 12), (28, 12), (40, 12)]
 TEXT_ROWS = range(4, 15)  # lignes des lettres (0-2 : bordure, 3 et 15 : bois)
-NEW_LABELS = ['AGES', 'SEASONS']   # boutons 1 et 2
+# Les deux boutons larges : colonnes de tuiles, et x de chaque élément du 1er
+# bouton (« i » : place d'une icône, à garder égale aux sprites de code/bank2.s)
+WIDE = 17
+ORDERS = [('AGES', 'SEASONS'), ('SEASONS', 'AGES')]
 
 # Lettres du menu, lignes 4 à 14 de la bande
 GLYPHS = {
@@ -33,6 +37,7 @@ GLYPHS = {
     'G': ['.####.', '######', '##..##', '##..##', '##....', '##.###', '##.###', '##..##', '##..##', '######', '.####.'],
     'E': ['#####', '#####', '##...', '##...', '#####', '#####', '##...', '##...', '##...', '#####', '#####'],
     'S': ['.#####', '######', '##....', '##....', '#####.', '.#####', '....##', '....##', '....##', '######', '#####.'],
+    '>': ['.......', '.......', '.......', '....#..', '....##.', '#######', '....##.', '....#..', '.......', '.......', '.......'],
     'O': ['.####.', '######', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '######', '.####.'],
     'N': ['#...##', '##..##', '###.##', '######', '######', '######', '##.###', '##..##', '##..##', '##..##', '##..##'],
 }
@@ -94,20 +99,45 @@ def main():
     data = decompressGfxData(raw, 1, SIZE, raw[0])[1]
     px = to_pixels(data)
 
-    for button, label in zip(BUTTONS, NEW_LABELS):
-        first, ncols = button
-        x0 = (first + 1) * 8
-        bg = wood(px, button)
-        width = sum(len(GLYPHS[ch][0]) for ch in label) + 2 * (len(label) - 1)
-        x = (len(bg[0]) - width) // 2
-        for ch in label:
+    # Bois d'un bouton large : bord gauche, intérieur du bouton répété, bord droit
+    first, ncols = BUTTONS[0]
+    inner = wood(px, BUTTONS[0])
+    left = [row[first * 8:(first + 1) * 8] for row in px]
+    n = (ncols - 1) * 8
+    # raccord le moins visible entre deux morceaux de bois
+    def seam(c):
+        return sum(inner[y][n - 9] != inner[y][c - 1] for y in range(3, 16)) \
+            + sum(inner[y][n - 8] != inner[y][c] for y in range(3, 16))
+    need = WIDE * 8 - 8 - n
+    cut = min(range(1, n - 8 - need), key=seam)
+    band = [left[y] + inner[y][:n - 8] + inner[y][cut:cut + need] + inner[y][n - 8:] for y in range(16)]
+    assert all(len(row) == WIDE * 8 for row in band)
+
+    for k, order in enumerate(ORDERS):
+        bg = [row[:] for row in band]
+
+        def put(ch, x):
             for gy, row in enumerate(GLYPHS[ch]):
                 for gx, c in enumerate(row):
                     if c == '#':
                         bg[TEXT_ROWS[0] + gy][x + gx] = BLACK
-            x += len(GLYPHS[ch][0]) + 2
+            return x + len(GLYPHS[ch][0])
+
+        icons = []
+        words = [sum(len(GLYPHS[ch][0]) + 1 for ch in w) - 1 for w in order]
+        total = 8 + 2 + words[0] + 4 + 7 + 4 + 8 + 2 + words[1]
+        x = (WIDE * 8 - total) // 2
+        for w, word in enumerate(order):
+            icons.append(x)
+            x += 8 + 2
+            for ch in word:
+                x = put(ch, x) + 1
+            if w == 0:
+                x = put('>', x + 3) + 4
+        print('  %s : icônes à x = %s (largeur %d)' % (' -> '.join(order), icons, total))
+        x0 = (16 + k * WIDE) * 8
         for y in range(16):
-            px[y][x0:x0 + len(bg[0])] = bg[y]
+            px[y][x0:x0 + WIDE * 8] = bg[y]
 
     new = bytes(to_data(px))
     with tempfile.TemporaryDirectory() as tmp:
@@ -129,7 +159,7 @@ def main():
             for x in range(len(px[0])):
                 im.putpixel((x, y), (255, 170, 85, 0)[px[y][x]])
         im.resize((im.width * 3, 48), Image.NEAREST).save(sys.argv[1])
-    print('menu nouvelle partie : AGES / SEASONS')
+    print('menu nouvelle partie : AGES -> SEASONS / SEASONS -> AGES')
 
 
 main()

@@ -110,6 +110,24 @@
   .pv-cap b{display:block}
   .badge{display:inline-block;margin-top:6px;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.85rem}
   .badge.on{background:rgba(95,211,141,.15);color:var(--ok)} .badge.off{background:rgba(255,107,107,.13);color:var(--bad)}
+  /* Familles d'options, dépliables */
+  .grp{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.16);overflow:hidden}
+  .grp[open]{border-color:var(--line2);background:rgba(0,0,0,.24)}
+  .grp summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 14px;cursor:pointer;list-style:none;user-select:none}
+  .grp summary::-webkit-details-marker{display:none}
+  .grp summary::before{content:"";width:9px;height:9px;margin:0 4px 0 2px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s}
+  .grp[open] summary::before{transform:rotate(45deg)}
+  .grp summary:hover{background:rgba(255,255,255,.04)}
+  .grp summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:14px}
+  .grp summary b{font-size:1.06rem}
+  .grp summary .count{color:var(--mut);font-size:.86rem;font-weight:700;white-space:nowrap}
+  .grp summary .names{grid-column:2/-1;color:var(--mut);font-size:.86rem;line-height:1.4}
+  .grp[open] summary .names{display:none}
+  .grp .in{padding:0 8px 8px}
+  .new-tag{display:inline-block;margin-left:8px;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800;vertical-align:2px;background:rgba(240,196,90,.16);color:var(--gold);border:1px solid rgba(240,196,90,.4)}
+  .opt-tools{display:flex;justify-content:flex-end;gap:8px;margin:2px 0 0}
+  .opt-tools button{border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:8px 14px;min-height:38px;font:600 .88rem system-ui;cursor:pointer}
+  .opt-tools button:hover{color:var(--tx);border-color:var(--gold)}
   .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-top:1px solid var(--line);border-radius:12px;cursor:pointer;transition:background .12s}
   .opt:first-of-type{border-top:0}
   .opt:hover{background:rgba(255,255,255,.03)}
@@ -131,6 +149,7 @@
   .choices label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
   .choices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
   .opt span{color:var(--mut);font-size:.93rem}
+  .opt span.new-tag{color:var(--gold);font-size:.72rem}
 
   /* Bouton */
   button.go{position:relative;width:100%;border:0;border-radius:16px;padding:17px;min-height:58px;cursor:pointer;color:#fff;font:800 1.15rem Cinzel,Georgia,serif;letter-spacing:.06em;
@@ -182,7 +201,7 @@
         <li><i class="ico" data-icon="ages"></i>Ages <i class="ico" data-icon="seasons"></i>Seasons</li>
         <li data-en="5 languages">5 langues</li>
         <li data-en="In your browser">Dans ton navigateur</li>
-        <li><a href="#versions" data-en="v2.1 of Dec 26, 2026: what's new">v2.1 du 26 déc. 2026 : nouveautés</a></li>
+        <li><a href="#versions" data-en="v2.2 of Dec 27, 2026: what's new">v2.2 du 27 déc. 2026 : nouveautés</a></li>
       </ul>
     </div>
   </header>
@@ -220,9 +239,15 @@
 
   <section>
     <h2 class="serif"><span class="num"><span>3</span></span><span data-en="Options">Options</span></h2>
-    <p data-en="Untick what you don't want; the preview shows the result. Bug fixes are always included.">Décoche ce que tu ne veux pas ; l'aperçu montre le résultat. Les corrections de bugs sont toujours incluses.</p>
+    <p data-en="Open a family, tick what you like; the preview shows the result. Bug fixes are always included.">Ouvre une famille, coche ce qui te plaît ; l'aperçu montre le résultat. Les corrections de bugs sont toujours incluses.</p>
     <div class="optgrid">
-      <div id="options"></div>
+      <div>
+        <div id="options"></div>
+        <div class="opt-tools">
+          <button type="button" id="opt-all"></button>
+          <button type="button" id="opt-reset" data-en="Recommended settings">Réglages conseillés</button>
+        </div>
+      </div>
       <aside class="preview" aria-live="polite">
         <div class="bezel"><div class="screen-in screen" id="pv-screen"><img class="pix" id="pv-img" alt=""><div id="pv-note"></div></div></div>
         <div class="pv-cap"><b id="pv-title"></b><span class="badge" id="pv-state"></span></div>
@@ -237,7 +262,8 @@
     <h2 class="serif" data-en="Version history">Historique des versions</h2>
     <p data-en="Compare with the date you made your ROM: if a line is more recent, make it again here with the same options. Your saves keep working (keep the .sav/.srm file next to the new ROM, with the same name).">Compare avec la date où tu as fabriqué ta ROM : si une ligne est plus récente, refais-la ici avec les mêmes options. Tes sauvegardes restent valables (garde le fichier .sav/.srm à côté de la nouvelle ROM, avec le même nom).</p>
     <ol class="versions">
-      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.1">v2.1</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Door to the other game: two settings&lt;/b&gt; instead of one, an idea of pixelarchivist: where it is (Vasu&#x27;s, Farore&#x27;s or both) and when it opens (from the start, or after the first adventure). The former Original choice is Vasu&#x27;s shop + after the first adventure: the page converts it by itself."><b>Porte vers l'autre jeu : deux réglages</b> au lieu d'un, une idée de pixelarchivist : où elle est (chez Vasu, chez Farore ou les deux) et quand elle s'ouvre (dès le début, ou après la première aventure). L'ancien choix Original, c'est chez Vasu + après la première aventure : la page le convertit toute seule.</p></li>
+      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2">v2.2</a><time datetime="2026-12-27" data-en="Dec 27, 2026">27 déc. 2026</time></div><p data-en="&lt;b&gt;Three new options&lt;/b&gt;. 100% possible in a single playthrough: the places and rings that the order of the two adventures closed for good (based on d0k3&#x27;s research). Less grinding: rings, Maple, Gasha nuts, Goron dance. Tight letters: dialogues take fewer lines. Options are now sorted into families. New game: the two buttons show the order of the games (Ages then Seasons, or the other way round), and so does each file; the Game Link, useless here, is gone. Fixed in Ages: the animal could stay silent in the Fairies&#x27; Woods if his quest had been skipped with an item from Seasons, and Symmetry&#x27;s bridge was never built. In German, the shop&#x27;s Gasha Seed text ran into another one."><b>Trois nouvelles options</b>. 100 % possible en une seule partie : les lieux et les anneaux que l'ordre des deux aventures fermait pour toujours (d'après les recherches de d0k3). Moins de répétition : anneaux, Maple, noix Gasha, danse des Gorons. Lettres resserrées : les dialogues tiennent sur moins de lignes. Les options sont rangées par familles. Nouvelle partie : les deux boutons montrent l'ordre des jeux (Ages puis Seasons, ou l'inverse), et chaque fichier aussi ; le Game Link, inutile ici, disparaît. Corrigé dans Ages : l'animal pouvait rester muet dans la forêt des fées si on avait sauté sa quête avec un objet de Seasons, et le pont de Symétrie ne se construisait jamais. En allemand, le texte de la Graine Gasha à la boutique se mélangeait avec un autre.</p></li>
+      <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.1">v2.1</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Door to the other game: two settings&lt;/b&gt; instead of one, an idea of pixelarchivist: where it is (Vasu&#x27;s, Farore&#x27;s or both) and when it opens (from the start, or after the first adventure). The former Original choice is Vasu&#x27;s shop + after the first adventure: the page converts it by itself."><b>Porte vers l'autre jeu : deux réglages</b> au lieu d'un, une idée de pixelarchivist : où elle est (chez Vasu, chez Farore ou les deux) et quand elle s'ouvre (dès le début, ou après la première aventure). L'ancien choix Original, c'est chez Vasu + après la première aventure : la page le convertit toute seule.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.0.1">v2.0.1</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Inventory freeze&lt;/b&gt; in Ages: after the Tokays&#x27; theft on Crescent Island, choosing the slingshot brought from Seasons froze the inventory if it was set on a stolen seed. Fixed, also for a save already in this state. Safety net: if the cartridge&#x27;s memory gets switched off by accident, the game switches it back on instead of crashing."><b>Inventaire figé</b> dans Ages : après le vol des Tokays sur l'île du Croissant, choisir le lance-pierres venu de Seasons figeait l'inventaire s'il était réglé sur une graine volée. Corrigé, aussi pour une sauvegarde déjà dans ce cas. Filet de sécurité : si la mémoire de la cartouche se coupe par accident, le jeu la rallume au lieu de planter.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.0">v2.0</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Choice of where the door to the other game is&lt;/b&gt;: original, at Vasu&#x27;s, at Farore&#x27;s or both. &lt;b&gt;Lost items&lt;/b&gt;: the ending of Seasons and the golden cave&#x27;s boomerang game could erase or double stored items; fixed, and erased items come back when the save is loaded. Dead ends fixed: companion called too early in Ages with the flute from Seasons, Tingle without Ricky, Moosh and the ghosts, Gale Seed used before visiting any seed tree of that game (freeze), Rafton&#x27;s raft before the Tune of Echoes, possible freeze at Jabu-Jabu&#x27;s water level. Bomb bag: the upgrades of the two games stop at 99. A shield lost in one game can be bought again in the other."><b>Porte vers l'autre jeu au choix</b> : original, chez Vasu, chez Farore ou les deux. <b>Objets perdus</b> : la fin de Seasons et le jeu du boomerang de la caverne dorée pouvaient effacer ou doubler des objets rangés ; corrigé, et les objets effacés reviennent au chargement. Blocages corrigés : compagnon appelé trop tôt dans Ages avec la flûte de Seasons, Tingle sans Ricky, Moosh et les fantômes, graine Vent utilisée avant d'avoir vu un arbre à graines de ce jeu (gel), radeau de Rafton avant l'Air de l'Écho, gel possible au niveau d'eau de Jabu-Jabu. Sac de bombes : les améliorations des deux jeux s'arrêtent à 99. Un bouclier perdu dans un jeu se rachète dans l'autre.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v1.9">v1.9</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;New title screen, floor icons and status bar icons&lt;/b&gt; drawn by pixelarchivist. New option: door to the other game in the Maku Tree, at Farore&#x27;s, instead of Vasu&#x27;s shop. Fixed: Façade frozen in Seasons dungeon 2, long note stuck in the file menus, wrong colors beyond 20 hearts (the bar shows 16 at most), graphics broken when equipping an item with the bar at the bottom. On the secret entry screen, B closes it when there is nothing to erase. The game no longer hangs after using EverDrive GB X7 save states."><b>Nouvel écran titre, dalles et icônes</b> dessinés par pixelarchivist. Nouvelle option : porte vers l'autre jeu dans l'Arbre Mojo, chez Farore, au lieu de la boutique de Vasu. Corrigé : Façade figé dans le donjon 2 de Seasons, note qui traînait dans les menus de sauvegarde, couleurs abîmées au-delà de 20 cœurs (la barre en montre 16 au plus), graphismes abîmés en équipant un objet avec la barre en bas. Sur l'écran des codes, B ferme quand il n'y a rien à effacer. Le jeu ne se fige plus après une sauvegarde instantanée de l'EverDrive GB X7.</p></li>
@@ -267,7 +293,7 @@
   var LANG_KEY = 'zoc.gameLang', OPT_KEY = 'zoc.options';
   var roms = { ages: null, seasons: null };
   var manifest = null, options = null, hudManifest = null;
-  var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions';
+  var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions', OPEN_KEY = 'zoc.openGroups';
   var $ = function (id) { return document.getElementById(id); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
@@ -424,6 +450,27 @@
     // v2.0 : « Original » était un endroit ; c'est maintenant chez Vasu + après la première aventure
     if (saved.doors_place === 3) { saved.doors_place = 0; saved.doors_later = 1; }
     $('options').innerHTML = '';
+    var opened = {}, boxes = {};
+    try { opened = JSON.parse(store.get(OPEN_KEY) || '{}'); } catch (_) {}
+    options.groups.forEach(function (g) {
+      var list = modeOptions().filter(function (o) { return o.group === g.id; });
+      if (!list.length) return;
+      var det = document.createElement('details');
+      det.className = 'grp'; det.dataset.group = g.id;
+      det.open = g.id in opened ? opened[g.id] : !$('options').children.length;
+      det.innerHTML = '<summary><b>' + SBT(g.fr, g.en) + (list.some(function (o) { return o['new']; }) ? newTag() : '') + '</b><span class="count"></span><span class="names">' +
+        list.map(function (o) { return SBT(o.fr, o.en); }).join(' · ') + '</span></summary><div class="in"></div>';
+      det.addEventListener('toggle', function () {
+        var st = {};
+        document.querySelectorAll('#options .grp').forEach(function (d) { st[d.dataset.group] = d.open; });
+        store.set(OPEN_KEY, JSON.stringify(st));
+        allLabel();
+      });
+      // Clic sur la famille : l'aperçu montre sa première option
+      det.firstChild.addEventListener('click', function () { if (!det.open) showPreview(list[0].id); });
+      boxes[g.id] = det.lastChild;
+      $('options').appendChild(det);
+    });
     modeOptions().forEach(function (o) {
       var available = o.available !== false;
       var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
@@ -434,18 +481,20 @@
         var cur = choiceOf(o, on);
         div.setAttribute('role', 'radiogroup');
         div.setAttribute('aria-label', SBT(o.fr, o.en));
-        div.innerHTML = '<div style="flex:1;min-width:0"><b>' + SBT(o.fr, o.en) + '</b><span>' + SBT(o.frDesc, o.enDesc) + '</span><div class="choices">' +
+        div.innerHTML = '<div style="flex:1;min-width:0"><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + '</b><span>' + SBT(o.frDesc, o.enDesc) + '</span><div class="choices">' +
           o.choices.map(function (c) {
             return '<label' + (c === cur ? ' class="sel"' : '') + '><input type="radio" name="opt-' + o.id + '" data-id="' + o.id + '" value="' + c.value + '"' +
               (c === cur ? ' checked' : '') + '>' + SBT(c.fr, c.en) + '</label>';
           }).join('') + '</div><span class="choice-desc">' + SBT(cur.frDesc, cur.enDesc) + '</span></div>';
       } else div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
-        '<div><b>' + SBT(o.fr, o.en) + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b><span>' +
+        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b><span>' +
         (hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + '</span></div>';
       div.addEventListener('mouseenter', function () { showPreview(o.id); });
       div.addEventListener('focusin', function () { showPreview(o.id); });
-      $('options').appendChild(div);
+      boxes[o.group].appendChild(div);
     });
+    countOptions();
+    allLabel();
     $('options').onchange = function (e) {
       var s = {};
       modeOptions().forEach(function (o) {
@@ -456,11 +505,31 @@
         box.querySelector('.choice-desc').textContent = SBT(c.frDesc, c.enDesc);
       });
       store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, JSON.stringify(s));
+      countOptions();
       if (e.target.dataset.id) showPreview(e.target.dataset.id);
     };
     var first = modeOptions().filter(function (o) { return o.preview; })[0];
     if (first) showPreview(first.id);
   }
+
+  function newTag() { return '<span class="new-tag">' + SBT('nouveau', 'new') + '</span>'; }
+  // « 2 / 5 » à droite de chaque famille : cases cochées
+  function countOptions() {
+    document.querySelectorAll('#options .grp').forEach(function (d) {
+      var all = d.querySelectorAll('input[type=checkbox]').length, on = d.querySelectorAll('input[type=checkbox]:checked').length;
+      d.querySelector('.count').textContent = all ? on + ' / ' + all + ' ✔' : '';
+    });
+  }
+  function allOpen() { return !document.querySelector('#options .grp:not([open])'); }
+  function allLabel() { $('opt-all').textContent = allOpen() ? SBT('Tout replier', 'Collapse all') : SBT('Tout déplier', 'Expand all'); }
+  $('opt-all').onclick = function () {
+    var open = !allOpen();
+    document.querySelectorAll('#options .grp').forEach(function (d) { d.open = open; });
+  };
+  $('opt-reset').onclick = function () {
+    store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, '{}');
+    buildOptions();
+  };
 
   // ---- Aperçu : capture du jeu avec l'option activée ou non, dans la langue choisie
   var currentPreview = null;

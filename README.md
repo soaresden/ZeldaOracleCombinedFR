@@ -26,7 +26,8 @@ ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
 ## Ce qui est toujours inclus
 
 - **Nouvelle partie : AGES ou SEASONS.** On choisit le jeu par lequel on
-  commence. Le second jeu est une **partie liée** (comme avec le code de l'autre
+  commence : l'écran montre l'ordre (Ages puis Seasons, ou l'inverse), et chaque
+  fichier de sauvegarde aussi. Le second jeu est une **partie liée** (comme avec le code de l'autre
   jeu) : on garde la vraie fin (Twinrova, Ganon).
 - **Intro du second jeu** : la première fois qu'on passe dans l'autre jeu, son
   intro se joue normalement (le hack d'origine la sautait pour Seasons). Comme
@@ -59,19 +60,26 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 
 | Option | Effet |
 | --- | --- |
-| Écran titre combiné | Logo, bandeaux AGES et SEASONS en diagonale sur fond orange / bleu. Sinon, titre d'Ages. |
-| Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique. |
-| Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
+| **D'un jeu à l'autre** | |
 | Porte vers l'autre jeu | Deux réglages. **Où** : chez Vasu (par défaut), chez Farore (dans l'Arbre Mojo, on l'atteint en avançant dans chaque aventure) ou les deux. **Quand** : dès le début (par défaut), ou après la première aventure ; dans la partie liée, elle est toujours ouverte. Comme les jeux d'origine : chez Vasu + après la première aventure. |
-| Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
+| Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
 | Avertissement partie liée | La 1re fois qu'on part dans l'autre jeu sans avoir fini l'aventure, le jeu demande confirmation. |
 | Codes automatiques | Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi). |
-| Récompenses sur la carte | Une fois la 1re aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet. Dans la partie liée : Farore, quand un code de retour est prêt. |
-| Suivi des codes | Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux : code pas encore reçu, récompense à récupérer, Farore à voir, terminé. Dans l'aventure 1, disponible une fois celle-ci finie. |
-| Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
-| Suivi 100 % | Menu Start, 3e page : A sur les quarts de cœur. Quarts, réceptacles, essences, bagues, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : ce qui manque, avec la case de la carte (◄ ► pour les pages) ; sur la quête d'échange, le cadre du bas dit où aller ensuite. Noms dans la langue du jeu. |
+| **100 % et confort** | |
+| 100 % possible | Rien n'est plus perdu à cause de l'ordre des deux aventures. La Grotte du Héros s'ouvre dès la première aventure (dans Seasons, la seconde grotte remplace la première une fois ses 3 coffres ouverts) ; les deux Mers des Tempêtes d'Ages s'ouvrent (la seconde après le départ des pirates) ; les 4 anneaux perdus sont donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple ; Vasu donne l'anneau de la Victoire une fois Ganon vaincu. D'après les recherches de d0k3. |
+| Moins de répétition | Vasu évalue tous les anneaux à la suite (B maintenu pour arrêter). Un anneau au hasard est d'abord un anneau qu'on n'a pas. Quart de cœur plus fréquent chez Maple (x4 ; elle le ramasse aussi plus tard) et dans les noix Gasha (x2). Anneaux à mériter : 5 000 rubis au lieu de 10 000, 50 pancartes et 50 anneaux évalués au lieu de 100. Danse des Gorons : 2 fautes permises, et le prix est l'anneau qui manque. Liste de d0k3. |
 | Boutique Advance | Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons), sans éclaircir les couleurs comme le vrai mode GBA. Idée reprise du patch [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/). |
+| **Carte et suivi** | |
+| Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique. |
+| Récompenses sur la carte | Une fois la 1re aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet. Dans la partie liée : Farore, quand un code de retour est prêt. |
+| Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
+| Suivi des codes | Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux : code pas encore reçu, récompense à récupérer, Farore à voir, terminé. Dans l'aventure 1, disponible une fois celle-ci finie. |
+| Suivi 100 % | Menu Start, 3e page : A sur les quarts de cœur. Quarts, réceptacles, essences, bagues, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : ce qui manque, avec la case de la carte (◄ ► pour les pages) ; sur la quête d'échange, le cadre du bas dit où aller ensuite. Noms dans la langue du jeu. |
+| **Affichage et écriture** | |
+| Lettres resserrées | Les lettres se suivent sans grand vide entre elles : les dialogues tiennent sur moins de lignes. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333. |
+| Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
 | Barre d'état en bas | Comme dans Link's Awakening (en haut par défaut) : la barre est en bas partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte. |
+| Écran titre combiné | Logo, bandeaux AGES et SEASONS en diagonale sur fond orange / bleu. Sinon, titre d'Ages. |
 
 Les options sont des octets de la ROM (table à `$3FF0`, signature
 `ZOCFROPT` à `$3FE0`, voir `fr/options.json`) : la page les écrit selon les
@@ -135,6 +143,8 @@ Pour une seule langue (ici l'allemand), régénérer puis compiler :
 
 - [oracles-disasm](https://github.com/Stewmath/oracles-disasm) (Stewmath et contributeurs) et son hack crossworld (branche `poc/crossworld1`, Daniel Jianoran), crédité sur l'écran titre.
 - **pixelarchivist** : écran titre combiné, dalles des portes, icônes de la barre, idée de la porte dans l'Arbre Mojo.
+- **d0k3** : recherches et liste pour rendre le 100 % possible en une seule partie, et pour réduire la répétition.
+- **ShadowOne333** (Oracles Redux) : idée des lettres resserrées.
 - **999sian** : barre d'état en bas (code exécuté après la file DMA), version MBC3 2 Mo.
 - **Metalaria** : compatibilité avec les sauvegardes instantanées de l'EverDrive GB X7.
 - Traductions officielles de Nintendo, reprises des ROMs européennes.

@@ -25,8 +25,9 @@ ROM in your browser (nothing is uploaded). No ROM is distributed here.
 
 ## Always included
 
-- **New game: AGES or SEASONS.** You pick the game you start with. The second
-  game is a **linked game** (as if you had entered the other game's secret):
+- **New game: AGES or SEASONS.** You pick the game you start with: the screen
+  shows the order (Ages then Seasons, or the other way round), and so does each
+  save file. The second game is a **linked game** (as if you had entered the other game's secret):
   the real ending (Twinrova, Ganon) is kept.
 - **Second game's intro**: the first time you go to the other game, its intro
   plays normally (the original hack skipped it for Seasons). As in the original
@@ -57,19 +58,26 @@ one to Seasons (in each game, one of them leads back to town).
 
 | Option | Effect |
 | --- | --- |
-| Combined title screen | Logo, AGES and SEASONS banners on a diagonal over an orange / blue background. Otherwise, the Ages title. |
-| Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop. |
-| Door icons | Hourglass (to Ages) and sun (to Seasons) carved on the floor tile in front of the doors. |
+| **From one game to the other** | |
 | Door to the other game | Two settings. **Where**: at Vasu's (default), at Farore's (in the Maku Tree, you reach it by making progress in each adventure) or both. **When**: from the start (default), or after the first adventure; in the linked game, it is always open. Like the original games: at Vasu's + after the first adventure. |
-| Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
+| Door icons | Hourglass (to Ages) and sun (to Seasons) carved on the floor tile in front of the doors. |
 | Linked game warning | The first time you leave for the other game before finishing the current adventure, the game asks for confirmation. |
 | Automatic secrets | No more copying secrets: when a character asks for the secret given in the other adventure, it is passed on automatically (Farore too). |
-| Rewards on the map | Once the first adventure is finished, a circle blinks on the map where a character waits to give an item. In the linked game: Farore, when a return secret is ready. |
-| Secrets tracker | Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games: no secret yet, reward to collect, see Farore, complete. In adventure 1, available once it is finished. |
-| Heart pieces on the map | A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square); it disappears once taken. |
-| 100% tracker | Start menu, 3rd page: A on the heart pieces. Heart pieces, containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: what is missing, with the map square (◄ ► for the pages); on the trading row, the bottom box tells where to go next. Names in the game's language. |
+| **100% and comfort** | |
+| 100% possible | Nothing is lost any more because of the order of the two adventures. The Hero's Cave opens from the first adventure (in Seasons, the second cave replaces the first one once its 3 chests are open); both Seas of Storms in Ages open (the second one once the pirates are gone); the 4 lost rings are given as a bonus by Mamamu, Plen, the master diver and the temple fairy; Vasu gives the Victory Ring once Ganon is defeated. Based on d0k3's research. |
+| Less grinding | Vasu appraises all rings in a row (hold B to stop). A random ring is first one you don't have. Heart piece more often from Maple (x4; she also picks it up later) and Gasha nuts (x2). Rings to earn: 5,000 rupees instead of 10,000, 50 signs and 50 appraised rings instead of 100. Goron dance: 2 mistakes allowed, and the prize is the ring you miss. d0k3's list. |
 | Advance shop | Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons), without brightening the colors like the real GBA mode. Idea taken from the [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/) patch. |
+| **Map and trackers** | |
+| Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop. |
+| Rewards on the map | Once the first adventure is finished, a circle blinks on the map where a character waits to give an item. In the linked game: Farore, when a return secret is ready. |
+| Heart pieces on the map | A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square); it disappears once taken. |
+| Secrets tracker | Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games: no secret yet, reward to collect, see Farore, complete. In adventure 1, available once it is finished. |
+| 100% tracker | Start menu, 3rd page: A on the heart pieces. Heart pieces, containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: what is missing, with the map square (◄ ► for the pages); on the trading row, the bottom box tells where to go next. Names in the game's language. |
+| **Display and lettering** | |
+| Tight letters | Letters follow each other without wide gaps: dialogues take fewer lines. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions. |
+| Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
 | Status bar at the bottom | Like Link's Awakening (top by default): the bar is at the bottom wherever it shows (game, Start menu, ring appraisal, time travel ripples) and the rest moves up. |
+| Combined title screen | Logo, AGES and SEASONS banners on a diagonal over an orange / blue background. Otherwise, the Ages title. |
 
 Options are ROM bytes (table at `$3FF0`, signature `ZOCFROPT` at `$3FE0`, see
 `fr/options.json`): the page writes them according to the checkboxes, the game
@@ -133,6 +141,8 @@ For a single language (here German), regenerate then build:
 
 - [oracles-disasm](https://github.com/Stewmath/oracles-disasm) (Stewmath and contributors) and its crossworld hack (branch `poc/crossworld1`, Daniel Jianoran), credited on the title screen.
 - **pixelarchivist**: combined title screen, door floor tiles, status bar icons, idea of the door in the Maku Tree.
+- **d0k3**: research and list to make 100% possible in a single playthrough, and to reduce grinding.
+- **ShadowOne333** (Oracles Redux): idea of the tight letters.
 - **999sian**: status bar at the bottom (code run after the DMA queue), 2 MiB MBC3 build.
 - **Metalaria**: compatibility with EverDrive GB X7 save states.
 - Nintendo's official translations, taken from the European ROMs.

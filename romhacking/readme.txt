@@ -78,10 +78,29 @@ OPTIONS (web page checkboxes, default in brackets)
   lists what is missing with its map square [on]
 - Advance shop (GBA bonus) without the GBA's brightened colors [on]
 - Status bar at the bottom of the screen, like Link's Awakening [off]
+- 100% possible in a single playthrough: opens the places and gives the
+  rings that the order of the two games closed for good [on]
+- Less grinding: rings appraised in a row, missing rings first, better odds
+  for heart pieces, lower totals for the reward rings, easier Goron dance
+  [off]
+- Tight letters: dialogues take fewer lines [off]
 
 
 VERSION HISTORY
 ---------------
+2.2 - Three new options. 100% possible in a single playthrough: the places
+      and rings that the order of the two games closed for good (Hero's
+      Cave, both Seas of Storms, 4 rings, Victory Ring), based on d0k3's
+      research. Less grinding: rings appraised in a row, missing rings
+      first, better odds for heart pieces from Maple and Gasha nuts, lower
+      totals for the reward rings, 2 mistakes allowed in the Goron dance
+      (d0k3's list). Tight letters: dialogues take fewer lines. New game
+      screen: shows the order of the two games, and so does each file; the
+      Game Link button, useless here, is gone. Fixed in Ages: the animal
+      could stay silent in the Fairies' Woods when his quest had been
+      skipped with an item from Seasons, and Symmetry's bridge was never
+      built. German: in the shop, the Gasha Seed's text ran into another
+      one. Existing saves keep working.
 2.1 - Door to the other game: two settings instead of one, an idea of
       pixelarchivist. Where: Vasu's shop, Farore's or both. When: from the
       start, or after the first adventure. Existing saves keep working.
@@ -174,6 +193,8 @@ CREDITS
 - Title screen, door tiles, icons, Maku Tree door idea: pixelarchivist
 - Status bar at the bottom fix, MBC3 build: 999sian
 - EverDrive GB X7 save states: Metalaria
+- 100% and less grinding lists: d0k3
+- Tight letters: idea from Oracles Redux by ShadowOne333
 - Combined version in 5 languages, options and fixes: soaresden
 
 

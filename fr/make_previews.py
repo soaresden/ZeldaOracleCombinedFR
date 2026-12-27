@@ -40,6 +40,8 @@ MAP_ON_VASU = 'oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10
 # de la boutique Advance, puis on monte dans la porte
 TO_GBA_SHOP = ('oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10,pa,w90,pa,w40,pa,'
                'w3,mcc47=81,mcc48=58,mcc4a=45,w300,hup:40,w150')
+# Entrée de la grotte du héros (0:48), fermée dans la première aventure
+TO_HEROS_CAVE = 'mcc47=80,mcc48=48,mcc49=01,mcc4a=45,mcc4b=03,w250'
 # Épée et bouclier équipés (icônes A/B de la barre)
 EQUIP = 'mc684=01,mc685=05,mc6af=01,mc6b2=01,oc69a=22,mcbe9=ff,w30'
 # Ages fini, 3 échanges à des étapes différentes (fini, Farore, récompense),
@@ -113,6 +115,14 @@ class Game:
 
     def open_secret_menu(self):
         """Ouvre l'écran de saisie d'un code (comme un personnage qui en demande un)."""
+        return self.call('openSecretInputMenu', a=0x85)
+
+    def text(self, index):
+        """Affiche un texte (TX_xxxx) dans la salle en cours."""
+        return self.call('showText', bc=index)
+
+    def call(self, function, a=None, bc=None):
+        """Appelle une fonction de la banque 0 entre deux images."""
         pb, state = self.pb, {'armed': True}
         sentinel = 0x3fe8
 
@@ -121,16 +131,19 @@ class Game:
                 return
             state['armed'] = False
             r = pb.register_file
-            state['saved'] = (r.SP, r.PC, r.A, r.F)
+            state['saved'] = (r.SP, r.PC, r.A, r.F, r.B, r.C)
             r.SP -= 2
             pb.memory[r.SP] = sentinel & 0xff
             pb.memory[r.SP + 1] = sentinel >> 8
-            r.A = 0x85
-            r.PC = SYMS['openSecretInputMenu']
+            if a is not None:
+                r.A = a
+            if bc is not None:
+                r.B, r.C = bc >> 8, bc & 0xff
+            r.PC = SYMS[function]
 
         def back(_):
             r = pb.register_file
-            r.SP, r.PC, r.A, r.F = state['saved']
+            r.SP, r.PC, r.A, r.F, r.B, r.C = state['saved']
 
         pb.hook_register(0, SYMS['_mainLoop_nextThread'], inject, None)
         pb.hook_register(0, sentinel, back, None)
@@ -168,6 +181,8 @@ def main(langs):
         g.stop()
         g = Game(rom(base), {'map_hearts': on}).run(NEW_AGES + ',' + MAP_HEARTS).wait_blink()
         g.shot('map_hearts_' + suffix).stop()
+        g = Game(rom(base), {'full_completion': on}).run(NEW_AGES + ',' + TO_HEROS_CAVE)
+        g.shot('full_completion_' + suffix).stop()
     # Porte vers l'autre jeu : une image par endroit, et fermée au début (doors_later)
     for n, place in ((0, TO_VASU), (1, TO_FARORE)):
         Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()
@@ -186,6 +201,11 @@ def main(langs):
             suffix = ('on' if on else 'off') + '_' + lang
             g = Game(rom(lang), {'vasu_shortcut': on}).run(NEW_AGES + ',' + MAP_ON_VASU)
             g.shot('vasu_shortcut_' + suffix).stop()
+            # Vasu explique les anneaux ; Vasu donne l'anneau des rubis (2e page)
+            g = Game(rom(lang), {'tight_text': on}).run(NEW_AGES + ',' + TO_VASU).text(0x303a).run('w400')
+            g.shot('tight_text_' + suffix).stop()
+            g = Game(rom(lang), {'less_grind': on}).run(NEW_AGES + ',' + TO_VASU).text(0x3037).run('w200,pa,w200')
+            g.shot('less_grind_' + suffix).stop()
         # Avertissement : dernière page de la question (une page de plus en DE/IT/ES)
         extra = ',pa,w300' if lang in ('de', 'it', 'es') else ''
         g = Game(rom(lang), {'linked_warning': True}).run(

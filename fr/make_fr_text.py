@@ -11,6 +11,7 @@
 Usage : python fr/make_fr_text.py   [--lang=fr|en|de|it|es]   (depuis la racine du dépôt)
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -92,10 +93,29 @@ def dump(doc, path):
                   width=1000)
 
 
+# Option « moins de répétition » : les anneaux à mériter demandent moitié moins
+# (code/textbox.s, _frGetLessGrindText). Copies de ces textes, dans chaque langue.
+LESS_GRIND = ('TX_3037', 'TX_3038', 'TX_30b5', 'TX_30b7', 'TX_30b8', 'TX_5435', 'TX_5437', 'TX_5438')
+
+
+def less_grind(entry):
+    text, n = re.subn(r"\b10([.,' ]?)000\b", r'5\g<1>000', entry['text'])
+    if not n:
+        text, n = re.subn(r'\b100\b', '50', entry['text'])
+    assert n == 1, (entry, n)
+    copy = {'name': names(entry)[0] + '_LESS', 'index': 'auto', 'text': text}
+    if 'null_terminator' in entry:
+        copy['null_terminator'] = entry['null_terminator']
+    return copy
+
+
 def main():
     with tempfile.TemporaryDirectory() as work:
         dump_french(work)
-        fr = {g: by_name(load(os.path.join(work, 'text', g, 'text.yaml'))) for g in GAMES}
+        eu = {g: load(os.path.join(work, 'text', g, 'text.yaml')) for g in GAMES}
+        fr = {g: by_name(eu[g]) for g in GAMES}
+        # Textes qui se poursuivent dans le suivant (sans marque de fin)
+        follow = {g: {n for e in entries(eu[g]) if not e.get('null_terminator', True) for n in names(e)} for g in GAMES}
 
     us_path = {g: os.path.join(DISASM, 'text', g, 'text.yaml') for g in GAMES}
     # Le texte anglais d'origine est relu dans git : on peut relancer le script.
@@ -123,6 +143,13 @@ def main():
         for e in entries(us[game]):
             key = next((n for n in names(e) if n in fr[game]), None)
             if key:
+                if e.get('null_terminator', True) is False and key not in follow[game]:
+                    # Le texte US continue dans le suivant, pas celui d'Europe : soit il a déjà ses
+                    # choix (boutique d'Ages en allemand), soit on passe à la ligne avant la suite.
+                    if '\\jump' in e['text']:
+                        e['null_terminator'] = True
+                    else:
+                        fr[game][key] += '\\n'
                 e['text'] = fr[game][key]
                 stats['vf'] += 1
             elif e['text'] == '':
@@ -142,6 +169,12 @@ def main():
             group = next(g for g in us[game]['groups'] if g['group'] == extra['group'])
             group['data'].append({'name': extra['name'], 'index': 'auto', 'text': extra['text'][LANG_CODE]})
             stats['ajouté'] = stats.get('ajouté', 0) + 1
+        if not os.environ.get('ZOC_TEXT_BASE'):
+            for group in us[game]['groups']:
+                for e in list(group['data']):
+                    if names(e)[0] in LESS_GRIND:
+                        group['data'].append(less_grind(e))
+                        stats['ajouté'] = stats.get('ajouté', 0) + 1
         dump(us[game], us_path[game])
         print(game, LANG_CODE, stats)
         for n, t in missing:

@@ -32,7 +32,9 @@ m[r.addr('wAnimalCompanion')] = 0x0d     # Moosh, avec sa flûte (comme le jeu l
 m[r.addr('wFluteIcon')] = 3
 m[r.addr('wMooshState')] |= 0x80
 r.swap()
-r.run('w30,pa' + ',w30,pa' * 40)
+for _ in range(41):   # intro ; si elle finit plus tôt, A pose des bombes : garder Link en vie
+    r.run('w30,pa')
+    m[r.addr('wLinkHealth')] = 0x0c
 A = lambda n: r.addr(n)
 problems = []
 
