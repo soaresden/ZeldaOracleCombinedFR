@@ -20,7 +20,8 @@ ajoute des améliorations de confort qu'on choisit à la génération.
 ## 👉 Fabriquer sa ROM : [la page web](https://soaresden.github.io/ZeldaOracleCombinedFR/)
 
 On y dépose ses deux ROMs **Europe** (Oracle of Ages et Oracle of Seasons,
-En,Fr,De,Es,It), on choisit la langue et les options, et la page fabrique la
+En,Fr,De,Es,It ; en `.gbc` ou directement en `.zip`), on choisit la langue et
+les options, et la page fabrique la
 ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
 
 ## Ce qui est toujours inclus

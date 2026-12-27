@@ -238,7 +238,7 @@
     <h2 class="serif"><span class="num"><span>1</span></span><span data-en="Your European ROMs">Tes ROMs européennes</span></h2>
     <p id="roms-help"></p>
     <label id="drop">
-      <input id="files" type="file" accept=".gbc,.gb,.bin" multiple>
+      <input id="files" type="file" accept=".gbc,.gb,.bin,.zip,application/zip" multiple>
       <span class="big" id="drop-big"></span>
       <span class="small" data-en="or click to choose them">ou clique pour les choisir</span>
     </label>
@@ -396,19 +396,75 @@
     el.className = 'rom ' + state;
     el.querySelector('span').textContent = text;
   }
+  // Fichiers .zip : on lit le sommaire, puis on décompresse les ROMs qu'il contient
+  function inflate(bytes) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('old'));
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function unzip(bytes) {
+    var v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), end = bytes.length - 22, jobs = [];
+    while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) throw new Error('zip');
+    var count = v.getUint16(end + 10, true), pos = v.getUint32(end + 16, true);
+    while (count--) {
+      if (v.getUint32(pos, true) !== 0x02014b50) throw new Error('zip');
+      var flags = v.getUint16(pos + 8, true), method = v.getUint16(pos + 10, true);
+      var packed = v.getUint32(pos + 20, true), size = v.getUint32(pos + 24, true);
+      var nameLen = v.getUint16(pos + 28, true), local = v.getUint32(pos + 42, true);
+      var name = new TextDecoder().decode(bytes.subarray(pos + 46, pos + 46 + nameLen)).split(/[\\/]/).pop();
+      pos += 46 + nameLen + v.getUint16(pos + 30, true) + v.getUint16(pos + 32, true);
+      if (!/\.(gbc|gb|bin)$/i.test(name) || size < 0x8000 || size > 0x800000) continue;
+      if (flags & 1) throw new Error('locked');
+      if (method !== 0 && method !== 8) throw new Error('zip');
+      var start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+      var data = bytes.slice(start, start + packed);
+      jobs.push(Promise.all([name, method ? inflate(data) : data]));
+    }
+    return Promise.all(jobs).then(function (l) { return l.map(function (x) { return { name: x[0], bytes: x[1] }; }); });
+  }
+  // Un fichier déposé -> la liste des ROMs Oracle trouvées dedans
+  function romsIn(f) {
+    return new Response(f).arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf), magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+      if (magic === 'Rar!' || magic === '7z\xbc\xaf') throw new Error('archive');
+      return magic === 'PK\x03\x04' ? unzip(bytes) : [{ name: f.name, bytes: bytes }];
+    }).then(function (l) {
+      l = l.filter(function (x) { return (x.id = identify(x.bytes)); });
+      if (!l.length) throw new Error('none');
+      return l;
+    });
+  }
+  function fileError(name, code) {
+    if (code === 'archive') return SBT('« ' + name + ' » : seuls les .zip sont lus. Décompresse ce fichier, puis dépose le .gbc.', '“' + name + '”: only .zip archives can be read. Extract this one, then drop the .gbc.');
+    if (code === 'locked') return SBT('« ' + name + ' » est protégé par un mot de passe : décompresse-le, puis dépose le .gbc.', '“' + name + '” is password-protected: extract it, then drop the .gbc.');
+    if (code === 'old') return SBT('Ce navigateur est trop ancien pour lire les .zip : décompresse « ' + name + ' », puis dépose le .gbc.', 'This browser is too old to read .zip files: extract “' + name + '”, then drop the .gbc.');
+    if (code === 'none') return /\.zip$/i.test(name)
+      ? SBT('Aucune ROM Oracle dans « ' + name + ' ».', 'No Oracle ROM in “' + name + '”.')
+      : SBT('« ' + name + ' » n’est pas une ROM Oracle.', '“' + name + '” is not an Oracle ROM.');
+    return SBT('Impossible de lire « ' + name + ' » : fichier abîmé ?', 'Could not read “' + name + '”: damaged file?');
+  }
   function readFiles(list) {
-    Array.prototype.forEach.call(list, function (f) {
-      var r = new FileReader();
-      r.onload = function () {
-        var bytes = new Uint8Array(r.result), id = identify(bytes);
-        if (!id) { setStatus(SBT('« ' + f.name + ' » n’est pas une ROM Oracle.', '“' + f.name + '” is not an Oracle ROM.'), 'err'); return; }
-        var want = manifest && manifest.source[id.game];
-        if (!id.europe) { roms[id.game] = null; showRom(id.game, 'bad', SBT('Version non européenne : il faut la ROM Europe', 'Not the European version: the Europe ROM is needed')); }
-        else if (want && crc32(bytes) !== want.crc32) { roms[id.game] = null; showRom(id.game, 'bad', SBT('Fichier différent du dump attendu (CRC32 ' + want.crc32 + ')', 'Not the expected dump (CRC32 ' + want.crc32 + ')')); }
-        else { roms[id.game] = bytes; showRom(id.game, 'ok', '✔ ' + f.name); }
-        refresh();
-      };
-      r.readAsArrayBuffer(f);
+    var errors = [];
+    Promise.all(Array.prototype.map.call(list, function (f) {
+      return romsIn(f).catch(function (e) { errors.push(fileError(f.name, e.message)); return []; });
+    })).then(function (found) {
+      found = Array.prototype.concat.apply([], found);
+      ['ages', 'seasons'].forEach(function (game) {
+        var want = manifest && manifest.source[game], bad = '';
+        var mine = found.filter(function (x) { return x.id.game === game; });
+        if (!mine.length) return;
+        // Plusieurs versions déposées ensemble (Europe et USA) : la bonne l'emporte
+        var good = mine.filter(function (x) {
+          if (!x.id.europe) { bad = bad || SBT('Version non européenne : il faut la ROM Europe', 'Not the European version: the Europe ROM is needed'); return false; }
+          if (want && crc32(x.bytes) !== want.crc32) { bad = SBT('Fichier différent du dump attendu (CRC32 ' + want.crc32 + ')', 'Not the expected dump (CRC32 ' + want.crc32 + ')'); return false; }
+          return true;
+        })[0];
+        roms[game] = good ? good.bytes : null;
+        showRom(game, good ? 'ok' : 'bad', good ? '✔ ' + good.name : bad);
+      });
+      setStatus(errors.join(' '), errors.length ? 'err' : '');
+      refresh();
     });
   }
 
@@ -453,13 +509,13 @@
     });
     store.set(MODE_KEY, mode);
     $('roms-help').textContent = mode === 'hud'
-      ? SBT('Oracle of Ages et/ou Oracle of Seasons, version Europe (En,Fr,De,Es,It). Une seule suffit : tu obtiens un jeu par ROM déposée.',
-            'Oracle of Ages and/or Oracle of Seasons, European version (En,Fr,De,Es,It). One is enough: you get one game per ROM you drop.')
-      : SBT('Oracle of Ages et Oracle of Seasons, version Europe (En,Fr,De,Es,It). Dépose les deux fichiers ici.',
-            'Oracle of Ages and Oracle of Seasons, European version (En,Fr,De,Es,It). Drop both files here.');
+      ? SBT('Oracle of Ages et/ou Oracle of Seasons, version Europe (En,Fr,De,Es,It). Une seule suffit : tu obtiens un jeu par ROM déposée. Pas besoin de dézipper.',
+            'Oracle of Ages and/or Oracle of Seasons, European version (En,Fr,De,Es,It). One is enough: you get one game per ROM you drop. No need to unzip.')
+      : SBT('Oracle of Ages et Oracle of Seasons, version Europe (En,Fr,De,Es,It). Pas besoin de dézipper.',
+            'Oracle of Ages and Oracle of Seasons, European version (En,Fr,De,Es,It). No need to unzip.');
     $('drop-big').textContent = mode === 'hud'
-      ? SBT('📂 Glisse le ou les fichiers .gbc ici', '📂 Drop the .gbc file(s) here')
-      : SBT('📂 Glisse les deux fichiers .gbc ici', '📂 Drop the two .gbc files here');
+      ? SBT('📂 Glisse le ou les fichiers ici (.gbc ou .zip)', '📂 Drop the file(s) here (.gbc or .zip)')
+      : SBT('📂 Glisse les deux jeux ici (.gbc ou .zip)', '📂 Drop both games here (.gbc or .zip)');
     if (options) buildOptions();
     refresh();
   }
@@ -683,7 +739,7 @@
   }
 
   var drop = $('drop');
-  $('files').onchange = function (e) { readFiles(e.target.files); };
+  $('files').onchange = function (e) { readFiles(Array.prototype.slice.call(e.target.files)); e.target.value = ''; };
   ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function (e) { readFiles(e.dataTransfer.files); });
