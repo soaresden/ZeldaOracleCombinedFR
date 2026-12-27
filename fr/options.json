@@ -5,18 +5,23 @@
   "groups": [
     {
       "id": "doors",
-      "fr": "D'un jeu à l'autre",
-      "en": "From one game to the other"
+      "fr": "La porte entre les deux jeux",
+      "en": "The door between the two games"
+    },
+    {
+      "id": "secrets",
+      "fr": "Les codes entre les deux jeux",
+      "en": "The secrets between the two games"
+    },
+    {
+      "id": "full",
+      "fr": "Finir à 100 %",
+      "en": "Going for 100%"
     },
     {
       "id": "comfort",
-      "fr": "100 % et confort",
-      "en": "100% and comfort"
-    },
-    {
-      "id": "map",
-      "fr": "Carte et suivi",
-      "en": "Map and trackers"
+      "fr": "Confort de jeu",
+      "en": "Comfort"
     },
     {
       "id": "look",
@@ -30,10 +35,10 @@
       "group": "doors",
       "offset": "0x3ffc",
       "default": 0,
-      "fr": "Porte vers l'autre jeu : où",
-      "en": "Door to the other game: where",
-      "frDesc": "Où se trouve la porte qui mène à l'autre aventure, dans les deux jeux. La bibliothèque de Farore est une idée de pixelarchivist.",
-      "enDesc": "Where the door leading to the other adventure is, in both games. Farore's library is pixelarchivist's idea.",
+      "fr": "Où est la porte ?",
+      "en": "Where is the door?",
+      "frDesc": "La porte qui mène à l'autre aventure, dans les deux jeux. La bibliothèque de Farore est une idée de pixelarchivist.",
+      "enDesc": "The door leading to the other adventure, in both games. Farore's library is pixelarchivist's idea.",
       "choices": [
         {
           "value": 0,
@@ -62,14 +67,34 @@
       ]
     },
     {
+      "id": "vasu_shortcut",
+      "group": "doors",
+      "offset": "0x3ff1",
+      "default": true,
+      "fr": "Raccourci carte vers Vasu",
+      "en": "Map shortcut to Vasu",
+      "frDesc": "Sur la carte, A sur la case de Vasu t'emmène directement dans sa boutique, devant la porte.",
+      "enDesc": "On the map, A on Vasu's square takes you straight to his shop, in front of the door.",
+      "preview": {
+        "on": "vasu_shortcut_on_{lang}.png",
+        "off": "vasu_shortcut_off_{lang}.png"
+      },
+      "if": {
+        "doors_place": [
+          0,
+          2
+        ]
+      }
+    },
+    {
       "id": "doors_later",
       "group": "doors",
       "offset": "0x3ffd",
       "default": 0,
-      "fr": "Porte vers l'autre jeu : quand",
-      "en": "Door to the other game: when",
-      "frDesc": "Quand elle s'ouvre, à l'endroit choisi au-dessus. Aussi une idée de pixelarchivist.",
-      "enDesc": "When it opens, wherever you put it above. Also pixelarchivist's idea.",
+      "fr": "Quand s'ouvre-t-elle ?",
+      "en": "When does it open?",
+      "frDesc": "Une idée de pixelarchivist, elle aussi.",
+      "enDesc": "Also pixelarchivist's idea.",
       "choices": [
         {
           "value": 0,
@@ -77,7 +102,7 @@
           "en": "From the start",
           "frDesc": "On passe d'un jeu à l'autre quand on veut.",
           "enDesc": "Go from one game to the other whenever you like.",
-          "preview": "doors_place_0.png"
+          "preview": "doors_place_{place}.png"
         },
         {
           "value": 1,
@@ -85,25 +110,11 @@
           "en": "After the first adventure",
           "frDesc": "Comme les jeux d'origine : on finit d'abord une aventure, puis la porte s'ouvre pour la partie liée. Dans la partie liée, elle est toujours ouverte.",
           "enDesc": "Like the original games: finish one adventure first, then the door opens for the linked game. In the linked game, it is always open.",
-          "preview": "doors_later_1.png",
+          "preview": "doors_later_1_{place}.png",
           "noteFr": "Fermée tant que la première aventure n'est pas finie.",
           "noteEn": "Closed until the first adventure is finished."
         }
       ]
-    },
-    {
-      "id": "door_icons",
-      "group": "doors",
-      "offset": "0x3ff2",
-      "default": true,
-      "fr": "Icônes devant les portes entre les jeux",
-      "en": "Icons in front of the doors between the games",
-      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
-      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
-      "preview": {
-        "on": "door_icons_on.png",
-        "off": "door_icons_off.png"
-      }
     },
     {
       "id": "linked_warning",
@@ -112,16 +123,35 @@
       "default": true,
       "fr": "Avertissement avant la partie liée",
       "en": "Warning before the linked game",
-      "frDesc": "La première fois qu'on passe dans l'autre jeu sans avoir fini l'aventure en cours, le jeu demande confirmation (Oui / Non).",
-      "enDesc": "The first time you go to the other game before finishing the current adventure, the game asks for confirmation (Yes / No).",
+      "frDesc": "La première fois que tu pars dans l'autre jeu sans avoir fini l'aventure en cours, le jeu demande confirmation (Oui / Non).",
+      "enDesc": "The first time you leave for the other game before finishing the current adventure, the game asks for confirmation (Yes / No).",
       "preview": {
         "on": "linked_warning_on_{lang}.png",
         "off": "linked_warning_off.png"
+      },
+      "if": {
+        "doors_later": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "door_icons",
+      "group": "doors",
+      "offset": "0x3ff2",
+      "default": true,
+      "fr": "Icônes devant la porte",
+      "en": "Icons in front of the door",
+      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
+      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
+      "preview": {
+        "on": "doors_place_{place}.png",
+        "off": "door_icons_off_{place}.png"
       }
     },
     {
       "id": "auto_secrets",
-      "group": "doors",
+      "group": "secrets",
       "offset": "0x3ff5",
       "default": true,
       "fr": "Codes entre les jeux automatiques",
@@ -136,8 +166,36 @@
       }
     },
     {
+      "id": "secrets_tracker",
+      "group": "secrets",
+      "offset": "0x3ff8",
+      "default": true,
+      "fr": "Suivi des codes dans le menu Start",
+      "en": "Secrets tracker in the Start menu",
+      "frDesc": "Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux et où en est chacun. Dans l'aventure 1, disponible une fois celle-ci finie.",
+      "enDesc": "Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games and where each one stands. In adventure 1, available once it is finished.",
+      "preview": {
+        "on": "secrets_tracker_on_{lang}.png",
+        "off": "secrets_tracker_off_{lang}.png"
+      }
+    },
+    {
+      "id": "reward_markers",
+      "group": "secrets",
+      "offset": "0x3ff7",
+      "default": false,
+      "fr": "Récompenses à récupérer sur la carte",
+      "en": "Rewards to collect on the map",
+      "frDesc": "Une fois la première aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet (code reçu dans l'autre jeu). Dans la partie liée : Farore, quand un code de retour est prêt.",
+      "enDesc": "Once the first adventure is finished, a circle blinks on the map where a character waits to give an item (secret received in the other game). In the linked game: Farore, when a return secret is ready.",
+      "preview": {
+        "on": "reward_markers_on.png",
+        "off": "reward_markers_off.png"
+      }
+    },
+    {
       "id": "full_completion",
-      "group": "comfort",
+      "group": "full",
       "offset": "0x3ffe",
       "default": true,
       "new": true,
@@ -148,6 +206,38 @@
       "preview": {
         "on": "full_completion_on.png",
         "off": "full_completion_off.png"
+      }
+    },
+    {
+      "id": "completion",
+      "group": "full",
+      "offset": "0x3ffb",
+      "hudOffset": "0x3ff3",
+      "hudFrDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
+      "hudEnDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
+      "default": true,
+      "fr": "Suivi 100 % dans le menu Start",
+      "en": "100% tracker in the Start menu",
+      "frDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
+      "enDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
+      "preview": {
+        "on": "completion_on_{lang}.png",
+        "off": "completion_off_{lang}.png"
+      }
+    },
+    {
+      "id": "map_hearts",
+      "group": "full",
+      "offset": "0x3ffa",
+      "hudOffset": "0x3ff2",
+      "default": false,
+      "fr": "Quarts de cœur à prendre sur la carte",
+      "en": "Heart pieces to collect on the map",
+      "frDesc": "Un cœur clignote sur la carte du monde à chaque endroit où un quart de cœur attend encore (grottes : sur la case de l'entrée). Il disparaît une fois le quart pris.",
+      "enDesc": "A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square). It disappears once the piece is taken.",
+      "preview": {
+        "on": "map_hearts_on.png",
+        "off": "map_hearts_off.png"
       }
     },
     {
@@ -178,80 +268,6 @@
       "preview": {
         "on": "gba_shop_on.png",
         "off": "gba_shop_off.png"
-      }
-    },
-    {
-      "id": "vasu_shortcut",
-      "group": "map",
-      "offset": "0x3ff1",
-      "default": true,
-      "fr": "Raccourci carte vers Vasu",
-      "en": "Map shortcut to Vasu",
-      "frDesc": "Sur la carte, A sur la case de Vasu propose d'aller dans sa boutique (bagues, et porte vers l'autre jeu si elle est chez lui).",
-      "enDesc": "On the map, A on Vasu's square offers to warp to his shop (rings, and the door to the other game if it is there).",
-      "preview": {
-        "on": "vasu_shortcut_on_{lang}.png",
-        "off": "vasu_shortcut_off_{lang}.png"
-      }
-    },
-    {
-      "id": "reward_markers",
-      "group": "map",
-      "offset": "0x3ff7",
-      "default": false,
-      "fr": "Récompenses à récupérer sur la carte",
-      "en": "Rewards to collect on the map",
-      "frDesc": "Une fois la première aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet (code reçu dans l'autre jeu). Dans la partie liée : Farore, quand un code de retour est prêt.",
-      "enDesc": "Once the first adventure is finished, a circle blinks on the map where a character waits to give an item (secret received in the other game). In the linked game: Farore, when a return secret is ready.",
-      "preview": {
-        "on": "reward_markers_on.png",
-        "off": "reward_markers_off.png"
-      }
-    },
-    {
-      "id": "map_hearts",
-      "group": "map",
-      "offset": "0x3ffa",
-      "hudOffset": "0x3ff2",
-      "default": false,
-      "fr": "Quarts de cœur à prendre sur la carte",
-      "en": "Heart pieces to collect on the map",
-      "frDesc": "Un cœur clignote sur la carte du monde à chaque endroit où un quart de cœur attend encore (grottes : sur la case de l'entrée). Il disparaît une fois le quart pris.",
-      "enDesc": "A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square). It disappears once the piece is taken.",
-      "preview": {
-        "on": "map_hearts_on.png",
-        "off": "map_hearts_off.png"
-      }
-    },
-    {
-      "id": "secrets_tracker",
-      "group": "map",
-      "offset": "0x3ff8",
-      "default": true,
-      "fr": "Suivi des codes dans le menu Start",
-      "en": "Secrets tracker in the Start menu",
-      "frDesc": "Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux et où en est chacun. Dans l'aventure 1, disponible une fois celle-ci finie.",
-      "enDesc": "Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games and where each one stands. In adventure 1, available once it is finished.",
-      "preview": {
-        "on": "secrets_tracker_on_{lang}.png",
-        "off": "secrets_tracker_off_{lang}.png"
-      }
-    },
-    {
-      "id": "completion",
-      "group": "map",
-      "offset": "0x3ffb",
-      "hudOffset": "0x3ff3",
-      "hudFrDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
-      "hudEnDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
-      "default": true,
-      "fr": "Suivi 100 % dans le menu Start",
-      "en": "100% tracker in the Start menu",
-      "frDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
-      "enDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
-      "preview": {
-        "on": "completion_on_{lang}.png",
-        "off": "completion_off_{lang}.png"
       }
     },
     {

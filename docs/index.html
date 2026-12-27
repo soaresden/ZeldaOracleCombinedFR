@@ -122,9 +122,17 @@
   .grp summary b{font-size:1.06rem}
   .grp summary .count{color:var(--mut);font-size:.86rem;font-weight:700;white-space:nowrap}
   .grp summary .names{grid-column:2/-1;color:var(--mut);font-size:.86rem;line-height:1.4}
+  .grp summary .names i{font-style:normal}
+  .grp summary .names .yes{color:var(--tx)} .grp summary .names .no{opacity:.6;text-decoration:line-through}
   .grp[open] summary .names{display:none}
   .grp .in{padding:0 8px 8px}
   .new-tag{display:inline-block;margin-left:8px;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800;vertical-align:2px;background:rgba(240,196,90,.16);color:var(--gold);border:1px solid rgba(240,196,90,.4)}
+  /* Case qui dépend du réglage juste au-dessus : en retrait, et cachée quand elle ne sert à rien */
+  .opt.sub{margin-left:26px;border-top:0;border-left:2px solid rgba(240,196,90,.35);border-radius:0 12px 12px 0;animation:pop .18s ease-out}
+  .opt.sub.cur{box-shadow:none;border-left-color:var(--gold)}
+  .opt[hidden]{display:none}
+  .opt.sub + .opt:not(.sub){margin-top:6px}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}}
   .opt-tools{display:flex;justify-content:flex-end;gap:8px;margin:2px 0 0}
   .opt-tools button{border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:8px 14px;min-height:38px;font:600 .88rem system-ui;cursor:pointer}
   .opt-tools button:hover{color:var(--tx);border-color:var(--gold)}
@@ -185,7 +193,7 @@
     .preview{position:static;order:-1;max-width:320px;width:100%;margin:0 auto}
   }
   @media (max-width:560px){.roms{grid-template-columns:1fr} section{padding:18px 16px 20px} section::before{left:16px;right:16px}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -238,8 +246,8 @@
   </section>
 
   <section>
-    <h2 class="serif"><span class="num"><span>3</span></span><span data-en="Options">Options</span></h2>
-    <p data-en="Open a family, tick what you like; the preview shows the result. Bug fixes are always included.">Ouvre une famille, coche ce qui te plaît ; l'aperçu montre le résultat. Les corrections de bugs sont toujours incluses.</p>
+    <h2 class="serif"><span class="num"><span>3</span></span><span data-en="Your way to play">Ton expérience de jeu</span></h2>
+    <p data-en="Little mods to pick from: open a family, tick what you like; the preview shows the result. Some boxes only show up when they are useful. Bug fixes are always included.">Des petits mods à la carte : ouvre une famille, coche ce qui te plaît ; l'aperçu montre le résultat. Certaines cases n'apparaissent que quand elles servent. Les corrections de bugs sont toujours incluses.</p>
     <div class="optgrid">
       <div>
         <div id="options"></div>
@@ -262,7 +270,7 @@
     <h2 class="serif" data-en="Version history">Historique des versions</h2>
     <p data-en="Compare with the date you made your ROM: if a line is more recent, make it again here with the same options. Your saves keep working (keep the .sav/.srm file next to the new ROM, with the same name).">Compare avec la date où tu as fabriqué ta ROM : si une ligne est plus récente, refais-la ici avec les mêmes options. Tes sauvegardes restent valables (garde le fichier .sav/.srm à côté de la nouvelle ROM, avec le même nom).</p>
     <ol class="versions">
-      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2">v2.2</a><time datetime="2026-12-27" data-en="Dec 27, 2026">27 déc. 2026</time></div><p data-en="&lt;b&gt;Three new options&lt;/b&gt;. 100% possible in a single playthrough: the places and rings that the order of the two adventures closed for good (based on d0k3&#x27;s research). Less grinding: rings, Maple, Gasha nuts, Goron dance. Tight letters: dialogues take fewer lines. Options are now sorted into families. New game: the two buttons show the order of the games (Ages then Seasons, or the other way round), and so does each file; the Game Link, useless here, is gone. Fixed in Ages: the animal could stay silent in the Fairies&#x27; Woods if his quest had been skipped with an item from Seasons, and Symmetry&#x27;s bridge was never built. In German, the shop&#x27;s Gasha Seed text ran into another one."><b>Trois nouvelles options</b>. 100 % possible en une seule partie : les lieux et les anneaux que l'ordre des deux aventures fermait pour toujours (d'après les recherches de d0k3). Moins de répétition : anneaux, Maple, noix Gasha, danse des Gorons. Lettres resserrées : les dialogues tiennent sur moins de lignes. Les options sont rangées par familles. Nouvelle partie : les deux boutons montrent l'ordre des jeux (Ages puis Seasons, ou l'inverse), et chaque fichier aussi ; le Game Link, inutile ici, disparaît. Corrigé dans Ages : l'animal pouvait rester muet dans la forêt des fées si on avait sauté sa quête avec un objet de Seasons, et le pont de Symétrie ne se construisait jamais. En allemand, le texte de la Graine Gasha à la boutique se mélangeait avec un autre.</p></li>
+      <li><div class="when"><a class="ver new" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2">v2.2</a><time datetime="2026-12-27" data-en="Dec 27, 2026">27 déc. 2026</time></div><p data-en="&lt;b&gt;Three new options&lt;/b&gt;. 100% possible in a single playthrough: the places and rings that the order of the two adventures closed for good (based on d0k3&#x27;s research). Less grinding: rings, Maple, Gasha nuts, Goron dance. Tight letters: dialogues take fewer lines. Options are now sorted into families, and a box only shows up when it is useful. New game: the two buttons show the order of the games (Ages then Seasons, or the other way round), and so does each file; the Game Link, useless here, is gone. Fixed in Ages: the animal could stay silent in the Fairies&#x27; Woods if his quest had been skipped with an item from Seasons, and Symmetry&#x27;s bridge was never built. In German, the shop&#x27;s Gasha Seed text ran into another one."><b>Trois nouvelles options</b>. 100 % possible en une seule partie : les lieux et les anneaux que l'ordre des deux aventures fermait pour toujours (d'après les recherches de d0k3). Moins de répétition : anneaux, Maple, noix Gasha, danse des Gorons. Lettres resserrées : les dialogues tiennent sur moins de lignes. Les options sont rangées par familles, et une case n'apparaît que quand elle sert. Nouvelle partie : les deux boutons montrent l'ordre des jeux (Ages puis Seasons, ou l'inverse), et chaque fichier aussi ; le Game Link, inutile ici, disparaît. Corrigé dans Ages : l'animal pouvait rester muet dans la forêt des fées si on avait sauté sa quête avec un objet de Seasons, et le pont de Symétrie ne se construisait jamais. En allemand, le texte de la Graine Gasha à la boutique se mélangeait avec un autre.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.1">v2.1</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Door to the other game: two settings&lt;/b&gt; instead of one, an idea of pixelarchivist: where it is (Vasu&#x27;s, Farore&#x27;s or both) and when it opens (from the start, or after the first adventure). The former Original choice is Vasu&#x27;s shop + after the first adventure: the page converts it by itself."><b>Porte vers l'autre jeu : deux réglages</b> au lieu d'un, une idée de pixelarchivist : où elle est (chez Vasu, chez Farore ou les deux) et quand elle s'ouvre (dès le début, ou après la première aventure). L'ancien choix Original, c'est chez Vasu + après la première aventure : la page le convertit toute seule.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.0.1">v2.0.1</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Inventory freeze&lt;/b&gt; in Ages: after the Tokays&#x27; theft on Crescent Island, choosing the slingshot brought from Seasons froze the inventory if it was set on a stolen seed. Fixed, also for a save already in this state. Safety net: if the cartridge&#x27;s memory gets switched off by accident, the game switches it back on instead of crashing."><b>Inventaire figé</b> dans Ages : après le vol des Tokays sur l'île du Croissant, choisir le lance-pierres venu de Seasons figeait l'inventaire s'il était réglé sur une graine volée. Corrigé, aussi pour une sauvegarde déjà dans ce cas. Filet de sécurité : si la mémoire de la cartouche se coupe par accident, le jeu la rallume au lieu de planter.</p></li>
       <li><div class="when"><a class="ver" href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.0">v2.0</a><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></div><p data-en="&lt;b&gt;Choice of where the door to the other game is&lt;/b&gt;: original, at Vasu&#x27;s, at Farore&#x27;s or both. &lt;b&gt;Lost items&lt;/b&gt;: the ending of Seasons and the golden cave&#x27;s boomerang game could erase or double stored items; fixed, and erased items come back when the save is loaded. Dead ends fixed: companion called too early in Ages with the flute from Seasons, Tingle without Ricky, Moosh and the ghosts, Gale Seed used before visiting any seed tree of that game (freeze), Rafton&#x27;s raft before the Tune of Echoes, possible freeze at Jabu-Jabu&#x27;s water level. Bomb bag: the upgrades of the two games stop at 99. A shield lost in one game can be bought again in the other."><b>Porte vers l'autre jeu au choix</b> : original, chez Vasu, chez Farore ou les deux. <b>Objets perdus</b> : la fin de Seasons et le jeu du boomerang de la caverne dorée pouvaient effacer ou doubler des objets rangés ; corrigé, et les objets effacés reviennent au chargement. Blocages corrigés : compagnon appelé trop tôt dans Ages avec la flûte de Seasons, Tingle sans Ricky, Moosh et les fantômes, graine Vent utilisée avant d'avoir vu un arbre à graines de ce jeu (gel), radeau de Rafton avant l'Air de l'Écho, gel possible au niveau d'eau de Jabu-Jabu. Sac de bombes : les améliorations des deux jeux s'arrêtent à 99. Un bouclier perdu dans un jeu se rachète dans l'autre.</p></li>
@@ -415,6 +423,16 @@
     if (o.choices) return +document.querySelector('#options input[name=opt-' + o.id + ']:checked').value;
     return document.querySelector('#options input[data-id=' + o.id + ']').checked;
   }
+  // Case qui dépend d'un autre réglage (« if » dans options.json) : utile avec ce qui est choisi ?
+  function applies(o) {
+    return !o['if'] || Object.keys(o['if']).every(function (id) {
+      var parent = modeOptions().filter(function (x) { return x.id === id; })[0];
+      return !parent || o['if'][id].indexOf(Number(optValue(parent))) >= 0;
+    });
+  }
+  function updateConditions() {
+    modeOptions().forEach(function (o) { document.querySelector('#options .opt[data-id=' + o.id + ']').hidden = !applies(o); });
+  }
   function optDefault(o) { return hudOnly() && 'hudDefault' in o ? o.hudDefault : o['default']; }
   function setMode(mode) {
     document.querySelectorAll('input[name=mode]').forEach(function (i) {
@@ -458,8 +476,8 @@
       var det = document.createElement('details');
       det.className = 'grp'; det.dataset.group = g.id;
       det.open = g.id in opened ? opened[g.id] : !$('options').children.length;
-      det.innerHTML = '<summary><b>' + SBT(g.fr, g.en) + (list.some(function (o) { return o['new']; }) ? newTag() : '') + '</b><span class="count"></span><span class="names">' +
-        list.map(function (o) { return SBT(o.fr, o.en); }).join(' · ') + '</span></summary><div class="in"></div>';
+      det.innerHTML = '<summary><b>' + SBT(g.fr, g.en) + (list.some(function (o) { return o['new']; }) ? newTag() : '') +
+        '</b><span class="count"></span><span class="names"></span></summary><div class="in"></div>';
       det.addEventListener('toggle', function () {
         var st = {};
         document.querySelectorAll('#options .grp').forEach(function (d) { st[d.dataset.group] = d.open; });
@@ -475,7 +493,7 @@
       var available = o.available !== false;
       var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
       var div = document.createElement(o.choices ? 'div' : 'label');
-      div.className = 'opt' + (available ? '' : ' na');
+      div.className = 'opt' + (available ? '' : ' na') + (o['if'] ? ' sub' : '');
       div.dataset.id = o.id;
       if (o.choices) {
         var cur = choiceOf(o, on);
@@ -493,6 +511,7 @@
       div.addEventListener('focusin', function () { showPreview(o.id); });
       boxes[o.group].appendChild(div);
     });
+    updateConditions();
     countOptions();
     allLabel();
     $('options').onchange = function (e) {
@@ -505,6 +524,7 @@
         box.querySelector('.choice-desc').textContent = SBT(c.frDesc, c.enDesc);
       });
       store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, JSON.stringify(s));
+      updateConditions();
       countOptions();
       if (e.target.dataset.id) showPreview(e.target.dataset.id);
     };
@@ -513,11 +533,16 @@
   }
 
   function newTag() { return '<span class="new-tag">' + SBT('nouveau', 'new') + '</span>'; }
-  // « 2 / 5 » à droite de chaque famille : cases cochées
+  // Famille repliée : « 2 / 5 » cases cochées, et le résumé de ce qui est choisi
   function countOptions() {
     document.querySelectorAll('#options .grp').forEach(function (d) {
-      var all = d.querySelectorAll('input[type=checkbox]').length, on = d.querySelectorAll('input[type=checkbox]:checked').length;
-      d.querySelector('.count').textContent = all ? on + ' / ' + all + ' ✔' : '';
+      var list = modeOptions().filter(function (o) { return o.group === d.dataset.group && applies(o); });
+      var boxes = list.filter(function (o) { return !o.choices; });
+      d.querySelector('.count').textContent = boxes.filter(optValue).length + ' / ' + boxes.length + ' ✔';
+      d.querySelector('.names').innerHTML = list.map(function (o) {
+        if (o.choices) { var c = choiceOf(o, optValue(o)); return '<i class="yes">' + SBT(c.fr, c.en) + '</i>'; }
+        return '<i class="' + (optValue(o) ? 'yes' : 'no') + '">' + SBT(o.fr, o.en) + '</i>';
+      }).join(' · ');
     });
   }
   function allOpen() { return !document.querySelector('#options .grp:not([open])'); }
@@ -533,6 +558,11 @@
 
   // ---- Aperçu : capture du jeu avec l'option activée ou non, dans la langue choisie
   var currentPreview = null;
+  // {place} : endroit de la porte choisi (chez Vasu, chez Farore, les deux)
+  function previewFile(file, lang) {
+    var place = document.querySelector('#options input[name=opt-doors_place]:checked');
+    return 'previews/' + file.replace('{lang}', lang).replace('{place}', place ? place.value : 0);
+  }
   function showPreview(id) {
     var o = options.options.filter(function (x) { return x.id === id; })[0];
     if (!o || !(o.preview || o.choices)) return;
@@ -540,7 +570,7 @@
     document.querySelectorAll('#options .opt').forEach(function (d) { d.classList.toggle('cur', d.dataset.id === id); });
     if (o.choices) {
       var c = choiceOf(o, optValue(o));
-      $('pv-img').src = 'previews/' + c.preview;
+      $('pv-img').src = previewFile(c.preview, '');
       $('pv-img').alt = $('pv-title').textContent = SBT(o.fr, o.en);
       $('pv-note').textContent = c.noteFr ? SBT(c.noteFr, c.noteEn) : '';
       $('pv-note').style.display = c.noteFr ? 'block' : 'none';
@@ -552,7 +582,7 @@
     var on = optValue(o);
     var lang = (document.querySelector('input[name=lang]:checked') || {}).value || 'fr';
     var file = (on ? o.preview.on : o.preview.off) || o.preview.off;
-    $('pv-img').src = 'previews/' + file.replace('{lang}', lang);
+    $('pv-img').src = previewFile(file, lang);
     $('pv-img').alt = SBT(o.fr, o.en);
     var note = on && !o.preview.on ? SBT(o.preview.onNoteFr, o.preview.onNoteEn) : '';
     $('pv-note').textContent = note;
@@ -568,7 +598,7 @@
     var sig = parseInt(signatureOffset, 16);
     if (String.fromCharCode.apply(null, rom.subarray(sig, sig + 8)) !== signature) throw new Error('signature');
     modeOptions().forEach(function (o) {
-      if (o.available !== false) rom[optOffset(o)] = Number(optValue(o));
+      if (o.available !== false) rom[optOffset(o)] = applies(o) ? Number(optValue(o)) : 0;
     });
     var sum = 0;
     for (var k = 0; k < rom.length; k++) if (k !== 0x14e && k !== 0x14f) sum = (sum + rom[k]) & 0xffff;

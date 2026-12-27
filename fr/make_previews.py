@@ -171,8 +171,6 @@ def main(langs):
         g.shot('title_combined_' + suffix).stop()
         g = Game(rom(base), {'hud_game_icon': on}).run(NEW_AGES).shot('hud_game_icon_' + suffix)
         g.stop()
-        g = Game(rom(base), {'door_icons': on}).run(NEW_AGES + ',' + TO_VASU).shot('door_icons_' + suffix)
-        g.stop()
         g = Game(rom(base), {'gba_shop': on}).run(NEW_AGES + ',' + TO_GBA_SHOP).shot('gba_shop_' + suffix)
         g.stop()
         g = Game(rom(base), {'hud_bottom': on}).run(NEW_AGES + ',' + EQUIP).shot('hud_bottom_' + suffix)
@@ -183,17 +181,19 @@ def main(langs):
         g.shot('map_hearts_' + suffix).stop()
         g = Game(rom(base), {'full_completion': on}).run(NEW_AGES + ',' + TO_HEROS_CAVE)
         g.shot('full_completion_' + suffix).stop()
-    # Porte vers l'autre jeu : une image par endroit, et fermée au début (doors_later)
+    # Porte vers l'autre jeu : par endroit, ouverte, fermée au début (doors_later), sans icônes
     for n, place in ((0, TO_VASU), (1, TO_FARORE)):
         Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()
-    Game(rom(base), {'doors_later': 1}).run(NEW_AGES + ',' + TO_VASU).shot('doors_later_1').stop()
+        Game(rom(base), {'doors_place': n, 'doors_later': 1}).run(NEW_AGES + ',' + place).shot('doors_later_1_%d' % n).stop()
+        Game(rom(base), {'doors_place': n, 'door_icons': False}).run(NEW_AGES + ',' + place).shot('door_icons_off_%d' % n).stop()
     # les deux : les deux salles, coupées en diagonale
-    ims = [Image.open(os.path.join(OUT, 'doors_place_%d.png' % n)).convert('RGB') for n in (0, 1)]
-    w, h = ims[0].size
-    mask = Image.new('1', (w, h))
-    mask.putdata([x * h + y * w > w * h for y in range(h) for x in range(w)])
-    ims[0].paste(ims[1], (0, 0), mask)
-    ims[0].save(os.path.join(OUT, 'doors_place_2.png'), optimize=True)
+    for name in ('doors_place', 'doors_later_1', 'door_icons_off'):
+        ims = [Image.open(os.path.join(OUT, '%s_%d.png' % (name, n))).convert('RGB') for n in (0, 1)]
+        w, h = ims[0].size
+        mask = Image.new('1', (w, h))
+        mask.putdata([x * h + y * w > w * h for y in range(h) for x in range(w)])
+        ims[0].paste(ims[1], (0, 0), mask)
+        ims[0].save(os.path.join(OUT, '%s_2.png' % name), optimize=True)
 
     # Écrans avec du texte : dans chaque langue
     for lang in langs:

@@ -58,32 +58,37 @@ ALWAYS INCLUDED
 
 OPTIONS (web page checkboxes, default in brackets)
 --------------------------------------------------
-- Combined Ages + Seasons title screen [on]
-- Map shortcut to Vasu: A on Vasu's square warps to his shop [on]
-- Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
+Door between the two games:
 - Where the door to the other game is [Vasu's shop]: Vasu's shop, Farore's in
   the Maku Tree (reached by making progress in each game), or both
+- Map shortcut to Vasu: A on Vasu's square warps to his shop [on]
 - When it opens [from the start]: from the start, or after the first
   adventure (in the linked game, it is always open). The original games:
   Vasu's shop, after the first adventure
-- Current game icon in the status bar [on]
 - Warning before entering the linked game too early [on]
+- Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
+Secrets between the two games:
 - Automatic secrets between the games: no more copying secrets [on]
-- Rewards to collect marked on the map [off]
 - Secrets tracker in the Start menu (3rd page, A on the hourglass / season
   emblem) [on]
-- Heart pieces still to collect blinking on the overworld map [off]
+- Rewards to collect marked on the map [off]
+Going for 100%:
+- 100% possible in a single playthrough: opens the places and gives the
+  rings that the order of the two games closed for good [on]
 - 100% tracker in the Start menu (3rd page, A on the heart pieces): heart
   pieces, containers, essences, rings, trading sequence, secrets; A on a row
   lists what is missing with its map square [on]
-- Advance shop (GBA bonus) without the GBA's brightened colors [on]
-- Status bar at the bottom of the screen, like Link's Awakening [off]
-- 100% possible in a single playthrough: opens the places and gives the
-  rings that the order of the two games closed for good [on]
+- Heart pieces still to collect blinking on the overworld map [off]
+Comfort:
 - Less grinding: rings appraised in a row, missing rings first, better odds
   for heart pieces, lower totals for the reward rings, easier Goron dance
   [off]
+- Advance shop (GBA bonus) without the GBA's brightened colors [on]
+Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
+- Current game icon in the status bar [on]
+- Status bar at the bottom of the screen, like Link's Awakening [off]
+- Combined Ages + Seasons title screen [on]
 
 
 VERSION HISTORY

@@ -56,25 +56,26 @@ ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
 On change de jeu par la boutique de Vasu : la porte de gauche mène à Ages, celle
 de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 
-## Options (cases à cocher de la page)
+## Ton expérience de jeu (les mods à cocher sur la page)
 
 | Option | Effet |
 | --- | --- |
-| **D'un jeu à l'autre** | |
+| **La porte entre les deux jeux** | |
 | Porte vers l'autre jeu | Deux réglages. **Où** : chez Vasu (par défaut), chez Farore (dans l'Arbre Mojo, on l'atteint en avançant dans chaque aventure) ou les deux. **Quand** : dès le début (par défaut), ou après la première aventure ; dans la partie liée, elle est toujours ouverte. Comme les jeux d'origine : chez Vasu + après la première aventure. |
+| Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique, devant la porte. Proposé seulement s'il y a une porte chez Vasu. |
+| Avertissement partie liée | La 1re fois qu'on part dans l'autre jeu sans avoir fini l'aventure, le jeu demande confirmation. Proposé seulement si la porte s'ouvre dès le début. |
 | Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
-| Avertissement partie liée | La 1re fois qu'on part dans l'autre jeu sans avoir fini l'aventure, le jeu demande confirmation. |
+| **Les codes entre les deux jeux** | |
 | Codes automatiques | Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi). |
-| **100 % et confort** | |
+| Suivi des codes | Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux : code pas encore reçu, récompense à récupérer, Farore à voir, terminé. Dans l'aventure 1, disponible une fois celle-ci finie. |
+| Récompenses sur la carte | Une fois la 1re aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet. Dans la partie liée : Farore, quand un code de retour est prêt. |
+| **Finir à 100 %** | |
 | 100 % possible | Rien n'est plus perdu à cause de l'ordre des deux aventures. La Grotte du Héros s'ouvre dès la première aventure (dans Seasons, la seconde grotte remplace la première une fois ses 3 coffres ouverts) ; les deux Mers des Tempêtes d'Ages s'ouvrent (la seconde après le départ des pirates) ; les 4 anneaux perdus sont donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple ; Vasu donne l'anneau de la Victoire une fois Ganon vaincu. D'après les recherches de d0k3. |
+| Suivi 100 % | Menu Start, 3e page : A sur les quarts de cœur. Quarts, réceptacles, essences, bagues, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : ce qui manque, avec la case de la carte (◄ ► pour les pages) ; sur la quête d'échange, le cadre du bas dit où aller ensuite. Noms dans la langue du jeu. |
+| Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
+| **Confort de jeu** | |
 | Moins de répétition | Vasu évalue tous les anneaux à la suite (B maintenu pour arrêter). Un anneau au hasard est d'abord un anneau qu'on n'a pas. Quart de cœur plus fréquent chez Maple (x4 ; elle le ramasse aussi plus tard) et dans les noix Gasha (x2). Anneaux à mériter : 5 000 rubis au lieu de 10 000, 50 pancartes et 50 anneaux évalués au lieu de 100. Danse des Gorons : 2 fautes permises, et le prix est l'anneau qui manque. Liste de d0k3. |
 | Boutique Advance | Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons), sans éclaircir les couleurs comme le vrai mode GBA. Idée reprise du patch [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/). |
-| **Carte et suivi** | |
-| Raccourci carte vers Vasu | Sur la carte (Select), A sur la case de Vasu propose d'aller dans sa boutique. |
-| Récompenses sur la carte | Une fois la 1re aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet. Dans la partie liée : Farore, quand un code de retour est prêt. |
-| Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
-| Suivi des codes | Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux : code pas encore reçu, récompense à récupérer, Farore à voir, terminé. Dans l'aventure 1, disponible une fois celle-ci finie. |
-| Suivi 100 % | Menu Start, 3e page : A sur les quarts de cœur. Quarts, réceptacles, essences, bagues, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : ce qui manque, avec la case de la carte (◄ ► pour les pages) ; sur la quête d'échange, le cadre du bas dit où aller ensuite. Noms dans la langue du jeu. |
 | **Affichage et écriture** | |
 | Lettres resserrées | Les lettres se suivent sans grand vide entre elles : les dialogues tiennent sur moins de lignes. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |

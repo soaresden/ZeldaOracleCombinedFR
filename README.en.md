@@ -54,25 +54,26 @@ ROM in your browser (nothing is uploaded). No ROM is distributed here.
 You change games through Vasu's shop: the left door leads to Ages, the right
 one to Seasons (in each game, one of them leads back to town).
 
-## Options (page checkboxes)
+## Your way to play (the mods to tick on the page)
 
 | Option | Effect |
 | --- | --- |
-| **From one game to the other** | |
+| **The door between the two games** | |
 | Door to the other game | Two settings. **Where**: at Vasu's (default), at Farore's (in the Maku Tree, you reach it by making progress in each adventure) or both. **When**: from the start (default), or after the first adventure; in the linked game, it is always open. Like the original games: at Vasu's + after the first adventure. |
+| Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop, in front of the door. Only offered when there is a door at Vasu's. |
+| Linked game warning | The first time you leave for the other game before finishing the current adventure, the game asks for confirmation. Only offered when the door opens from the start. |
 | Door icons | Hourglass (to Ages) and sun (to Seasons) carved on the floor tile in front of the doors. |
-| Linked game warning | The first time you leave for the other game before finishing the current adventure, the game asks for confirmation. |
+| **The secrets between the two games** | |
 | Automatic secrets | No more copying secrets: when a character asks for the secret given in the other adventure, it is passed on automatically (Farore too). |
-| **100% and comfort** | |
+| Secrets tracker | Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games: no secret yet, reward to collect, see Farore, complete. In adventure 1, available once it is finished. |
+| Rewards on the map | Once the first adventure is finished, a circle blinks on the map where a character waits to give an item. In the linked game: Farore, when a return secret is ready. |
+| **Going for 100%** | |
 | 100% possible | Nothing is lost any more because of the order of the two adventures. The Hero's Cave opens from the first adventure (in Seasons, the second cave replaces the first one once its 3 chests are open); both Seas of Storms in Ages open (the second one once the pirates are gone); the 4 lost rings are given as a bonus by Mamamu, Plen, the master diver and the temple fairy; Vasu gives the Victory Ring once Ganon is defeated. Based on d0k3's research. |
+| 100% tracker | Start menu, 3rd page: A on the heart pieces. Heart pieces, containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: what is missing, with the map square (◄ ► for the pages); on the trading row, the bottom box tells where to go next. Names in the game's language. |
+| Heart pieces on the map | A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square); it disappears once taken. |
+| **Comfort** | |
 | Less grinding | Vasu appraises all rings in a row (hold B to stop). A random ring is first one you don't have. Heart piece more often from Maple (x4; she also picks it up later) and Gasha nuts (x2). Rings to earn: 5,000 rupees instead of 10,000, 50 signs and 50 appraised rings instead of 100. Goron dance: 2 mistakes allowed, and the prize is the ring you miss. d0k3's list. |
 | Advance shop | Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons), without brightening the colors like the real GBA mode. Idea taken from the [Force GBA Enhanced Mode](https://www.romhacking.net/hacks/3580/) patch. |
-| **Map and trackers** | |
-| Map shortcut to Vasu | On the map (Select), A on Vasu's square offers to warp to his shop. |
-| Rewards on the map | Once the first adventure is finished, a circle blinks on the map where a character waits to give an item. In the linked game: Farore, when a return secret is ready. |
-| Heart pieces on the map | A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square); it disappears once taken. |
-| Secrets tracker | Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games: no secret yet, reward to collect, see Farore, complete. In adventure 1, available once it is finished. |
-| 100% tracker | Start menu, 3rd page: A on the heart pieces. Heart pieces, containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: what is missing, with the map square (◄ ► for the pages); on the trading row, the bottom box tells where to go next. Names in the game's language. |
 | **Display and lettering** | |
 | Tight letters | Letters follow each other without wide gaps: dialogues take fewer lines. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions. |
 | Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |

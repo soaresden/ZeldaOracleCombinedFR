@@ -55,23 +55,28 @@ Easiest way: the web page https://soaresden.github.io/ZeldaOracleCombinedFR/ bui
 The page can also keep the games separate: from one European ROM (Ages and/or Seasons), it makes the original game in the chosen language with only the options that make sense without merging (status bar at the bottom, Advance shop, heart pieces on the map, 100% tracker).
 
 Options (default in brackets):
-- Combined Ages + Seasons title screen [on]
-- Map shortcut to Vasu [on]
-- Icons in front of the doors (hourglass = Ages, sun = Seasons) [on]
-- Current game icon in the status bar [on]
+Door between the two games:
 - Where the door to the other game is: Vasu's shop, Farore's in the Maku Tree, or both [Vasu's shop]
-- When that door opens: from the start, or after the first adventure like the original games [from the start]
+- Map shortcut to Vasu [on]
+- When it opens: from the start, or after the first adventure like the original games [from the start]
 - Warning before entering the linked game too early [on]
+- Icons in front of the doors (hourglass = Ages, sun = Seasons) [on]
+Secrets between the two games:
 - Automatic secrets between the games: no more copying secrets [on]
-- Rewards to collect marked on the map [off]
 - Secrets tracker in the Start menu [on]
-- Heart pieces still to collect on the map [off]
-- 100% tracker in the Start menu: what is missing, with its map square [on]
-- Advance shop (GBA bonus) without the GBA's brightened colors [on]
-- Status bar at the bottom of the screen, like Link's Awakening [off]
+- Rewards to collect marked on the map [off]
+Going for 100%:
 - 100% possible in a single playthrough: opens the places and gives the rings that the order of the two games closed for good [on]
+- 100% tracker in the Start menu: what is missing, with its map square [on]
+- Heart pieces still to collect on the map [off]
+Comfort:
 - Less grinding: rings appraised in a row, missing rings first, better odds for heart pieces, lower totals for the reward rings, easier Goron dance [off]
+- Advance shop (GBA bonus) without the GBA's brightened colors [on]
+Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
+- Current game icon in the status bar [on]
+- Status bar at the bottom of the screen, like Link's Awakening [off]
+- Combined Ages + Seasons title screen [on]
 
 Also fixed from the original crossworld hack: crash at the end of the intro, used key items coming back after two changes of game, rings partly lost when changing games, seed trees in Ages drawn with status bar digits, kid's name/character and game ID not carried over, rupees and counters half copied, shop prices in Ages hidden by status bar icons, items from the other game blocking the story (past portal below the Maku Tree, companion flute, Ambi's guards), Pyramid Jewel replaced by an Ages item in a Seasons linked game.
 
