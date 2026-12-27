@@ -37,8 +37,8 @@
       "default": 0,
       "fr": "Où est la porte ?",
       "en": "Where is the door?",
-      "frDesc": "La porte qui mène à l'autre aventure, dans les deux jeux. La bibliothèque de Farore est une idée de pixelarchivist.",
-      "enDesc": "The door leading to the other adventure, in both games. Farore's library is pixelarchivist's idea.",
+      "frDesc": "La porte qui mène à l'autre aventure.\n> Chez Farore : idée de pixelarchivist",
+      "enDesc": "The door leading to the other adventure.\n> At Farore's: pixelarchivist's idea",
       "choices": [
         {
           "value": 0,
@@ -52,16 +52,16 @@
           "value": 1,
           "fr": "Chez Farore",
           "en": "Farore's library",
-          "frDesc": "Dans l'Arbre Mojo : il faut avancer dans chaque aventure pour l'atteindre. Dans une aventure neuve, pas de retour avant d'être arrivé chez Farore.",
-          "enDesc": "Inside the Maku Tree: you have to make progress in each adventure to reach it. In a new adventure, there is no way back until you get to Farore.",
+          "frDesc": "- Dans l'Arbre Mojo : il faut avancer dans chaque aventure pour l'atteindre\n- Dans une aventure neuve : pas de retour avant d'être arrivé chez Farore",
+          "enDesc": "- Inside the Maku Tree: make progress in each adventure to reach it\n- In a new adventure: no way back until you get to Farore",
           "preview": "doors_place_1.png"
         },
         {
           "value": 2,
           "fr": "Les deux",
           "en": "Both",
-          "frDesc": "Une porte chez Vasu et une autre chez Farore. On revient toujours là d'où on est parti.",
-          "enDesc": "One door in Vasu's shop and another one in Farore's library. You always come back where you left from.",
+          "frDesc": "- Une porte chez Vasu, une autre chez Farore\n- On revient toujours là d'où on est parti",
+          "enDesc": "- One door at Vasu's, another one at Farore's\n- You always come back where you left from",
           "preview": "doors_place_2.png"
         }
       ]
@@ -73,8 +73,8 @@
       "default": true,
       "fr": "Raccourci carte vers Vasu",
       "en": "Map shortcut to Vasu",
-      "frDesc": "Sur la carte, A sur la case de Vasu t'emmène directement dans sa boutique, devant la porte.",
-      "enDesc": "On the map, A on Vasu's square takes you straight to his shop, in front of the door.",
+      "frDesc": "Sur la carte, appuie sur A sur la case de Vasu : tu arrives dans sa boutique, devant la porte.",
+      "enDesc": "On the map, press A on Vasu's square: you land in his shop, in front of the door.",
       "preview": {
         "on": "vasu_shortcut_on_{lang}.png",
         "off": "vasu_shortcut_off_{lang}.png"
@@ -93,8 +93,8 @@
       "default": 0,
       "fr": "Quand s'ouvre-t-elle ?",
       "en": "When does it open?",
-      "frDesc": "Une idée de pixelarchivist, elle aussi.",
-      "enDesc": "Also pixelarchivist's idea.",
+      "frDesc": "> Idée de pixelarchivist",
+      "enDesc": "> pixelarchivist's idea",
       "choices": [
         {
           "value": 0,
@@ -108,8 +108,8 @@
           "value": 1,
           "fr": "Après la première aventure",
           "en": "After the first adventure",
-          "frDesc": "Comme les jeux d'origine : on finit d'abord une aventure, puis la porte s'ouvre pour la partie liée. Dans la partie liée, elle est toujours ouverte.",
-          "enDesc": "Like the original games: finish one adventure first, then the door opens for the linked game. In the linked game, it is always open.",
+          "frDesc": "Comme les jeux d'origine :\n- tu finis d'abord une aventure\n- la porte s'ouvre pour la partie liée\n- ensuite, elle reste toujours ouverte",
+          "enDesc": "Like the original games:\n- finish one adventure first\n- the door opens for the linked game\n- from then on, it always stays open",
           "preview": "doors_later_1_{place}.png",
           "noteFr": "Fermée tant que la première aventure n'est pas finie.",
           "noteEn": "Closed until the first adventure is finished."
@@ -123,8 +123,8 @@
       "default": true,
       "fr": "Avertissement avant la partie liée",
       "en": "Warning before the linked game",
-      "frDesc": "La première fois que tu pars dans l'autre jeu sans avoir fini l'aventure en cours, le jeu demande confirmation (Oui / Non).",
-      "enDesc": "The first time you leave for the other game before finishing the current adventure, the game asks for confirmation (Yes / No).",
+      "frDesc": "La première fois que tu pars dans l'autre jeu sans avoir fini l'aventure en cours, le jeu te demande : Oui ou Non ?",
+      "enDesc": "The first time you leave for the other game before finishing the current adventure, the game asks: Yes or No?",
       "preview": {
         "on": "linked_warning_on_{lang}.png",
         "off": "linked_warning_off.png"
@@ -142,8 +142,8 @@
       "default": true,
       "fr": "Icônes devant la porte",
       "en": "Icons in front of the door",
-      "frDesc": "Sablier (porte vers Ages) et soleil (porte vers Seasons) gravés sur la dalle. Dessins de pixelarchivist.",
-      "enDesc": "Hourglass (door to Ages) and sun (door to Seasons) carved on the floor tile. Drawn by pixelarchivist.",
+      "frDesc": "Gravées sur la dalle :\n- sablier : porte vers Ages\n- soleil : porte vers Seasons\n> Dessins de pixelarchivist",
+      "enDesc": "Carved on the floor tile:\n- hourglass: door to Ages\n- sun: door to Seasons\n> Drawn by pixelarchivist",
       "preview": {
         "on": "doors_place_{place}.png",
         "off": "door_icons_off_{place}.png"
@@ -154,10 +154,10 @@
       "group": "secrets",
       "offset": "0x3ff5",
       "default": true,
-      "fr": "Codes entre les jeux automatiques",
-      "en": "Automatic secrets between the games",
-      "frDesc": "Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi).",
-      "enDesc": "No more copying secrets: when a character asks for the secret given in the other adventure, it is passed on automatically (Farore too).",
+      "fr": "Codes transmis tout seuls",
+      "en": "Secrets passed on automatically",
+      "frDesc": "Plus besoin de recopier les codes : quand un personnage demande celui de l'autre aventure, il le reçoit tout seul. Farore aussi.",
+      "enDesc": "No more copying secrets: when a character asks for the one from the other adventure, they get it automatically. Farore too.",
       "preview": {
         "on": null,
         "off": "auto_secrets_off_{lang}.png",
@@ -170,10 +170,10 @@
       "group": "secrets",
       "offset": "0x3ff8",
       "default": true,
-      "fr": "Suivi des codes dans le menu Start",
-      "en": "Secrets tracker in the Start menu",
-      "frDesc": "Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Liste les 10 échanges entre les jeux et où en est chacun. Dans l'aventure 1, disponible une fois celle-ci finie.",
-      "enDesc": "Start menu, 3rd page: A on the hourglass (Ages) or the seasons emblem (Seasons). Lists the 10 exchanges between the games and where each one stands. In adventure 1, available once it is finished.",
+      "fr": "Liste des codes",
+      "en": "List of secrets",
+      "frDesc": "Menu Start, 3e page : appuie sur A sur le sablier (Ages) ou l'emblème des saisons (Seasons).\nTu vois où en est chacun des 10 codes :\n- pas encore reçu\n- récompense à récupérer\n- Farore à voir\n- terminé\nDans la première aventure, la liste s'ouvre une fois celle-ci finie.",
+      "enDesc": "Start menu, 3rd page: press A on the hourglass (Ages) or the seasons emblem (Seasons).\nYou see where each of the 10 secrets stands:\n- not received yet\n- reward to collect\n- see Farore\n- complete\nIn the first adventure, the list opens once it is finished.",
       "preview": {
         "on": "secrets_tracker_on_{lang}.png",
         "off": "secrets_tracker_off_{lang}.png"
@@ -184,10 +184,10 @@
       "group": "secrets",
       "offset": "0x3ff7",
       "default": false,
-      "fr": "Récompenses à récupérer sur la carte",
-      "en": "Rewards to collect on the map",
-      "frDesc": "Une fois la première aventure finie, un cercle clignote sur la carte là où un personnage attend pour donner un objet (code reçu dans l'autre jeu). Dans la partie liée : Farore, quand un code de retour est prêt.",
-      "enDesc": "Once the first adventure is finished, a circle blinks on the map where a character waits to give an item (secret received in the other game). In the linked game: Farore, when a return secret is ready.",
+      "fr": "Récompenses des codes sur la carte",
+      "en": "Rewards of the secrets on the map",
+      "frDesc": "Un cercle clignote sur la carte :\n- première aventure finie : là où un personnage a un objet à te donner\n- partie liée : chez Farore, quand un code de retour est prêt",
+      "enDesc": "A circle blinks on the map:\n- first adventure finished: where a character has an item for you\n- linked game: at Farore's, when a return secret is ready",
       "preview": {
         "on": "reward_markers_on.png",
         "off": "reward_markers_off.png"
@@ -199,10 +199,10 @@
       "offset": "0x3ffe",
       "default": true,
       "new": true,
-      "fr": "100 % possible en une seule partie",
-      "en": "100% possible in a single playthrough",
-      "frDesc": "Dans les jeux d'origine, l'ordre des deux aventures ferme des lieux et des anneaux. Ici, tout finit par s'ouvrir : la Grotte du Héros dès la première aventure (dans Seasons, une fois les 3 coffres de la première grotte ouverts), les deux Mers des Tempêtes d'Ages (après le départ des pirates), et les 4 anneaux perdus, donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple. Vasu donne l'anneau de la Victoire une fois Ganon vaincu. D'après les recherches de d0k3.",
-      "enDesc": "In the original games, the order of the two adventures closes some places and rings for good. Here everything opens in the end: the Hero's Cave from the first adventure (in Seasons, once the 3 chests of the first cave are open), both Seas of Storms in Ages (once the pirates are gone), and the 4 lost rings, given as a bonus by Mamamu, Plen, the master diver and the temple fairy. Vasu gives the Victory Ring once Ganon is defeated. Based on d0k3's research.",
+      "fr": "Rien n'est perdu pour toujours",
+      "en": "Nothing is lost for good",
+      "frDesc": "Dans les jeux d'origine, finir un jeu avant l'autre fermait des lieux et faisait perdre 4 anneaux. Il fallait tout recommencer pour les avoir.\nAvec cette case, une seule partie suffit pour tout trouver :\n- Grotte du Héros : ouverte dès la première aventure (Seasons : après les 3 coffres de la première grotte)\n- Mers des Tempêtes d'Ages : les deux s'ouvrent, la seconde après le départ des pirates\n- 4 anneaux perdus : offerts par Mamamu, Plen, le maître plongeur et la fée du temple\n- Anneau de la Victoire : donné par Vasu une fois Ganon vaincu\n> D'après les recherches de d0k3",
+      "enDesc": "In the original games, finishing one game before the other closed some places and lost 4 rings. You had to start all over to get them.\nWith this box, a single playthrough is enough to find everything:\n- Hero's Cave: open from the first adventure (Seasons: after the 3 chests of the first cave)\n- Seas of Storms in Ages: both open, the second one once the pirates are gone\n- 4 lost rings: given by Mamamu, Plen, the master diver and the temple fairy\n- Victory Ring: given by Vasu once Ganon is defeated\n> Based on d0k3's research",
       "preview": {
         "on": "full_completion_on.png",
         "off": "full_completion_off.png"
@@ -213,13 +213,13 @@
       "group": "full",
       "offset": "0x3ffb",
       "hudOffset": "0x3ff3",
-      "hudFrDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
-      "hudEnDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
+      "hudFrDesc": "Menu Start, 3e page : appuie sur A sur les quarts de cœur.\nTu vois ce que tu as déjà, et le pourcentage total :\n- quarts et réceptacles de cœur\n- essences\n- anneaux\n- quête d'échange, et où aller ensuite\nA sur une ligne montre ce qui manque, avec la case de la carte.",
+      "hudEnDesc": "Start menu, 3rd page: press A on the heart pieces.\nYou see what you already have, and the total percentage:\n- heart pieces and containers\n- essences\n- rings\n- trading sequence, and where to go next\nA on a row shows what is missing, with its map square.",
       "default": true,
-      "fr": "Suivi 100 % dans le menu Start",
-      "en": "100% tracker in the Start menu",
-      "frDesc": "Menu Start, 3e page : A sur les quarts de cœur. Quarts de cœur, réceptacles, essences, anneaux, quête d'échange, secrets : combien sont faits, et le pourcentage total. A sur une ligne : la liste de ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur la ligne de la quête d'échange, le cadre du bas dit où aller ensuite.",
-      "enDesc": "Start menu, 3rd page: A on the heart pieces. Heart pieces, heart containers, essences, rings, trading sequence, secrets: how many are done, and the total percentage. A on a row: the list of what is missing, with the map square (◄ ► for the pages). On the trading row, the bottom box tells where to go next.",
+      "fr": "Compteur 100 %",
+      "en": "100% counter",
+      "frDesc": "Menu Start, 3e page : appuie sur A sur les quarts de cœur.\nTu vois ce que tu as déjà, et le pourcentage total :\n- quarts et réceptacles de cœur\n- essences\n- anneaux\n- quête d'échange, et où aller ensuite\n- codes entre les jeux\nA sur une ligne montre ce qui manque, avec la case de la carte.",
+      "enDesc": "Start menu, 3rd page: press A on the heart pieces.\nYou see what you already have, and the total percentage:\n- heart pieces and containers\n- essences\n- rings\n- trading sequence, and where to go next\n- secrets between the games\nA on a row shows what is missing, with its map square.",
       "preview": {
         "on": "completion_on_{lang}.png",
         "off": "completion_off_{lang}.png"
@@ -231,10 +231,10 @@
       "offset": "0x3ffa",
       "hudOffset": "0x3ff2",
       "default": false,
-      "fr": "Quarts de cœur à prendre sur la carte",
-      "en": "Heart pieces to collect on the map",
-      "frDesc": "Un cœur clignote sur la carte du monde à chaque endroit où un quart de cœur attend encore (grottes : sur la case de l'entrée). Il disparaît une fois le quart pris.",
-      "enDesc": "A heart blinks on the overworld map wherever a heart piece is still waiting (caves: on the entrance square). It disappears once the piece is taken.",
+      "fr": "Quarts de cœur sur la carte",
+      "en": "Heart pieces on the map",
+      "frDesc": "Un cœur clignote sur la carte partout où il en reste un à prendre.\n- dans une grotte : le cœur est sur la case de l'entrée\n- une fois pris : il disparaît",
+      "enDesc": "A heart blinks on the map wherever one is left to take.\n- in a cave: the heart is on the entrance square\n- once taken: it disappears",
       "preview": {
         "on": "map_hearts_on.png",
         "off": "map_hearts_off.png"
@@ -248,8 +248,8 @@
       "new": true,
       "fr": "Moins de répétition",
       "en": "Less grinding",
-      "frDesc": "Vasu évalue tous les anneaux à la suite (B maintenu pour arrêter). Un anneau au hasard est d'abord un anneau que tu n'as pas. Le quart de cœur sort plus souvent chez Maple (x4) et dans les noix Gasha (x2). Anneaux à mériter : 5 000 rubis au lieu de 10 000, 50 pancartes et 50 anneaux au lieu de 100. Danse des Gorons : 2 fautes permises. Liste de d0k3.",
-      "enDesc": "Vasu appraises all your rings in a row (hold B to stop). A random ring is one you don't have yet, if there is one left. The heart piece comes more often from Maple (x4) and Gasha nuts (x2). Rings to earn: 5,000 rupees instead of 10,000, 50 signs and 50 rings instead of 100. Goron dance: 2 mistakes allowed. d0k3's list.",
+      "frDesc": "- Vasu : évalue tous les anneaux à la suite (garde B appuyé pour arrêter)\n- Anneau au hasard : d'abord un que tu n'as pas\n- Quarts de cœur : plus fréquents chez Maple (x4) et dans les noix Gasha (x2)\n- Anneau des rubis : 5 000 rubis au lieu de 10 000\n- Anneaux des pancartes et de l'évaluation : 50 au lieu de 100\n- Danse des Gorons : 2 fautes permises\n> Liste de d0k3",
+      "enDesc": "- Vasu: appraises all your rings in a row (hold B to stop)\n- Random ring: first one you don't have\n- Heart pieces: more often from Maple (x4) and Gasha nuts (x2)\n- Rupee ring: 5,000 rupees instead of 10,000\n- Sign and appraisal rings: 50 instead of 100\n- Goron dance: 2 mistakes allowed\n> d0k3's list",
       "preview": {
         "on": "less_grind_on_{lang}.png",
         "off": "less_grind_off_{lang}.png"
@@ -261,10 +261,10 @@
       "offset": "0x3ff9",
       "hudOffset": "0x3ff1",
       "default": true,
-      "fr": "Boutique Advance (bonus GBA)",
-      "en": "Advance shop (GBA bonus)",
-      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance (Lynna dans le passé, Horon dans Seasons) : bagues GBA et graines Gasha. Les couleurs restent celles de la GBC (le mode GBA les éclaircit pour l'écran sombre de la GBA). Idée reprise du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>.",
-      "enDesc": "Opens the shop reserved for the Game Boy Advance (Lynna in the past, Horon in Seasons): GBA rings and Gasha seeds. Colors stay GBC ones (GBA mode brightens them for the GBA's dark screen). Idea taken from the <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a> patch.",
+      "fr": "Boutique Advance",
+      "en": "Advance shop",
+      "frDesc": "Ouvre la boutique réservée à la Game Boy Advance, avec ses bagues et des graines Gasha :\n- Ages : à Lynna, dans le passé\n- Seasons : à Horon\nLes couleurs restent celles de la Game Boy Color.\n> Idée du patch <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a>",
+      "enDesc": "Opens the shop reserved for the Game Boy Advance, with its rings and Gasha seeds:\n- Ages: in Lynna, in the past\n- Seasons: in Horon\nColors stay the Game Boy Color ones.\n> Idea from the <a href=\"https://www.romhacking.net/hacks/3580/\" target=\"_blank\" rel=\"noopener\">Force GBA Enhanced Mode</a> patch",
       "preview": {
         "on": "gba_shop_on.png",
         "off": "gba_shop_off.png"
@@ -278,8 +278,8 @@
       "new": true,
       "fr": "Lettres resserrées",
       "en": "Tight letters",
-      "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre : les dialogues tiennent sur moins de lignes et se lisent plus vite. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333.",
-      "enDesc": "Letters follow each other without wide gaps, like in a book: dialogues take fewer lines and read faster. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions.",
+      "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre :\n- les dialogues tiennent sur moins de lignes\n- le dessin des lettres ne change pas\n> Idée des versions Redux de ShadowOne333",
+      "enDesc": "Letters follow each other without wide gaps, like in a book:\n- dialogues take fewer lines\n- the letters themselves are unchanged\n> An idea from ShadowOne333's Redux versions",
       "preview": {
         "on": "tight_text_on_{lang}.png",
         "off": "tight_text_off_{lang}.png"
@@ -290,10 +290,10 @@
       "group": "look",
       "offset": "0x3ff3",
       "default": true,
-      "fr": "Icône du jeu en cours dans la barre",
-      "en": "Current game icon in the status bar",
-      "frDesc": "Sablier dans Ages, soleil dans Seasons, à côté des rubis.",
-      "enDesc": "Hourglass in Ages, sun in Seasons, next to the rupees.",
+      "fr": "Icône du jeu en cours",
+      "en": "Current game icon",
+      "frDesc": "Dans la barre, à côté des rubis :\n- sablier dans Ages\n- soleil dans Seasons",
+      "enDesc": "In the status bar, next to the rupees:\n- hourglass in Ages\n- sun in Seasons",
       "preview": {
         "on": "hud_game_icon_on.png",
         "off": "hud_game_icon_off.png"
@@ -305,13 +305,13 @@
       "offset": "0x3ff6",
       "hudOffset": "0x3ff0",
       "hudDefault": true,
-      "hudFrDesc": "Comme dans Link's Awakening : la barre est en bas de l'écran partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte.",
-      "hudEnDesc": "Like Link's Awakening: the bar is at the bottom of the screen wherever it shows (game, Start menu, ring appraisal, time travel ripples) and the rest moves up.",
+      "hudFrDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
+      "hudEnDesc": "Like Link's Awakening. Without this box, it stays at the top.",
       "default": false,
-      "fr": "Barre d'état en bas (comme Link's Awakening)",
-      "en": "Status bar at the bottom (like Link's Awakening)",
-      "frDesc": "En haut par défaut. Cochée, la barre est en bas de l'écran partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte.",
-      "enDesc": "At the top by default. Ticked, the bar is at the bottom of the screen wherever it shows (game, Start menu, ring appraisal, time travel ripples) and the rest moves up.",
+      "fr": "Barre d'état en bas",
+      "en": "Status bar at the bottom",
+      "frDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
+      "enDesc": "Like Link's Awakening. Without this box, it stays at the top.",
       "preview": {
         "on": "hud_bottom_on.png",
         "off": "hud_bottom_off.png"
@@ -322,10 +322,10 @@
       "group": "look",
       "offset": "0x3ff0",
       "default": true,
-      "fr": "Écran titre combiné Ages + Seasons",
-      "en": "Combined Ages + Seasons title screen",
-      "frDesc": "Dessin de pixelarchivist. Sinon, écran titre d'origine d'Oracle of Ages.",
-      "enDesc": "Drawn by pixelarchivist. Otherwise, the original Oracle of Ages title screen.",
+      "fr": "Écran titre Ages + Seasons",
+      "en": "Ages + Seasons title screen",
+      "frDesc": "Sans cette case, c'est l'écran titre d'Oracle of Ages.\n> Dessin de pixelarchivist",
+      "enDesc": "Without this box, it is the Oracle of Ages title screen.\n> Drawn by pixelarchivist",
       "preview": {
         "on": "title_combined_on.png",
         "off": "title_combined_off.png"

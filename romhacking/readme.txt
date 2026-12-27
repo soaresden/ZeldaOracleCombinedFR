@@ -69,13 +69,13 @@ Door between the two games:
 - Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
 Secrets between the two games:
 - Automatic secrets between the games: no more copying secrets [on]
-- Secrets tracker in the Start menu (3rd page, A on the hourglass / season
+- List of secrets in the Start menu (3rd page, A on the hourglass / season
   emblem) [on]
 - Rewards to collect marked on the map [off]
 Going for 100%:
-- 100% possible in a single playthrough: opens the places and gives the
-  rings that the order of the two games closed for good [on]
-- 100% tracker in the Start menu (3rd page, A on the heart pieces): heart
+- Nothing is lost for good (100% in a single playthrough): opens the places
+  and gives the rings that the order of the two games closed for good [on]
+- 100% counter in the Start menu (3rd page, A on the heart pieces): heart
   pieces, containers, essences, rings, trading sequence, secrets; A on a row
   lists what is missing with its map square [on]
 - Heart pieces still to collect blinking on the overworld map [off]
