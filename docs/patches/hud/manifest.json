@@ -2,53 +2,53 @@
   "patches": {
     "ages-en": {
       "file": "patches/hud/ages-en.bps",
-      "size": 165435,
-      "targetCrc32": "f561bb0c"
+      "size": 165297,
+      "targetCrc32": "5eb4c798"
     },
     "ages-fr": {
       "file": "patches/hud/ages-fr.bps",
-      "size": 175700,
-      "targetCrc32": "faed0890"
+      "size": 175465,
+      "targetCrc32": "8884cf50"
     },
     "ages-de": {
       "file": "patches/hud/ages-de.bps",
-      "size": 306541,
-      "targetCrc32": "8fc3a3ff"
+      "size": 306386,
+      "targetCrc32": "88a4c129"
     },
     "ages-it": {
       "file": "patches/hud/ages-it.bps",
-      "size": 273846,
-      "targetCrc32": "d9b9a731"
+      "size": 273934,
+      "targetCrc32": "707382b3"
     },
     "ages-es": {
       "file": "patches/hud/ages-es.bps",
-      "size": 172851,
-      "targetCrc32": "fdc340ba"
+      "size": 172713,
+      "targetCrc32": "7bce3bfb"
     },
     "seasons-en": {
       "file": "patches/hud/seasons-en.bps",
-      "size": 136312,
-      "targetCrc32": "9b7931e5"
+      "size": 136295,
+      "targetCrc32": "f086f668"
     },
     "seasons-fr": {
       "file": "patches/hud/seasons-fr.bps",
-      "size": 167517,
-      "targetCrc32": "4be978cc"
+      "size": 167500,
+      "targetCrc32": "b925e94f"
     },
     "seasons-de": {
       "file": "patches/hud/seasons-de.bps",
-      "size": 243404,
-      "targetCrc32": "f2e75b26"
+      "size": 243387,
+      "targetCrc32": "a26ea1b5"
     },
     "seasons-it": {
       "file": "patches/hud/seasons-it.bps",
-      "size": 221284,
-      "targetCrc32": "5c06e26a"
+      "size": 221267,
+      "targetCrc32": "ef6f2066"
     },
     "seasons-es": {
       "file": "patches/hud/seasons-es.bps",
-      "size": 226339,
-      "targetCrc32": "39b0c8c5"
+      "size": 226322,
+      "targetCrc32": "c6929444"
     }
   },
   "source": {

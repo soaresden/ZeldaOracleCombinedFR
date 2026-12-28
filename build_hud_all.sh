@@ -19,8 +19,9 @@ gen() {  # textes, images et données d'une langue dans oracles-hud
     "$PYTHON" fr/make_completion.py --lang="$1" >/dev/null
 }
 
-# Code commun avec le combined (liste de Farore, menu Complétion, image du cœur)
-for f in code/crossworldSecretList.s code/crossworldCompletion.s gfx/common/gfx_fr_map_heart.bin; do
+# Code commun avec le combined (liste de Farore, menu Complétion). Pas l'image du cœur : celle du combined contient
+# aussi la pousse (64 octets), les jeux séparés n'en chargent que 32.
+for f in code/crossworldSecretList.s code/crossworldCompletion.s; do
     cp -f "oracles-disasm/$f" "oracles-hud/$f"
 done
 
