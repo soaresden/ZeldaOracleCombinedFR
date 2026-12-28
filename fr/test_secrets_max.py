@@ -144,6 +144,7 @@ def farore(game, i):
     c.setother(done + i)
     c.setflag(began + i)
     c.levels()
+    c.m[c.A('wInventoryB')] = c.m[c.A('wInventoryB') + 1] = 0   # mains vides : sinon A pose une bombe après le dialogue
     c.warp(*FARORE[game], pos=0x65)
     c.place(0x3c, 0x58)
     c.press('a')

@@ -83,6 +83,11 @@ class Runner:
     def __init__(self, game, ram=None):
         """ram : fichier de sauvegarde à charger au lieu de créer une partie."""
         self.rom = open(ROM, 'rb').read()
+        self.places = {}    # version 2 Mo (MBC3) : banques rangées autrement, voir <rom>.map
+        if os.path.exists(ROM + '.map'):
+            for line in open(ROM + '.map'):
+                g, bank, where = line.split()
+                self.places[g, int(bank, 16)] = int(where, 16)
         self.all_syms = {g: load_syms(g) for g in ('ages', 'seasons')}
         self.set_game(game)
         self.pb = PyBoy(ROM, window='null', cgb=True, sound_emulated=True, sound_volume=0,
@@ -96,15 +101,18 @@ class Runner:
     def addr(self, name):
         return self.syms[name][1]
 
+    def rom_bank(self, bank):
+        return self.places[self.game, bank] if self.places else bank + BANK_BASE[self.game]
+
     def rom_read(self, name, n):
         bank, a = self.syms[name]
         if bank:
-            bank += BANK_BASE[self.game]
+            bank = self.rom_bank(bank)
         off = bank * 0x4000 + (a - 0x4000 if a >= 0x4000 else a)
         return self.rom[off:off + n]
 
     def rom_at(self, bank, a, n):
-        off = (bank + BANK_BASE[self.game]) * 0x4000 + a - 0x4000
+        off = self.rom_bank(bank) * 0x4000 + a - 0x4000
         return self.rom[off:off + n]
 
     def run(self, steps):

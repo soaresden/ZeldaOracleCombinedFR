@@ -73,6 +73,7 @@ def far_call(r, func, a=0):
     choisie à la main : interBankCall écraserait A) ; renvoie (a, b, c)."""
     pb, st = r.pb, {'armed': True, 'done': False}
     bank, addr = r.syms[func]
+    place = lambda b: r.rom_bank(b) if r.places and b else b    # version 2 Mo : banques rangées autrement
 
     def inject(_):
         if not st['armed']:
@@ -85,7 +86,7 @@ def far_call(r, func, a=0):
         pb.memory[g.SP + 1] = ti.SENTINEL >> 8
         st['bank'] = pb.memory[0xff97]
         pb.memory[0xff97] = bank
-        pb.memory[0x2222] = bank
+        pb.memory[0x2222] = place(bank)
         g.A = a
         g.PC = addr
 
@@ -93,7 +94,7 @@ def far_call(r, func, a=0):
         g = pb.register_file
         st['out'] = (g.A, g.B, g.C)
         pb.memory[0xff97] = st['bank']
-        pb.memory[0x2222] = st['bank']
+        pb.memory[0x2222] = place(st['bank'])
         g.SP, g.PC, g.A, g.F, g.B, g.C, g.D, g.E, g.HL = st['saved']
         st['done'] = True
 

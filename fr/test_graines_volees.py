@@ -38,7 +38,9 @@ def one(game, part):
     n = bad = 0
     cas = [(t, ch, pos) for t in OBJETS for ch in range(5) for pos in range(1, 32)]
     for t, ch, pos in cas[part::PARTS]:
-        s.seek(0); pb.load_state(s); m[0x3000] = game == 'seasons'
+        s.seek(0); pb.load_state(s)
+        if not r.places:    # MBC5 seulement (pas la version 2 Mo)
+            m[0x3000] = game == 'seasons'
         for i in range(18):
             m[A('wInventoryB') + i] = 0
         m[A('wInventoryB') + 2] = t                 # rangé dans la 1re case

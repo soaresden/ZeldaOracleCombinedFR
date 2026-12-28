@@ -94,7 +94,7 @@ elif cas.startswith('sons'):
     for s in range(0xd0, 0x100):
         if 0xf0 <= s <= 0xfc: continue
         f.seek(0); r.pb.load_state(f)
-        if r.game == 'seasons': m[0x3000] = 1
+        if r.game == 'seasons' and not r.places: m[0x3000] = 1    # MBC5 seulement (pas la version 2 Mo)
         r.call('playSound', a=s); r.pb.tick(40, False); c = m[A('wFrameCounter')]; r.pb.tick(7, False)
         if m[0xffff] != ie or m[A('wFrameCounter')] == c: mauvais.append(s)
     print('%-11s: figent %s' % (cas, hx(mauvais) or 'aucun'))
