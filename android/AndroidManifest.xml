@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.soaresden.zeldaoracles">
+    <!-- Internet sert à une seule chose : regarder sur la page web du jeu s’il y a de nouveaux patchs (Jeu.java, PAGE). L'appli ne
+         lit rien sur le téléphone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <application android:label="Zelda Oracles" android:icon="@mipmap/icone" android:theme="@style/Jeu"
+        android:allowBackup="true" android:usesCleartextTraffic="false" android:hardwareAccelerated="true"
+        android:appCategory="game">
+        <activity android:name=".Jeu" android:exported="true" android:launchMode="singleTask"
+            android:screenOrientation="fullUser" android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

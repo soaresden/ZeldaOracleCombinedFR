@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zelda Oracles</title>
+<link rel="stylesheet" href="appli.css">
+</head>
+<body class="attente">
+<canvas id="fond"></canvas>
+<canvas id="ecran" width="160" height="144"></canvas>
+<img id="logo" src="img/logo.png" alt="Oracles, Ages + Seasons">
+<div id="manette">
+  <div id="croix"><img src="img/croix.png" alt=""><img class="fl" data-t="up" src="img/fleche.png" alt=""><img class="fl" data-t="right" src="img/fleche.png" alt=""><img class="fl" data-t="down" src="img/fleche.png" alt=""><img class="fl" data-t="left" src="img/fleche.png" alt=""></div>
+  <img id="b" src="img/b.png" alt="B"><img id="a" src="img/a.png" alt="A">
+  <img id="select" src="img/select.png" alt="Select"><img id="start" src="img/start.png" alt="Start">
+</div>
+<button id="menu" aria-label="Menu"><i></i><img src="img/menu.png" alt=""></button>
+
+<div id="voile" hidden>
+  <!-- Premier lancement : les deux jeux -->
+  <div class="boite" id="p-roms" role="dialog" aria-label="Premier lancement" data-en-label="First launch" hidden>
+    <img class="titre" src="img/logo.png" alt="Oracles, Ages + Seasons">
+    <p data-en="To play, you need your own two games, &lt;b&gt;European&lt;/b&gt; version (En,Fr,De,Es,It).">Pour jouer, il faut tes deux jeux, version <b>Europe</b> (En,Fr,De,Es,It).</p>
+    <div class="deux">
+      <div class="rom" id="rom-ages"><b>Oracle of Ages</b><span></span></div>
+      <div class="rom" id="rom-seasons"><b>Oracle of Seasons</b><span></span></div>
+    </div>
+    <label class="gros"><span data-en="Choose the files">Choisir les fichiers</span><input id="fichier" type="file" multiple></label>
+    <p data-en=".gbc or .zip, one after the other or both at once. Only this time: the app remembers them.">.gbc ou .zip, l’un après l’autre ou les deux ensemble. Une seule fois : l’appli s’en souvient.</p>
+    <p id="verdict" role="status"></p>
+  </div>
+
+  <!-- La pause -->
+  <div class="boite" id="p-pause" role="dialog" aria-label="Pause" hidden>
+    <button id="reprendre" class="gros" data-en="Resume">Reprendre</button>
+    <div class="deux"><button data-page="places" data-en="Saves">Sauvegardes</button><button data-page="options" data-en="Game options">Options du jeu</button></div>
+    <div class="deux"><button id="son"></button><button id="vibre"></button></div>
+    <div id="maj" hidden>
+      <button id="majfaire"></button>
+      <p data-en="First, save your game inside the game itself: that save follows you.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit.</p>
+    </div>
+    <button id="majretour" hidden></button>
+    <button id="zero" data-en="Restart the game">Redémarrer le jeu</button>
+    <p data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
+    <p class="petit"><span id="numero"></span><span data-en="Original mod by Daniel Jianoran, follow-up by soaresden. Emulator: binjgb, © Ben Smith.">Mod d’origine de Daniel Jianoran, suite par soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
+  </div>
+
+  <!-- Les sauvegardes -->
+  <div class="boite" id="p-places" role="dialog" aria-label="Sauvegardes" data-en-label="Saves" hidden>
+    <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 data-en="Saves">Sauvegardes</h2></div>
+    <div id="places"></div>
+    <div class="deux"><label class="bouton"><span data-en="Import a .sav">Importer un .sav</span><input id="importer" type="file"></label><button id="exporter" data-en="Export my .sav">Exporter mon .sav</button></div>
+    <p data-en="The .sav (or .srm) is the save made inside the game: the same one as on your console or in another emulator.">Le .sav (ou .srm) est la partie enregistrée dans le jeu : la même que sur ta console ou dans un autre émulateur.</p>
+  </div>
+
+  <!-- Les options : la langue et les familles, puis une famille -->
+  <div class="boite" id="p-options" role="dialog" aria-label="Options du jeu" data-en-label="Game options" hidden>
+    <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 data-en="Your way to play">Ton expérience de jeu</h2></div>
+    <div id="langues"></div>
+    <div id="familles"></div>
+    <button id="jouer" class="gros" data-en="Play">Jouer</button>
+    <p id="note"></p>
+  </div>
+  <div class="boite" id="p-famille" role="dialog" hidden>
+    <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 id="fam-titre"></h2></div>
+    <div id="fam">
+      <div id="apercu"><img id="vue" alt=""><div id="texte"></div><button id="tour" hidden></button></div>
+      <div id="liste"></div>
+    </div>
+  </div>
+</div>
+<div id="mot" role="status"></div>
+<script src="emulateur/binjgb.js"></script>
+<script src="langue.js"></script>
+<script src="noyau.js"></script>
+<script src="rom.js"></script>
+<script src="options.js"></script>
+<script src="maj.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>

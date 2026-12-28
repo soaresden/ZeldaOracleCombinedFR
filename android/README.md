@@ -1,0 +1,53 @@
+# Building the Android app
+
+The app is a small web page (`jeu/`) that plays the game with [binjgb](https://github.com/binji/binjgb), inside a
+one-file Java shell (`java/`). There is no Gradle and no Android Studio project: one script calls the Android tools in order.
+
+It takes about ten seconds and gives you an APK of about 4 MB, **with no game inside**: only the patches, the options and
+their pictures, taken from `docs/`. On first launch, the app asks for the player's own *Oracle of Ages* and *Oracle of
+Seasons* (European versions) and applies the patch.
+
+## What you need
+
+- **Bash.** On Windows, use Git Bash, which comes with [Git](https://git-scm.com/).
+- **A JDK**, version 17. `java`, `javac` and `jar` must be in your `PATH`, or `JAVA_HOME` must be set.
+- **The Android SDK**, with `build-tools;35.0.0` and `platforms;android-35`, and `ANDROID_HOME` set to its folder.
+- **Your own signing key.** Mine is not in this repository. Make yours once, and choose the password:
+
+  ```bash
+  printf '%s' 'your-password' > android/cle.txt
+  keytool -genkeypair -keystore android/cle.jks -storepass:file android/cle.txt -alias key -keyalg RSA -keysize 3072 -validity 20000 -dname "CN=Your Name"
+  ```
+
+  Git ignores both files. Keep them safe: without the same key, Android refuses to update an app that is already installed.
+
+## Build it
+
+```bash
+bash android/construire.sh
+```
+
+The APK is written to `out/livraisons/`. Its version is the one in `docs/patches/manifest.json`, which comes from the
+`VERSION` file. Add `-essai` for a debug build (the page can then be inspected from Chrome, at `chrome://inspect`).
+
+## How it works
+
+| File | What it does |
+| --- | --- |
+| `jeu/appli.js`, `appli.css` | layout, scenery, touch, gamepad, saves, menus |
+| `jeu/rom.js` | asks for the two games, applies the patch, writes one byte per option |
+| `jeu/options.js` | language and options, read from `docs/options.json`, like the web page |
+| `jeu/maj.js` | updates: looks at the web page for newer patches, and never installs them without a tap |
+| `jeu/noyau.js` | the emulator and the sound |
+| `dessins.py` | draws the pad, the buttons, the logo and the icon (nothing is taken from the games) |
+| `memoire.py` | gives binjgb 64 MB of memory instead of 16, for the 8 MB cartridge |
+
+- An option can be changed in the middle of a game: the app rewrites its byte and carries on from the same moment.
+- Another language restarts the game from the title screen. The in-game save (`.sav`) is shared by all the languages.
+- The four save slots belong to the language and the patch they were made with. The `.sav` follows you everywhere.
+- To publish an update for the installed apps: change `VERSION`, run `python fr/make_patches.py`, push `docs/`.
+
+## Licenses
+
+Keep `jeu/emulateur/LICENSE-binjgb.txt` and `jeu/LICENSE-police.txt` in the app: they are the licenses of the emulator
+and of the font.

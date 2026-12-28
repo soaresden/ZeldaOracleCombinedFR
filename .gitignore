@@ -6,3 +6,10 @@ oracles-disasm/
 __pycache__/
 .claude/
 oracles-hud/
+
+# L'appli Android : la clé de signature reste sur ce PC
+android/cle.jks
+android/cle.txt
+*.apk
+# Le désassemblage de Link's Awakening DX : une source où piocher, jamais commitée
+LADX-Disassembly-main/

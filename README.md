@@ -24,6 +24,17 @@ En,Fr,De,Es,It ; en `.gbc` ou directement en `.zip`), on choisit la langue et
 les options, et la page fabrique la
 ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
 
+## Sur Android : [l'appli](https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk)
+
+![L'appli : l'écran titre, les options, le jeu en paysage](android/captures.png)
+
+- Elle demande tes deux ROMs **Europe** une seule fois, puis fabrique le jeu toute seule (aucun jeu dedans).
+- La langue et toutes les options se changent à tout moment, sans perdre sa partie.
+- Écran tactile ou manette, 4 sauvegardes instantanées, import et export du `.sav`.
+- Les nouvelles versions du jeu s'installent depuis la pause.
+
+Pour la fabriquer soi-même : [android/README.md](android/README.md) (en anglais).
+
 ## Ce qui est toujours inclus
 
 - **Nouvelle partie : AGES ou SEASONS.** On choisit le jeu par lequel on

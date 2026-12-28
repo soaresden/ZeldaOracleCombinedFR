@@ -31,6 +31,9 @@ def main(langs):
     os.makedirs(os.path.join(DOCS, 'patches'), exist_ok=True)
     manifest_path = os.path.join(DOCS, 'patches', 'manifest.json')
     manifest = json.load(open(manifest_path, encoding='utf-8')) if os.path.exists(manifest_path) else {}
+    # la version (fichier VERSION, à changer à chaque publication) : l'appli Android y voit les mises à jour
+    version = open(os.path.join(DOCS, '..', 'VERSION'), encoding='utf-8').read().strip()
+    manifest = dict({'version': version}, **{k: v for k, v in manifest.items() if k != 'version'})
     manifest['source'] = {g: {'size': len(r), 'crc32': crc(r), 'file': EU[g]} for g, r in roms.items()}
     manifest.setdefault('patches', {})
     for lang in langs:
