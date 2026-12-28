@@ -3,8 +3,8 @@
 Formulaire : https://www.romhacking.net/hacks/addentrypage/ (Submissions → Submit Files).
 Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 
-- zip : `out/release/ZeldaOraclesCombined-v2.2.zip` (5 patchs BPS, `readme.txt`,
-  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 2.2 --no-shots`
+- zip : `out/release/ZeldaOraclesCombined-v2.2.1.zip` (5 patchs BPS, `readme.txt`,
+  `join_roms.bat`, `join_roms.sh`), refait par `python fr/make_release.py 2.2.1 --no-shots`
 - captures 160×144 : `docs/screenshots/`, en ligne sur GitHub Pages (URLs ci-dessous,
   à coller directement : la Scratchpad n'est pas nécessaire)
 
@@ -17,9 +17,9 @@ Les textes à coller sont en anglais (le site est anglophone). Fichiers prêts :
 | Platform | `Game Boy` (la GBC est rangée sous Game Boy sur le site) |
 | Game | `Legend of Zelda, The: Oracle of Ages` (une seule fiche jeu possible ; Seasons est cité dans la description) |
 | Author | `soaresden` |
-| Version | `2.2` |
+| Version | `2.2.1` |
 | Release Date | la date d'envoi |
-| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2/ZeldaOraclesCombined-v2.2.zip` |
+| Download Link | `https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2.1/ZeldaOraclesCombined-v2.2.1.zip` |
 
 ## Media
 
@@ -108,6 +108,8 @@ Many bugs of the original crossworld hack are also fixed: crash at the end of th
 
 The BPS patches apply to BOTH European ROMs joined end to end (Ages first): see readme.txt (join_roms.bat / join_roms.sh included). A ROM made from the patches has the default options; use the web page to change them.
 
+**Fixed in 2.2.1:** with "Swim without mashing", tapping the direction no longer slows Link down.
+
 **What's new in 2.2:**
 
 - 13 new options: boss cave, three rings at once, 100% in a single playthrough, less grinding, tight letters...
@@ -151,5 +153,5 @@ SHA-1: B353C8B7EE2A597B4DAC207B02DCABC6BFB8C7C6
 ## Lien de téléchargement
 
 Le formulaire demande un lien, pas un fichier. Le plus propre : une release
-GitHub `v2.2` du dépôt avec le zip en pièce jointe :
-`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2/ZeldaOraclesCombined-v2.2.zip`
+GitHub `v2.2.1` du dépôt avec le zip en pièce jointe :
+`https://github.com/soaresden/ZeldaOracleCombinedFR/releases/download/v2.2.1/ZeldaOraclesCombined-v2.2.1.zip`

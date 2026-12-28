@@ -111,6 +111,8 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
+2.2.1 - Swim without mashing: tapping the direction no longer slows Link
+      down (holding it still works).
 2.2 - 13 new options.
       More to play: boss cave, three rings at once, attack while transformed,
       Bombchus dropped by enemies, seed tree in Goron Mountain.
@@ -236,7 +238,9 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.2 = 13 nouvelles options : grotte des boss, trois anneaux a la
+Versions : 2.2.1 = nage sans marteler : tapoter la direction ne freine plus
+Link ;
+2.2 = 13 nouvelles options : grotte des boss, trois anneaux a la
 fois, attaque quand on est transforme, Missiles laisses par les ennemis, arbre
 a graines au mont Goron, moins de repetition, graine Vent dans un donjon, nage
 sans marteler, scenes plus courtes, bip des coeurs coupe, 100 % en une seule
