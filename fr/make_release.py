@@ -15,7 +15,7 @@ import zipfile
 from pyboy import PyBoy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REL = os.path.join(ROOT, 'romhacking')
+REL = os.path.join(ROOT, 'fr', 'release')
 SHOTS = os.path.join(ROOT, 'docs', 'screenshots')
 OUT = os.path.join(ROOT, 'out', 'release')
 VERSION = sys.argv[1] if len(sys.argv) > 1 else '1.0'

@@ -11,5 +11,3 @@ oracles-hud/
 android/cle.jks
 android/cle.txt
 *.apk
-# Le désassemblage de Link's Awakening DX : une source où piocher, jamais commitée
-LADX-Disassembly-main/

@@ -30,7 +30,7 @@ for line in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym')):
     if m:
         SYMS[m.group(3)] = int(m.group(2), 16)
 
-# Séquences de boutons (voir les tests de la session) : wN = attendre N images,
+# Séquences de boutons : wN = attendre N images,
 # pX = appuyer sur X, hX:N = maintenir X pendant N images, mADDR=V / oADDR=V = poke.
 BOOT = 'w1300,pstart,w150'
 NEW_AGES = BOOT + ',pstart,w150,pa,w60,pa,w60,pa,w20,pa,w20,pstart,w30,pa,w90,pa,w60,pa,w200' + ',pa,w50' * 30

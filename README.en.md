@@ -124,7 +124,7 @@ enough (one patch per game and language, `docs/patches/hud/`).
 Like the combined version, these games are built on the American code (the 2020
 oracles-disasm disassembly, `hack/hud-bottom` branch of the fork, `oracles-hud`
 folder) with the European texts and images; the bar comes from the combined
-version (`fr/port_hud_bottom.py`). Build: `./build_hud_all.sh`.
+version. Build: `./build_hud_all.sh`.
 
 ## How it's made
 
@@ -138,7 +138,7 @@ version (`fr/port_hud_bottom.py`). Build: `./build_hud_all.sh`.
 | Title, icons | `fr/import_title.py` (`fr/title_combined.png`, see `fr/title_src/`), `fr/make_hud_icons.py`. |
 | Code | Branch [`fr/crossworld1`](https://github.com/soaresden/oracles-disasm/tree/fr/crossworld1) of the fork: 3rd text base (the translations don't fit in the US text addressing), options, menus, icons, warning, automatic secrets, markers, secrets tracker (Farore's list moved out of bank 2), fixes. |
 | Tests | `fr/test_items.py` (PyBoy): in both games, every item given the way the game does, with a level of 0, dungeon items (map, compass, keys) in all 8 dungeons, then after a round trip between the games; checks the inventory and the menu display. `fr/fuzz_menus.py`: random presses in the menus (map, Select, Vasu shortcut, tracker, rings) watching that no item appears or disappears. `fr/test_completion.py`: 100% tracker and map hearts. `fr/test_secrets_max.py`: Farore's return secrets and Tingle with items already maxed out, low health beep beyond 16 hearts. `fr/test_fins.py`: ending of both games, what it writes in the save. `build.sh` stops if bank 0 (shared by both games) differs between Ages and Seasons. |
-| Release | `fr/make_release.py`: 160×144 screenshots and zip (patches, readme, ROM joining scripts); romhacking.net form in `romhacking/SUBMISSION.md` (French). |
+| Release | `fr/make_release.py`: 160×144 screenshots and zip (patches, readme, ROM joining scripts). |
 | Patches | `fr/bps.py`, `fr/make_patches.py`: one BPS patch per language, from "Ages EU ROM + Seasons EU ROM" to the final ROM (`docs/patches/`). |
 
 ## Building it yourself (Windows)

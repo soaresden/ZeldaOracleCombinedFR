@@ -126,7 +126,7 @@ européenne suffit (un patch par jeu et par langue, `docs/patches/hud/`).
 Comme le combined, ces jeux sont construits sur le code américain
 (désassemblage oracles-disasm de 2020, branche `hack/hud-bottom` du fork,
 dossier `oracles-hud`) avec les textes et images européens ; la barre vient du
-combined (`fr/port_hud_bottom.py`). Compilation : `./build_hud_all.sh`.
+combined. Compilation : `./build_hud_all.sh`.
 
 ## Comment c'est fait
 
@@ -140,7 +140,7 @@ combined (`fr/port_hud_bottom.py`). Compilation : `./build_hud_all.sh`.
 | Titre, icônes | `fr/import_title.py` (`fr/title_combined.png`, voir `fr/title_src/`), `fr/make_hud_icons.py`. |
 | Code | Branche [`fr/crossworld1`](https://github.com/soaresden/oracles-disasm/tree/fr/crossworld1) du fork : 3e base de texte (la VF ne tient pas dans l'adressage US), options, menus, icônes, avertissement, codes automatiques, marqueurs, suivi des codes (liste de Farore déplacée hors de la banque 2), corrections. |
 | Tests | `fr/test_items.py` (PyBoy) : dans les deux jeux, chaque objet donné comme le jeu le fait, avec un niveau 0, objets de donjon (carte, boussole, clés) dans les 8 donjons, puis après un aller-retour entre les jeux ; vérifie l'inventaire et l'affichage du menu. `fr/fuzz_menus.py` : appuis au hasard dans les menus (carte, Select, raccourci Vasu, suivi, bagues) en surveillant qu'aucun objet n'apparaisse ou ne disparaisse. `fr/test_completion.py` : suivi 100 % et cœurs sur la carte. `fr/test_secrets_max.py` : secrets de retour de Farore et Tingle avec un équipement déjà au maximum, bip de vie faible au-delà de 16 cœurs. `fr/test_nage.py` : la nage avec le costume de sirène, en tapotant et en gardant la direction appuyée, option coupée puis active. `fr/test_fins.py` : fin des deux aventures, ce qu'elle écrit dans la sauvegarde. `build.sh` s'arrête si la banque 0 (commune aux deux jeux) diffère entre Ages et Seasons. |
-| Publication | `fr/make_release.py` : captures 160×144 et zip (patchs, lisez-moi, scripts pour coller les ROMs) ; fiche romhacking.net dans `romhacking/SUBMISSION.md`. |
+| Publication | `fr/make_release.py` : captures 160×144 et zip (patchs, lisez-moi, scripts pour coller les ROMs). |
 | Patchs | `fr/bps.py`, `fr/make_patches.py` : patch BPS par langue, de « ROM Ages EU + ROM Seasons EU » vers la ROM finale (`docs/patches/`). |
 
 ## Compiler soi-même (Windows)
