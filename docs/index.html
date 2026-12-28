@@ -357,6 +357,8 @@
   var manifest = null, options = null, hudManifest = null, cart = null;
   var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions', OPEN_KEY = 'zoc.openGroups';
   var $ = function (id) { return document.getElementById(id); };
+  // Le navigateur garde les fichiers 10 minutes : redemander s'ils ont changé, pour ne jamais mélanger deux versions
+  function fresh(url) { return fetch(url, { cache: 'no-cache' }); }
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -787,7 +789,7 @@
     var names = [];
     games.reduce(function (chain, g) {
       return chain.then(function () {
-        return fetch(hudManifest.patches[g + '-' + lang].file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+        return fresh(hudManifest.patches[g + '-' + lang].file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
       }).then(function (buf) {
         var rom = applyBps(roms[g], new Uint8Array(buf));
         writeOptions(rom, hudManifest.signature, hudManifest.signatureOffset);
@@ -810,7 +812,7 @@
     if (!p) { setStatus(SBT('Choisis une langue.', 'Pick a language.'), 'err'); return; }
     $('go').disabled = true;
     setStatus(SBT('Téléchargement du patch…', 'Downloading the patch…'));
-    fetch(p.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+    fresh(p.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
       setStatus(SBT('Fabrication de la ROM…', 'Building the ROM…'));
       var source = new Uint8Array(roms.ages.length + roms.seasons.length);
       source.set(roms.ages, 0); source.set(roms.seasons, roms.ages.length);
@@ -831,13 +833,13 @@
   drop.addEventListener('drop', function (e) { readFiles(e.dataTransfer.files); });
   $('go').onclick = generate;
   $('modes').onchange = function (e) { setMode(e.target.value); };
-  fetch('patches/hud/manifest.json').then(function (r) { return r.json(); }).then(function (m) { hudManifest = m; refresh(); })
+  fresh('patches/hud/manifest.json').then(function (r) { return r.json(); }).then(function (m) { hudManifest = m; refresh(); })
     .catch(function () { var i = document.querySelector('input[name=mode][value=hud]'); i.disabled = true; i.parentNode.style.opacity = '.5'; });
 
   Promise.all([
-    fetch('patches/manifest.json').then(function (r) { return r.json(); }),
-    fetch('options.json').then(function (r) { return r.json(); }),
-    fetch('patches/cart.json').then(function (r) { return r.json(); }).catch(function () { return null; })   // sans elle : pas de cartouche dessinée
+    fresh('patches/manifest.json').then(function (r) { return r.json(); }),
+    fresh('options.json').then(function (r) { return r.json(); }),
+    fresh('patches/cart.json').then(function (r) { return r.json(); }).catch(function () { return null; })   // sans elle : pas de cartouche dessinée
   ]).then(function (res) {
     manifest = res[0]; options = res[1]; cart = res[2];
     var mbc3radio = document.querySelector('input[name=mode][value=mbc3]');
