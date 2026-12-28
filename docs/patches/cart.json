@@ -1,0 +1,30 @@
+{
+  "bank": 16384,
+  "sizes": {
+    "en": {
+      "game": 114,
+      "text": 14,
+      "tight": 14
+    },
+    "fr": {
+      "game": 114,
+      "text": 21,
+      "tight": 20
+    },
+    "de": {
+      "game": 114,
+      "text": 23,
+      "tight": 22
+    },
+    "it": {
+      "game": 114,
+      "text": 20,
+      "tight": 19
+    },
+    "es": {
+      "game": 114,
+      "text": 21,
+      "tight": 20
+    }
+  }
+}

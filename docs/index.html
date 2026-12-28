@@ -159,6 +159,34 @@
   .opt .desc{color:var(--mut);font-size:.93rem;margin-top:2px}
   .opt span.new-tag{color:var(--gold);font-size:.72rem}
 
+  /* Cartouche couchée qui se remplit : reste en bas de l'écran pendant qu'on choisit */
+  .cart{position:sticky;bottom:10px;z-index:3;margin:0 0 22px;padding:12px 16px 14px;border:1px solid var(--line2);border-radius:18px;background:rgba(20,15,42,.94);backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  .cart[hidden]{display:none}
+  .cart-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:9px}
+  .cart-head b{font-size:1.02rem} .cart-head span{color:var(--mut);font-size:.93rem}
+  .cart-head .verdict{margin-left:auto;font-weight:800;color:var(--ok)}
+  .cart.over .verdict{color:var(--bad)}
+  .cart-track{--grip:18px;--spill:34px;position:relative;height:50px;overflow:hidden}
+  .cart-shell{position:absolute;inset:0 auto 0 0;width:calc(30px + (100% - 30px)*.78 + var(--grip));border-radius:6px 12px 12px 6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0 2px,rgba(255,255,255,.16) 2px 3px,transparent 3px 5px) right 4px center/10px 62% no-repeat,linear-gradient(180deg,#6b6484,#443e5c 55%,#312c45);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.3)}
+  .cart-shell::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:15px;border-radius:3px;background:repeating-linear-gradient(180deg,#e8c25a 0 3px,#7a5d1c 3px 5px)}
+  .cart-shell::after{content:"";position:absolute;left:30px;right:var(--grip);top:8px;bottom:8px;border-radius:5px;background:#0e0a1e;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+  .cart-fill{position:absolute;left:30px;right:0;top:8px;bottom:8px;display:flex;border-radius:5px;overflow:hidden}
+  .cart-fill i{flex:none;width:0;height:100%;transition:width .45s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.22)}
+  .cl-game{background:linear-gradient(90deg,var(--ages),var(--royal) 50%,var(--seasons))} .cl-text{background:var(--gold)} .cl-tight{background:#e071b6}
+  /* Ce qui sort de la cartouche */
+  .cart-spill{position:absolute;left:calc(30px + (100% - 30px)*.78);width:0;top:4px;bottom:4px;border-radius:0 6px 6px 0;opacity:0;transition:opacity .25s,width .45s;pointer-events:none;border-left:3px dashed #fff;
+    background:repeating-linear-gradient(135deg,rgba(255,60,60,.6) 0 7px,rgba(120,0,20,.5) 7px 14px)}
+  .cart.over .cart-spill{opacity:1}
+  .cart.over{border-color:rgba(255,107,107,.75)}
+  .cart.over .cart-track{animation:cart-shake .35s}
+  @keyframes cart-shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+  .cart-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:9px;color:var(--mut);font-size:.86rem}
+  .cart-foot span{display:inline-flex;align-items:center;gap:6px} .cart-foot span i{width:11px;height:11px;border-radius:3px}
+  .cart-foot .hint{opacity:.85}
+  .cart-fix{display:none;flex-wrap:wrap;gap:8px;margin-top:10px} .cart.over .cart-fix{display:flex} .cart.over .hint{display:none}
+  .cart-fix button{border:1px solid var(--gold);background:rgba(240,196,90,.12);color:var(--tx);border-radius:999px;padding:8px 14px;min-height:40px;font:700 .9rem system-ui;cursor:pointer}
+  .cart-fix button:hover{background:rgba(240,196,90,.24)}
+
   /* Bouton */
   button.go{position:relative;width:100%;border:0;border-radius:16px;padding:17px;min-height:58px;cursor:pointer;color:#fff;font:800 1.15rem Cinzel,Georgia,serif;letter-spacing:.06em;
     background:linear-gradient(110deg,var(--ages),var(--royal) 50%,var(--seasons));box-shadow:0 0 0 2px rgba(240,196,90,.65),0 14px 34px rgba(106,68,200,.45);transition:transform .12s,filter .12s}
@@ -200,6 +228,8 @@
     .chips{justify-content:center}
     .optgrid{grid-template-columns:1fr}
     .modes{grid-template-columns:1fr}
+    .cart{padding:10px 12px;bottom:6px} .cart-track{height:40px;--grip:14px;--spill:26px} .cart-head{flex-wrap:nowrap;margin-bottom:6px;font-size:.88rem} .cart-head b,.cart-head .verdict{font-size:inherit} .cart-head span:not(.verdict),.cart-foot{display:none}
+    .cart-fix{margin-top:8px;gap:6px} .cart-fix button{padding:8px 11px;font-size:.82rem}
     .preview{position:static;order:-1;max-width:320px;width:100%;margin:0 auto}
   }
   @media (max-width:560px){.roms{grid-template-columns:1fr} section{padding:18px 16px 20px} section::before{left:16px;right:16px}}
@@ -232,7 +262,7 @@
       <label><input type="radio" name="mode" value="hud">
         <div><b data-en="Separate games: Ages and/or Seasons">Jeux séparés : Ages et/ou Seasons</b><span data-en="The original games, not merged, one ROM per game, with the options that make sense without merging (status bar at the bottom, Advance shop…).">Les jeux d'origine, non fusionnés, une ROM par jeu, avec les options qui ont du sens sans la fusion (barre d'état en bas, boutique Advance…).</span></div></label>
       <label><input type="radio" name="mode" value="mbc3">
-        <div><b data-en="2 MiB flash cart (MBC3)">Carte flash 2 Mio (MBC3)</b><span data-en="The same merged game, packed into 2 MiB for MBC3 flash carts (ChisFlash MBCX RTC…). English only; “Tight letters” does not fit.">Le même jeu fusionné, compressé en 2 Mo pour les cartes flash MBC3 (ChisFlash MBCX RTC…). Anglais seulement ; « Lettres resserrées » ne tient pas.</span></div></label>
+        <div><b data-en="2 MB flash cart (MBC3)">Cartouche flash 2 Mo (MBC3)</b><span data-en="The same merged game, packed for small MBC3 flash carts (ChisFlash MBCX RTC…). Not everything fits: the cartridge at the bottom shows it.">Le même jeu fusionné, tassé pour les petites cartouches flash MBC3 (ChisFlash MBCX RTC…). Tout ne rentre pas : la cartouche en bas te le montre.</span></div></label>
     </div>
   </section>
 
@@ -250,6 +280,7 @@
     </div>
   </section>
 
+  <div>
   <section>
     <h2 class="serif"><span class="num"><span>2</span></span><span data-en="Game language">Langue du jeu</span></h2>
     <p data-en="Nintendo's official translation, taken from the European ROMs.">La traduction officielle de Nintendo, reprise des ROMs européennes.</p>
@@ -274,6 +305,14 @@
       </aside>
     </div>
   </section>
+
+  <div class="cart" id="cart" role="status" hidden>
+    <div class="cart-head"><b id="cart-name"></b><span id="cart-need"></span><span class="verdict" id="cart-verdict"></span></div>
+    <div class="cart-track" aria-hidden="true"><div class="cart-shell"></div><div class="cart-fill"><i class="cl-game"></i><i class="cl-text"></i><i class="cl-tight"></i></div><div class="cart-spill"></div></div>
+    <div class="cart-foot" id="cart-foot"></div>
+    <div class="cart-fix"><button type="button" id="cart-fit"></button><button type="button" id="cart-big" data-en="Use the 8 MB version">Prendre la version 8 Mo</button></div>
+  </div>
+  </div>
 
   <button class="go" id="go" disabled data-en="Generate the ROM">Générer la ROM</button>
   <div id="status"></div>
@@ -315,7 +354,7 @@
   ];
   var LANG_KEY = 'zoc.gameLang', OPT_KEY = 'zoc.options';
   var roms = { ages: null, seasons: null };
-  var manifest = null, options = null, hudManifest = null;
+  var manifest = null, options = null, hudManifest = null, cart = null;
   var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions', OPEN_KEY = 'zoc.openGroups';
   var $ = function (id) { return document.getElementById(id); };
   var store = {
@@ -478,7 +517,7 @@
   function refresh() {
     var hud = hudOnly(), mbc3 = mbc3Only();
     $('go').disabled = hud ? !(hudManifest && options && (roms.ages || roms.seasons))
-                  : mbc3 ? !(roms.ages && roms.seasons && manifest && manifest.mbc3 && manifest.mbc3.en && options)
+                  : mbc3 ? !(roms.ages && roms.seasons && manifest && manifest.mbc3 && options && cartFits())
                            : !(roms.ages && roms.seasons && manifest && options);
   }
   // Options du mode en cours : jeux séparés = celles qui ont un « hudOffset »
@@ -486,7 +525,6 @@
     return options.options.filter(function (o) { return !hudOnly() || o.hudOffset; });
   }
   function optOffset(o) { return parseInt(hudOnly() ? o.hudOffset : o.offset, 16); }
-  function optAvailable(o) { return o.available !== false && !(mbc3Only() && o.id === 'tight_text'); }
   // Réglage à plusieurs choix (« choices ») : la valeur est un nombre, pas une case
   function choiceOf(o, value) {
     if (value === true || value === false) value = value ? 1 : 0;   // ancienne case à cocher (v1.8, v1.9)
@@ -513,7 +551,6 @@
       i.checked = i.value === mode; i.parentNode.classList.toggle('sel', i.checked);
     });
     store.set(MODE_KEY, mode);
-    if (manifest) buildLangs();
     $('roms-help').textContent = mode === 'hud'
       ? SBT('Oracle of Ages et/ou Oracle of Seasons, version Europe (En,Fr,De,Es,It). Une seule suffit : tu obtiens un jeu par ROM déposée. Pas besoin de dézipper.',
             'Oracle of Ages and/or Oracle of Seasons, European version (En,Fr,De,Es,It). One is enough: you get one game per ROM you drop. No need to unzip.')
@@ -526,23 +563,16 @@
     refresh();
   }
 
-  function langAvailable(id) {
-    if (!manifest) return false;
-    var list = mbc3Only() ? manifest.mbc3 : manifest.patches;
-    return !!(list && list[id]);
-  }
   function buildLangs() {
     var saved = store.get(LANG_KEY) || (SB_LANG === 'fr' ? 'fr' : 'en');
-    if (!langAvailable(saved)) saved = 'en';
-    $('langs').innerHTML = '';
     LANGS.forEach(function (l) {
       var lab = document.createElement('label');
-      var available = langAvailable(l.id);
+      var available = manifest && manifest.patches[l.id];
       lab.innerHTML = '<input type="radio" name="lang" value="' + l.id + '"' + (l.id === saved ? ' checked' : '') + (available ? '' : ' disabled') + '> ' + l.label;
-      if (!available) lab.title = SBT('Indisponible pour ce mode', 'Not available in this mode');
+      if (!available) lab.title = SBT('Pas encore disponible', 'Not available yet');
       $('langs').appendChild(lab);
     });
-    $('langs').onchange = function (e) { store.set(LANG_KEY, e.target.value); if (currentPreview) showPreview(currentPreview); };
+    $('langs').onchange = function (e) { store.set(LANG_KEY, e.target.value); if (currentPreview) showPreview(currentPreview); updateCart(); };
   }
   function buildOptions() {
     var saved = {}, key = hudOnly() ? HUD_OPT_KEY : OPT_KEY;
@@ -572,7 +602,7 @@
       $('options').appendChild(det);
     });
     modeOptions().forEach(function (o) {
-      var available = optAvailable(o);
+      var available = o.available !== false;
       var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
       var div = document.createElement(o.choices ? 'div' : 'label');
       div.className = 'opt' + (available ? '' : ' na') + (o['if'] ? ' sub' : '');
@@ -587,7 +617,7 @@
               (c === cur ? ' checked' : '') + '>' + SBT(c.fr, c.en) + '</label>';
           }).join('') + '</div><div class="choice-desc">' + fmt(SBT(cur.frDesc, cur.enDesc)) + '</div></div>';
       } else div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
-        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + (mbc3Only() && o.id === 'tight_text' ? SBT('indisponible', 'not available') : SBT('bientôt', 'soon')) + '</span>') + '</b>' +
+        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b>' +
         fmt(hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + '</div>';
       div.addEventListener('mouseenter', function () { showPreview(o.id); });
       div.addEventListener('focusin', function () { showPreview(o.id); });
@@ -628,7 +658,49 @@
   document.querySelector('.chips a[href="#versions"]').addEventListener('click', function () { document.querySelector('.versions details').open = true; });
   function newTag() { return '<span class="new-tag">' + SBT('nouveau', 'new') + '</span>'; }
   // Famille repliée : « 2 / 5 » cases cochées, et le résumé de ce qui est choisi
+  // ---- Cartouche : place prise par les choix (patches/cart.json, fait par fr/cart_sizes.py)
+  function gameLang() { return (document.querySelector('input[name=lang]:checked') || {}).value || 'en'; }
+  function cartNeed() {
+    var size = cart && cart.sizes[gameLang()], tight = document.querySelector('#options input[data-id=tight_text]');
+    return size ? [size.game, size.text, tight && tight.checked ? size.tight : 0].map(function (n) { return n * cart.bank / 1048576; }) : null;
+  }
+  function cartSize() { return mbc3Only() ? 2 : 8; }
+  function cartFits() {
+    var need = cartNeed();
+    return !mbc3Only() || !!(need && need[0] + need[1] + need[2] <= 2 && manifest.mbc3[gameLang()]);
+  }
+  function mb(n) {
+    return (Math.round(n * 100) / 100).toLocaleString(SBT('fr-FR', 'en-US'), { maximumFractionDigits: 2 }) + SBT(' Mo', ' MB');
+  }
+  function updateCart() {
+    var need = cartNeed(), box = $('cart');
+    box.hidden = !need || hudOnly();
+    refresh();
+    if (box.hidden) return;
+    var cap = cartSize(), total = need[0] + need[1] + need[2], over = total > cap;
+    box.classList.toggle('over', over);
+    box.querySelectorAll('.cart-fill i').forEach(function (e, k) { e.style.width = need[k] / cap * 78 + '%'; });
+    box.querySelector('.cart-spill').style.width = over ? 'max(var(--spill), calc((100% - 30px) * ' + (total - cap) / cap * .78 + '))' : 0;
+    $('cart-name').textContent = SBT('Cartouche de ' + cap + ' Mo', cap + ' MB cartridge');
+    $('cart-need').textContent = SBT('ton jeu prend ', 'your game takes ') + mb(total);
+    $('cart-verdict').textContent = over ? SBT('✘ Ça déborde de ', '✘ Over by ') + mb(total - cap)
+      : cap - total < .005 ? SBT('✔ Ça rentre pile poil !', '✔ It just fits!')
+      : SBT('✔ Ça rentre, il reste ', '✔ It fits, ') + mb(cap - total) + SBT('', ' left');
+    var parts = [['cl-game', 'Ages + Seasons'], ['cl-text', SBT('Textes de la langue', 'Texts of the language')], ['cl-tight', SBT('Lettres resserrées', 'Tight letters')]];
+    $('cart-foot').innerHTML = parts.map(function (x, k) {
+      return need[k] ? '<span><i class="' + x[0] + '"></i>' + x[1] + ' ' + mb(need[k]) + '</span>' : '';
+    }).join('') + '<span class="hint">' + SBT('Les autres options : déjà dedans', 'Other options: already inside') + '</span>';
+    var fit = [gameLang() !== 'en' ? SBT('anglais', 'English') : '', need[2] ? SBT('lettres normales', 'normal letters') : ''].filter(Boolean).join(' + ');
+    $('cart-fit').textContent = SBT('Faire rentrer : ', 'Make it fit: ') + fit;
+  }
+  $('cart-big').onclick = function () { setMode('combined'); };
+  $('cart-fit').onclick = function () {
+    var tight = document.querySelector('#options input[data-id=tight_text]'), en = document.querySelector('input[name=lang][value=en]');
+    if (tight.checked) { tight.checked = false; tight.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (!en.checked) { en.checked = true; en.dispatchEvent(new Event('change', { bubbles: true })); }
+  };
   function countOptions() {
+    updateCart();
     document.querySelectorAll('#options .grp').forEach(function (d) {
       var list = modeOptions().filter(function (o) { return o.group === d.dataset.group && applies(o); });
       var boxes = list.filter(function (o) { return !o.choices; });
@@ -764,15 +836,16 @@
 
   Promise.all([
     fetch('patches/manifest.json').then(function (r) { return r.json(); }),
-    fetch('options.json').then(function (r) { return r.json(); })
+    fetch('options.json').then(function (r) { return r.json(); }),
+    fetch('patches/cart.json').then(function (r) { return r.json(); }).catch(function () { return null; })   // sans elle : pas de cartouche dessinée
   ]).then(function (res) {
-    manifest = res[0]; options = res[1];
+    manifest = res[0]; options = res[1]; cart = res[2];
     var mbc3radio = document.querySelector('input[name=mode][value=mbc3]');
-    if (!manifest.mbc3) { mbc3radio.disabled = true; mbc3radio.parentNode.style.opacity = '.5'; }
+    if (!manifest.mbc3 || !cart) { mbc3radio.disabled = true; mbc3radio.parentNode.style.opacity = '.5'; }
     var savedMode = store.get(MODE_KEY);
     if (savedMode !== 'hud' && savedMode !== 'mbc3') savedMode = 'combined';
-    if (savedMode === 'mbc3' && !manifest.mbc3) savedMode = 'combined';
-    setMode(savedMode);
+    if (savedMode === 'mbc3' && !(manifest.mbc3 && cart)) savedMode = 'combined';
+    buildLangs(); setMode(savedMode);
   }).catch(function () {
     setStatus(SBT('Impossible de charger les patchs.', 'Could not load the patches.'), 'err');
   });
