@@ -37,5 +37,12 @@
       "size": 597936,
       "targetCrc32": "e1976f52"
     }
+  },
+  "mbc3": {
+    "en": {
+      "file": "patches/mbc3-en.bps",
+      "size": 387103,
+      "targetCrc32": "2291621f"
+    }
   }
 }

@@ -141,7 +141,7 @@
   .opt:hover{background:rgba(255,255,255,.03)}
   .opt.cur{background:linear-gradient(90deg,rgba(242,116,26,.10),rgba(90,168,248,.08));box-shadow:inset 3px 0 0 var(--gold)}
   .opt.na{opacity:.55;cursor:not-allowed}
-  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
   .modes label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.03);transition:background .12s,border-color .12s}
   .modes label.sel{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,116,26,.12),rgba(90,168,248,.10))}
   .modes input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ages);flex:none}
@@ -231,6 +231,8 @@
         <div><b data-en="One game: Ages + Seasons">Jeu unique : Ages + Seasons</b><span data-en="Both games merged into one ROM: you travel between them through Vasu's shop, with a single inventory, and all the options.">Les deux jeux fusionnés dans une seule ROM : on passe de l'un à l'autre par la boutique de Vasu, avec un seul inventaire, et toutes les options.</span></div></label>
       <label><input type="radio" name="mode" value="hud">
         <div><b data-en="Separate games: Ages and/or Seasons">Jeux séparés : Ages et/ou Seasons</b><span data-en="The original games, not merged, one ROM per game, with the options that make sense without merging (status bar at the bottom, Advance shop…).">Les jeux d'origine, non fusionnés, une ROM par jeu, avec les options qui ont du sens sans la fusion (barre d'état en bas, boutique Advance…).</span></div></label>
+      <label><input type="radio" name="mode" value="mbc3">
+        <div><b data-en="2 MiB flash cart (MBC3)">Carte flash 2 Mio (MBC3)</b><span data-en="The same merged game, packed into 2 MiB for MBC3 flash carts (ChisFlash MBCX RTC…). English only; “Tight letters” does not fit.">Le même jeu fusionné, compressé en 2 Mo pour les cartes flash MBC3 (ChisFlash MBCX RTC…). Anglais seulement ; « Lettres resserrées » ne tient pas.</span></div></label>
     </div>
   </section>
 
@@ -470,11 +472,13 @@
 
   // ---- Interface
   function setStatus(text, cls) { var s = $('status'); s.textContent = text; s.className = cls || ''; }
-  // Mode : « combined » (jeu unique) ou « hud » (jeux séparés, patches/hud/)
+  // Mode : « combined » (jeu unique), « hud » (jeux séparés, patches/hud/) ou « mbc3 » (2 Mo)
   function hudOnly() { return (document.querySelector('input[name=mode]:checked') || {}).value === 'hud'; }
+  function mbc3Only() { return (document.querySelector('input[name=mode]:checked') || {}).value === 'mbc3'; }
   function refresh() {
-    var hud = hudOnly();
+    var hud = hudOnly(), mbc3 = mbc3Only();
     $('go').disabled = hud ? !(hudManifest && options && (roms.ages || roms.seasons))
+                  : mbc3 ? !(roms.ages && roms.seasons && manifest && manifest.mbc3 && manifest.mbc3.en && options)
                            : !(roms.ages && roms.seasons && manifest && options);
   }
   // Options du mode en cours : jeux séparés = celles qui ont un « hudOffset »
@@ -482,6 +486,7 @@
     return options.options.filter(function (o) { return !hudOnly() || o.hudOffset; });
   }
   function optOffset(o) { return parseInt(hudOnly() ? o.hudOffset : o.offset, 16); }
+  function optAvailable(o) { return o.available !== false && !(mbc3Only() && o.id === 'tight_text'); }
   // Réglage à plusieurs choix (« choices ») : la valeur est un nombre, pas une case
   function choiceOf(o, value) {
     if (value === true || value === false) value = value ? 1 : 0;   // ancienne case à cocher (v1.8, v1.9)
@@ -508,6 +513,7 @@
       i.checked = i.value === mode; i.parentNode.classList.toggle('sel', i.checked);
     });
     store.set(MODE_KEY, mode);
+    if (manifest) buildLangs();
     $('roms-help').textContent = mode === 'hud'
       ? SBT('Oracle of Ages et/ou Oracle of Seasons, version Europe (En,Fr,De,Es,It). Une seule suffit : tu obtiens un jeu par ROM déposée. Pas besoin de dézipper.',
             'Oracle of Ages and/or Oracle of Seasons, European version (En,Fr,De,Es,It). One is enough: you get one game per ROM you drop. No need to unzip.')
@@ -520,13 +526,20 @@
     refresh();
   }
 
+  function langAvailable(id) {
+    if (!manifest) return false;
+    var list = mbc3Only() ? manifest.mbc3 : manifest.patches;
+    return !!(list && list[id]);
+  }
   function buildLangs() {
     var saved = store.get(LANG_KEY) || (SB_LANG === 'fr' ? 'fr' : 'en');
+    if (!langAvailable(saved)) saved = 'en';
+    $('langs').innerHTML = '';
     LANGS.forEach(function (l) {
       var lab = document.createElement('label');
-      var available = manifest && manifest.patches[l.id];
+      var available = langAvailable(l.id);
       lab.innerHTML = '<input type="radio" name="lang" value="' + l.id + '"' + (l.id === saved ? ' checked' : '') + (available ? '' : ' disabled') + '> ' + l.label;
-      if (!available) lab.title = SBT('Pas encore disponible', 'Not available yet');
+      if (!available) lab.title = SBT('Indisponible pour ce mode', 'Not available in this mode');
       $('langs').appendChild(lab);
     });
     $('langs').onchange = function (e) { store.set(LANG_KEY, e.target.value); if (currentPreview) showPreview(currentPreview); };
@@ -559,7 +572,7 @@
       $('options').appendChild(det);
     });
     modeOptions().forEach(function (o) {
-      var available = o.available !== false;
+      var available = optAvailable(o);
       var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
       var div = document.createElement(o.choices ? 'div' : 'label');
       div.className = 'opt' + (available ? '' : ' na') + (o['if'] ? ' sub' : '');
@@ -574,7 +587,7 @@
               (c === cur ? ' checked' : '') + '>' + SBT(c.fr, c.en) + '</label>';
           }).join('') + '</div><div class="choice-desc">' + fmt(SBT(cur.frDesc, cur.enDesc)) + '</div></div>';
       } else div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
-        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b>' +
+        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + (mbc3Only() && o.id === 'tight_text' ? SBT('indisponible', 'not available') : SBT('bientôt', 'soon')) + '</span>') + '</b>' +
         fmt(hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + '</div>';
       div.addEventListener('mouseenter', function () { showPreview(o.id); });
       div.addEventListener('focusin', function () { showPreview(o.id); });
@@ -720,7 +733,8 @@
   function generate() {
     if (hudOnly()) return generateHud();
     var lang = (document.querySelector('input[name=lang]:checked') || {}).value;
-    var p = manifest.patches[lang];
+    var mbc3 = mbc3Only();
+    var p = (mbc3 ? manifest.mbc3 : manifest.patches)[lang];
     if (!p) { setStatus(SBT('Choisis une langue.', 'Pick a language.'), 'err'); return; }
     $('go').disabled = true;
     setStatus(SBT('Téléchargement du patch…', 'Downloading the patch…'));
@@ -730,7 +744,7 @@
       source.set(roms.ages, 0); source.set(roms.seasons, roms.ages.length);
       var rom = applyBps(source, new Uint8Array(buf));
       writeOptions(rom, options.signature, options.signatureOffset);
-      var name = 'Zelda Oracles Combined (' + lang.toUpperCase() + ').gbc';
+      var name = 'Zelda Oracles Combined (' + lang.toUpperCase() + (mbc3 ? ', 2 MiB MBC3' : '') + ').gbc';
       download(rom, name);
       setStatus(SBT('✔ ROM prête : ' + name, '✔ ROM ready: ' + name), 'done');
     }).catch(function (e) {
@@ -753,7 +767,12 @@
     fetch('options.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
     manifest = res[0]; options = res[1];
-    buildLangs(); setMode(store.get(MODE_KEY) === 'hud' ? 'hud' : 'combined');
+    var mbc3radio = document.querySelector('input[name=mode][value=mbc3]');
+    if (!manifest.mbc3) { mbc3radio.disabled = true; mbc3radio.parentNode.style.opacity = '.5'; }
+    var savedMode = store.get(MODE_KEY);
+    if (savedMode !== 'hud' && savedMode !== 'mbc3') savedMode = 'combined';
+    if (savedMode === 'mbc3' && !manifest.mbc3) savedMode = 'combined';
+    setMode(savedMode);
   }).catch(function () {
     setStatus(SBT('Impossible de charger les patchs.', 'Could not load the patches.'), 'err');
   });
