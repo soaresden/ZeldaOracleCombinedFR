@@ -4,9 +4,10 @@
 # L'appli ne contient aucun jeu, seulement les patchs de docs/patches : elle demande les deux ROM (Europe) à la
 # première ouverture. (No game inside, only the patches: the app asks for the player's own two ROMs.)
 # La version est celle du manifeste des patchs (docs/patches/manifest.json). numéro : celui qu'Android compare,
-# toujours plus grand ; tiré de la version si on n'en donne pas (2.2.1 -> 20201).   -essai : pour la mise au point
+# toujours plus grand ; tiré de la version et de REVISION si on n'en donne pas (2.2.1, révision 1 -> 202011).   -essai : pour la mise au point
 # Réglages (settings) : ANDROID_HOME  APP_ID  APP_NAME  KEYSTORE  KEYSTORE_PASS_FILE  OUT
 # La clé doit rester la même : sans elle, Android refuse les mises à jour (elle n'est pas sur GitHub).
+REVISION=1     # +1 quand l'appli change sans que le jeu change de version (app-only change: add 1)
 set -e
 arret() { echo "$1" >&2; echo "(guide: android/README.md)" >&2; exit 1; }
 absolu() { case "$1" in ''|/*|[A-Za-z]:*) printf '%s' "$1";; *) printf '%s/%s' "$PWD" "$1";; esac; }
@@ -19,7 +20,7 @@ ESSAI=; NUMERO=
 for a in "$@"; do case "$a" in -essai) ESSAI=-essai;; *[!0-9]*) arret "Usage: bash android/construire.sh [version code] [-essai]";; *) NUMERO="$a";; esac; done
 VERSION="$(sed -n 's/^ *"version": *"\([0-9.]*\)".*/\1/p' ../docs/patches/manifest.json)"
 [ -n "$VERSION" ] || arret "Pas de version dans docs/patches/manifest.json / no version there"
-NUMERO="${NUMERO:-$(printf '%s' "$VERSION" | awk -F. '{ print $1 * 10000 + $2 * 100 + $3 }')}"
+NUMERO="${NUMERO:-$(printf '%s' "$VERSION" | awk -F. -v r="$REVISION" '{ print ($1 * 10000 + $2 * 100 + $3) * 10 + r }')}"
 
 # Les outils
 SDK="${ANDROID_HOME:-/d/Android/sdk}"; command -v cygpath >/dev/null && SDK="$(cygpath -u "$SDK")"

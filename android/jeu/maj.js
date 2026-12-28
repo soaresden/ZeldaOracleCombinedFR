@@ -43,11 +43,11 @@ function montrerMaj() {
   if (nouvelle) {
     const b = $('#majfaire'); b.disabled = false;
     b.textContent = nouvelle.version === catalogue.version ? dit('Installer la mise à jour', 'Install the update') : dit('Passer à la version ', 'Update to version ') + nouvelle.version;
-    deuxFois(b, dit('Partie enregistrée ? Appuie encore', 'Game saved? Tap again'), installer);
+    deuxFois(b, () => dit('Partie enregistrée ? Appuie encore', 'Game saved? Tap again'), installer);
   }
   if (enPlace) {
     $('#majretour').textContent = dit('Revenir à la version ', 'Go back to version ') + deLAppli.version;
-    deuxFois($('#majretour'), dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { garderAuto(); boite.ecrire('majfiche', ''); location.reload(); });
+    deuxFois($('#majretour'), () => dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { garderAuto(); boite.ecrire('majfiche', ''); location.reload(); });
   }
 }
 

@@ -29,11 +29,12 @@
     <label class="gros"><span data-en="Choose the files">Choisir les fichiers</span><input id="fichier" type="file" multiple></label>
     <p data-en=".gbc or .zip, one after the other or both at once. Only this time: the app remembers them.">.gbc ou .zip, l’un après l’autre ou les deux ensemble. Une seule fois : l’appli s’en souvient.</p>
     <p id="verdict" role="status"></p>
+    <button class="drapeau" aria-label="Français / English"></button>
   </div>
 
   <!-- La pause -->
   <div class="boite" id="p-pause" role="dialog" aria-label="Pause" hidden>
-    <button id="reprendre" class="gros" data-en="Resume">Reprendre</button>
+    <div class="haut"><button id="reprendre" class="gros" data-en="Resume">Reprendre</button><button class="drapeau" aria-label="Français / English"></button></div>
     <div class="deux"><button data-page="places" data-en="Saves">Sauvegardes</button><button data-page="options" data-en="Game options">Options du jeu</button></div>
     <div class="deux"><button id="son"></button><button id="vibre"></button></div>
     <div id="maj" hidden>

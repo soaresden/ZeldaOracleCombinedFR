@@ -276,11 +276,13 @@ function fiche(n) { try { return JSON.parse(atob(boite.lire(nomEtat('fiche' + n)
 
 /** Un bouton qui demande confirmation : le deuxième appui fait vraiment la chose. */
 function deuxFois(bouton, question, faire) {
-  const texte = bouton.textContent; let sur = 0;
+  let texte = '', sur = 0;
+  bouton.calmer = () => { if (sur) { clearTimeout(sur); sur = 0; bouton.textContent = texte; bouton.classList.remove('sur'); } };
   bouton.onclick = () => {
-    if (sur) { clearTimeout(sur); sur = 0; bouton.textContent = texte; bouton.classList.remove('sur'); faire(); return; }
-    bouton.textContent = question; bouton.classList.add('sur');
-    sur = setTimeout(() => { sur = 0; bouton.textContent = texte; bouton.classList.remove('sur'); }, 3000);
+    if (sur) { bouton.calmer(); faire(); return; }
+    texte = bouton.textContent;
+    bouton.textContent = question(); bouton.classList.add('sur');
+    sur = setTimeout(bouton.calmer, 3000);
   };
 }
 
@@ -293,8 +295,8 @@ function lesPlaces() {
     const [sauve, charge] = el.querySelectorAll('button');
     if (f) {
       const im = new Image(); im.onload = () => el.querySelector('canvas').getContext('2d').drawImage(im, 0, 0); im.src = f.vue;
-      el.querySelector('span').textContent = new Date(f.date).toLocaleString(dit('fr-FR', navigator.language || 'en'), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-      deuxFois(sauve, dit('Sûr ?', 'Sure?'), () => sauver(n));
+      el.querySelector('span').textContent = new Date(f.date).toLocaleString(dit('fr-FR', /^fr/i.test(navigator.language || 'fr') ? 'en-GB' : navigator.language), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      deuxFois(sauve, () => dit('Sûr ?', 'Sure?'), () => sauver(n));
       charge.onclick = () => charger(n);
     } else {
       el.querySelector('span').textContent = dit('Place ' + n + ' : vide', 'Slot ' + n + ': empty');
@@ -367,6 +369,16 @@ function montrerReglages() {
   if (jeu) jeu.son.muet(!reglages.son);
   localStorage.setItem('reglages', JSON.stringify(reglages));
 }
+/** Le bouton 🇬🇧/🇫🇷 : les menus changent de langue sur place, le jeu n'y perd rien. */
+function changerLangue() {
+  localStorage.setItem('sb.lang', dit('en', 'fr'));
+  enFrancais = !enFrancais;
+  for (const b of document.querySelectorAll('.sur')) b.calmer();
+  $('#mot').classList.remove('vu'); $('#verdict').textContent = '';
+  traduire(); montrerRoms(); montrerReglages();
+  if (catalogue && !$('#majfaire').disabled) montrerMaj();   // (grisé : une mise à jour se télécharge, son texte suit tout seul)
+}
+for (const b of document.querySelectorAll('.drapeau')) b.onclick = changerLangue;
 $('#menu').onclick = ouvrir;
 $('#reprendre').onclick = fermer;
 $('#jouer').onclick = fermer;
@@ -374,7 +386,7 @@ $('#son').onclick = () => { reglages.son = !reglages.son; montrerReglages(); };
 $('#vibre').onclick = () => { reglages.vibre = !reglages.vibre; montrerReglages(); };
 for (const b of document.querySelectorAll('.retour')) b.onclick = reculer;
 for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => { if (b.dataset.page === 'places') lesPlaces(); else montrerFamilles(); page(b.dataset.page); };
-deuxFois($('#zero'), dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
+deuxFois($('#zero'), () => dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
 
 /** Le bouton Retour du téléphone : ouvrir la pause, revenir d'une page, puis mettre l'appli de côté. */
 window.retour = () => { if (jeu && !enMenu()) ouvrir(); else if (ouverte === 'pause' || ouverte === 'roms' || (!jeu && ouverte === 'options')) boite.bas(); else reculer(); };
@@ -394,6 +406,7 @@ ranger();
   const connu = lireConfig();
   await trouverLesJeux();
   if (!connu) {                                             // la première fois : la langue et les options, avant de jouer
+    lireConfig();                                           // (le bouton 🇬🇧/🇫🇷 a pu servir entre-temps)
     montrerFamilles(); page('options');
     $('#p-options .retour').hidden = true;
     await new Promise(fini => { $('#jouer').onclick = fini; });

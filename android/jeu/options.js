@@ -6,7 +6,7 @@ let catalogue = null;                                       // { version, manife
 let config = { langue: 'en', options: {} }, choisie = null, famille = null;
 
 function lireConfig() {
-  const tel = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  const tel = (localStorage.getItem('sb.lang') || navigator.language || 'en').slice(0, 2).toLowerCase();
   config.langue = LANGUES.some(l => l[0] === tel) ? tel : 'en';
   try { const c = enJson(relire('config')); config = { langue: c.langue, options: c.options }; return true; } catch (e) { return false; }
 }
