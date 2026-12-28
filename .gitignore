@@ -10,4 +10,5 @@ oracles-hud/
 # L'appli Android : la clé de signature reste sur ce PC
 android/cle.jks
 android/cle.txt
+android/keystore.properties
 *.apk
