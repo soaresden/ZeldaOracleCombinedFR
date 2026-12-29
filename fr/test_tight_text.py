@@ -1,16 +1,15 @@
-"""Compare normal and tight dialogue on MBC3 with the full English game.
+"""Compare normal and tight dialogue on MBC3 with the same language's full game.
 
-Run python fr/test_tight_text.py after building out/zoc-en.gbc and then
-out/zoc-mbc3-en.gbc. Use ZOC_SYMS for a separate MBC3 symbol directory.
+Run python fr/test_tight_text.py [lang] after building out/zoc-<lang>.gbc and
+out/zoc-mbc3-<lang>.gbc. ZOC_SYMS overrides out/syms/mbc3-<lang>.
 """
+import argparse
+import os
 from pathlib import Path
 
 import test_items as T
 
 OUT = Path(T.ROOT) / 'out'
-MBC3 = OUT / 'zoc-mbc3-en.gbc'
-REFERENCE = OUT / 'zoc-en.gbc'
-T.ROM = str(MBC3)
 
 # Gale Seeds, trade icons, game-specific NPC, Vasu's jump to his long explanation,
 # three-way menu, Farore's nested text with player name and a yes/no prompt.
@@ -69,7 +68,8 @@ class Dialogues(T.Runner):
         assert m[self.addr('wTextIndexH_backup')] == (index >> 8) + 4, f'{label}: wrong group'
 
         pages = []
-        for _ in range(800):
+        # Allow for Vasu's longer translations, including his jump to TX_303a.
+        for _ in range(1600):
             pb.tick(4, False)
             if not m[self.addr('wTextIsActive')]:
                 assert pages, f'{label}: textbox never opened'
@@ -124,20 +124,30 @@ def compare(expected, actual, label):
 
 
 def main():
-    with MBC3.open('rb') as rom:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('lang', nargs='?', default='en', choices=('en', 'fr', 'de', 'it', 'es'))
+    lang = parser.parse_args().lang
+    mbc3 = OUT / f'zoc-mbc3-{lang}.gbc'
+    reference = OUT / f'zoc-{lang}.gbc'
+    T.ROM = str(mbc3)
+    os.environ.setdefault('ZOC_SYMS', str(OUT / 'syms' / f'mbc3-{lang}'))
+
+    with mbc3.open('rb') as rom:
         built_bank = rom.read(0x4000)
     for game in ('ages', 'seasons'):
+        # Last dialogue in each game's text stream: a guard or Farore.
+        texts = (*TEXTS, 0x5915 if game == 'ages' else 0x551C)
         expected = {}
-        for path in (REFERENCE, MBC3):
+        for path in (reference, mbc3):
             runner = Dialogues(game, path, built_bank)
             try:
                 runner.boot(game)
                 for tight in (0, 1):
                     total = 0
-                    for index in TEXTS:
+                    for index in texts:
                         label = f'{path.name} {game} tight={tight} TX_{index:04x}'
                         pages = runner.pages(index, tight, label)
-                        if path == REFERENCE:
+                        if path == reference:
                             assert any(len(set(p['pixels'])) > 1 for p in pages), f'{label}: no glyphs'
                             if index in (0x3003, 0x5502):
                                 assert 'options' in pages[-1], f'{label}: missing prompt'
@@ -145,10 +155,17 @@ def main():
                         else:
                             compare(expected[tight, index], pages, label)
                         total += len(pages)
-                    print(f'{path.name} {game} tight={tight}: {len(TEXTS)} dialogues, {total} pages', flush=True)
+                    print(f'{path.name} {game} tight={tight}: {len(texts)} dialogues, {total} pages', flush=True)
             finally:
                 runner.pb.stop(save=False)
-        assert len(expected[0, 0x3000]) > len(expected[1, 0x3000]), f'{game}: no Vasu reflow'
+        normal, tight_pages = expected[0, 0x3000], expected[1, 0x3000]
+        # Translated lines may reflow without saving a whole page.
+        if lang == 'en':
+            assert len(normal) > len(tight_pages), f'{game}: no Vasu reflow'
+        else:
+            assert len(normal) != len(tight_pages) or any(
+                a['pixels'] != b['pixels'] for a, b in zip(normal, tight_pages)
+            ), f'{lang} {game}: identical Vasu layouts'
     print('Matched all dialogue pages, palettes, and transitions.')
 
 
