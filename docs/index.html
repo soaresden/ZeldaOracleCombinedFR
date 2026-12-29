@@ -263,7 +263,7 @@
       <label><input type="radio" name="mode" value="hud">
         <div><b data-en="Separate games: Ages and/or Seasons">Jeux séparés : Ages et/ou Seasons</b><span data-en="The original games, not merged, one ROM per game, with the options that make sense without merging (status bar at the bottom, Advance shop…).">Les jeux d'origine, non fusionnés, une ROM par jeu, avec les options qui ont du sens sans la fusion (barre d'état en bas, boutique Advance…).</span></div></label>
       <label><input type="radio" name="mode" value="mbc3">
-        <div><b data-en="2 MB flash cart (MBC3)">Cartouche flash 2 Mo (MBC3)</b><span data-en="The same merged game, packed for small MBC3 flash carts (ChisFlash MBCX RTC…). Not everything fits: the cartridge at the bottom shows it.">Le même jeu fusionné, tassé pour les petites cartouches flash MBC3 (ChisFlash MBCX RTC…). Tout ne rentre pas : la cartouche en bas te le montre.</span></div></label>
+        <div><b data-en="2 MB flash cart (MBC3)">Cartouche flash 2 Mo (MBC3)</b><span data-en="Both games on one MBC3 cart (ChisFlash MBCX RTC…). English only. All options fit, including Tight letters.">Les deux jeux sur une cartouche MBC3 (ChisFlash MBCX RTC…). En anglais uniquement. Toutes les options tiennent, même les lettres resserrées.</span></div></label>
     </div>
   </section>
 
@@ -665,7 +665,9 @@
   // ---- Cartouche : place prise par les choix (patches/cart.json, fait par fr/cart_sizes.py)
   function gameLang() { return (document.querySelector('input[name=lang]:checked') || {}).value || 'en'; }
   function cartNeed() {
-    var size = cart && cart.sizes[gameLang()], tight = document.querySelector('#options input[data-id=tight_text]');
+    if (!cart) return null;
+    var lang = gameLang(), tight = document.querySelector('#options input[data-id=tight_text]');
+    var size = (mbc3Only() && cart.mbc3 && cart.mbc3[lang]) || cart.sizes[lang];
     return size ? [size.game, size.text, tight && tight.checked ? size.tight : 0].map(function (n) { return n * cart.bank / 1048576; }) : null;
   }
   function cartSize() { return mbc3Only() ? 2 : 8; }
@@ -694,14 +696,11 @@
     $('cart-foot').innerHTML = parts.map(function (x, k) {
       return need[k] ? '<span><i class="' + x[0] + '"></i>' + x[1] + ' ' + mb(need[k]) + '</span>' : '';
     }).join('') + '<span class="hint">' + SBT('Les autres options : déjà dedans', 'Other options: already inside') + '</span>';
-    var fit = [gameLang() !== 'en' ? SBT('anglais', 'English') : '', need[2] ? SBT('lettres normales', 'normal letters') : ''].filter(Boolean).join(' + ');
-    $('cart-fit').textContent = SBT('Faire rentrer : ', 'Make it fit: ') + fit;
+    $('cart-fit').textContent = SBT('Faire rentrer : anglais', 'Make it fit: English');
   }
   $('cart-big').onclick = function () { setMode('combined'); };
   $('cart-fit').onclick = function () {
-    var tight = document.querySelector('#options input[data-id=tight_text]'), en = document.querySelector('input[name=lang][value=en]');
-    if (tight.checked) { tight.checked = false; tight.dispatchEvent(new Event('change', { bubbles: true })); }
-    if (!en.checked) { en.checked = true; en.dispatchEvent(new Event('change', { bubbles: true })); }
+    document.querySelector('input[name=lang][value=en]').click();
   };
   function countOptions() {
     updateCart();

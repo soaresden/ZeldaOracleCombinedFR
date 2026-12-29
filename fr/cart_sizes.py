@@ -6,7 +6,7 @@ comme dans la version 2 Mo (oracles-disasm/tools/build/packCart2MiB.py).
   text  : les textes de la langue (banques $43 à $5e)
   tight : les « Lettres resserrées » : police et textes recoupés (à partir de la banque $5f)
 
-Usage : python fr/cart_sizes.py [rom 2 Mo]    après build_all.sh et la version 2 Mo
+Usage : python fr/cart_sizes.py [rom 2 Mo]    après build_all.sh et la version 2 Mo (avec son .map)
 """
 import json
 import os
@@ -30,6 +30,10 @@ def count(rom, wanted):
 def main(small):
     out = {'bank': BANK, 'sizes': {}}
     whole = sum(1 for b in banks(small) if b.strip(b'\0') and b.strip(b'\xff'))
+    # Sur MBC3, les deux mises en page partagent les mêmes banques de texte.
+    with open(small + '.map', encoding='ascii') as f:
+        text = {dest for _, src, dest in map(str.split, f) if int(src, 16) in TEXT}
+    out['mbc3'] = {'en': {'game': whole - len(text), 'text': len(text), 'tight': 0}}
     game = whole - count(banks(os.path.join(ROOT, 'out', 'zoc-en.gbc')), TEXT)
     for lang in ('en', 'fr', 'de', 'it', 'es'):
         rom = banks(os.path.join(ROOT, 'out', 'zoc-%s.gbc' % lang))

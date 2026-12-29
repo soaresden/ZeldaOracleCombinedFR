@@ -42,8 +42,8 @@
   "mbc3": {
     "en": {
       "file": "patches/mbc3-en.bps",
-      "size": 387123,
-      "targetCrc32": "ca760d22"
+      "size": 548103,
+      "targetCrc32": "6fb9344d"
     }
   }
 }
