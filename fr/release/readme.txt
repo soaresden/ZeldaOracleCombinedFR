@@ -82,10 +82,15 @@ Going for 100%:
   lists what is missing with its map square [on]
 - Heart pieces still to collect blinking on the overworld map [off]
 - Soft soil where a Gasha Seed can still be planted, on the map [off]
+- Gasha Seeds from afar: A on the Gasha Seeds in the inventory opens the list
+  of your soft soils; plant and harvest from there, with the enemies left to
+  beat and a message when a nut is ripe [off]
 Comfort:
 - Less grinding: rings appraised in a row, missing rings first, better odds
   for heart pieces, lower totals for the reward rings, easier Goron dance
   [off]
+- Rings appraised on the spot: when you get a ring, the game offers to
+  appraise it at once, for Vasu's price [on]
 - Advance shop (GBA bonus) without the GBA's brightened colors [on]
 - Shorter repeated scenes: harp, flute, time travel, changing the season [off]
 - Gale Seed in a dungeon: back to the entrance [on]
@@ -105,12 +110,17 @@ More to play:
 Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
 - Current game icon in the status bar [on]
+- Letters and numbers around the map [on]
 - Status bar at the bottom of the screen, like Link's Awakening [off]
 - Combined Ages + Seasons title screen [on]
 
 
 VERSION HISTORY
 ---------------
+2.3 - 3 new options: Gasha Seeds from afar, rings appraised on the spot,
+      letters and numbers around the map. The web page keeps your two games
+      in your browser, and fits the screen without scrolling. Nothing was
+      fixed in the game: a 2.2.2 ROM is still fine.
 2.2.2 - Tight letters: the game could freeze during a text, mostly with the
       status bar at the bottom. In-game saves keep working (start from them,
       not from an emulator save state).
@@ -241,7 +251,10 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.2.2 = lettres resserrées : le jeu pouvait se figer pendant un
+Versions : 2.3 = 3 nouvelles options : graines Gasha à distance, anneaux
+évalués sur place, lettres et numéros autour de la carte ; la page web garde
+les deux jeux dans le navigateur ;
+2.2.2 = lettres resserrées : le jeu pouvait se figer pendant un
 texte, surtout avec la barre en bas (sauvegardes du jeu conservées : repartir
 d'elles, pas d'une sauvegarde instantanée) ;
 2.2.1 = nage sans marteler : tapoter la direction ne freine plus
