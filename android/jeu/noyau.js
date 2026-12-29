@@ -85,7 +85,7 @@ class Noyau {
   remettre(etat) {
     return this.fichier('_state_file_data_new', (f, v) => {
       if (v.length !== etat.length) return false;
-      v.set(etat);
+      v.set(raviver(etat.slice()));
       return this.M._emulator_read_state(this.e, f) === 0;
     });
   }

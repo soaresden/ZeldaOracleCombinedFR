@@ -26,16 +26,24 @@ function eagle(s, w, h, d) {
 }
 
 /** Les couleurs de l'écran de la console, pour les 32 768 couleurs possibles : chacune déteint sur les autres. */
+const terne = i => { const r = i & 31, v = i >> 5 & 31, b = i >> 10 & 31; return (255 << 24 | (r * 3 + v * 2 + b * 11 >> 1) << 16 | (v * 3 + b << 1) << 8 | r * 13 + v * 2 + b >> 1) >>> 0; };
 let ternes = null;
 function ternir(s, d) {
-  if (!ternes) {
-    ternes = new Uint32Array(32768);
-    for (let i = 0; i < 32768; i++) {
-      const r = i & 31, v = i >> 5 & 31, b = i >> 10;
-      ternes[i] = (255 << 24 | (r * 3 + v * 2 + b * 11 >> 1) << 16 | (v * 3 + b << 1) << 8 | r * 13 + v * 2 + b >> 1) >>> 0;
-    }
-  }
+  if (!ternes) ternes = Uint32Array.from({ length: 32768 }, (_, i) => terne(i));
   for (let i = 0; i < s.length; i++) { const c = s[i]; d[i] = ternes[c >> 3 & 31 | (c >> 11 & 31) << 5 | (c >> 19 & 31) << 10]; }
+}
+
+/** Un instant gardé (save state) par une appli d'avant : l'émulateur y range ses 32 couleurs déjà ternies, puis les
+    mêmes telles que le jeu les a écrites (deux octets chacune). On remet les couleurs pures, même si une partie l'est déjà. */
+const pure = i => (255 << 24 | (i >> 10 & 31) << 19 | (i >> 5 & 31) << 11 | (i & 31) << 3) >>> 0;
+function raviver(etat) {
+  const mots = new Uint32Array(etat.buffer, etat.byteOffset, etat.length >> 2), brutes = new Uint16Array(etat.buffer, etat.byteOffset, etat.length >> 1);
+  for (let o = 0; o + 48 <= mots.length; o++) {
+    let i = 0;
+    for (; i < 32; i++) { const c = brutes[o * 2 + 64 + i], m = mots[o + i]; if (m !== terne(c) && m !== pure(c)) break; }
+    if (i === 32) while (i--) mots[o + i] = pure(brutes[o * 2 + 64 + i]);
+  }
+  return etat;
 }
 
 class Rendu {
