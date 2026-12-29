@@ -1,5 +1,5 @@
 {
-  "version": "2.2.1",
+  "version": "2.2.2",
   "source": {
     "ages": {
       "size": 2097152,
@@ -16,54 +16,54 @@
     "en": {
       "file": "patches/en.bps",
       "size": 511038,
-      "targetCrc32": "af5cd528"
+      "targetCrc32": "01c67b33"
     },
     "fr": {
       "file": "patches/fr.bps",
       "size": 555983,
-      "targetCrc32": "dacce68b"
+      "targetCrc32": "d75f3b2b"
     },
     "de": {
       "file": "patches/de.bps",
       "size": 759440,
-      "targetCrc32": "ab8612d7"
+      "targetCrc32": "5d72524c"
     },
     "it": {
       "file": "patches/it.bps",
       "size": 692670,
-      "targetCrc32": "8679da6c"
+      "targetCrc32": "d384e94c"
     },
     "es": {
       "file": "patches/es.bps",
       "size": 597956,
-      "targetCrc32": "b9ac3aee"
+      "targetCrc32": "ec5109ce"
     }
   },
   "mbc3": {
     "en": {
       "file": "patches/mbc3-en.bps",
       "size": 547499,
-      "targetCrc32": "221b92c0"
+      "targetCrc32": "5050d01f"
     },
     "fr": {
       "file": "patches/mbc3-fr.bps",
       "size": 548543,
-      "targetCrc32": "c75158a1"
+      "targetCrc32": "edb11031"
     },
     "de": {
       "file": "patches/mbc3-de.bps",
       "size": 573634,
-      "targetCrc32": "bd183344"
+      "targetCrc32": "d75c8629"
     },
     "it": {
       "file": "patches/mbc3-it.bps",
       "size": 543642,
-      "targetCrc32": "444450e3"
+      "targetCrc32": "6ea41873"
     },
     "es": {
       "file": "patches/mbc3-es.bps",
       "size": 553797,
-      "targetCrc32": "e563b430"
+      "targetCrc32": "ff9c13c4"
     }
   }
 }

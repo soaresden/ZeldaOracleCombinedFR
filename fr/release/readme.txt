@@ -111,6 +111,9 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
+2.2.2 - Tight letters: the game could freeze during a text, mostly with the
+      status bar at the bottom. In-game saves keep working (start from them,
+      not from an emulator save state).
 2.2.1 - Swim without mashing: tapping the direction no longer slows Link
       down (holding it still works).
 2.2 - 13 new options.
@@ -238,7 +241,10 @@ join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
 avec les textes et images europeens : une seule langue par ROM.
 
-Versions : 2.2.1 = nage sans marteler : tapoter la direction ne freine plus
+Versions : 2.2.2 = lettres resserrées : le jeu pouvait se figer pendant un
+texte, surtout avec la barre en bas (sauvegardes du jeu conservées : repartir
+d'elles, pas d'une sauvegarde instantanée) ;
+2.2.1 = nage sans marteler : tapoter la direction ne freine plus
 Link ;
 2.2 = 13 nouvelles options : grotte des boss, trois anneaux a la
 fois, attaque quand on est transforme, Missiles laisses par les ennemis, arbre
