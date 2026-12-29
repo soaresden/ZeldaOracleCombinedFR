@@ -2,7 +2,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const TOUCHES = ['up', 'down', 'left', 'right', 'A', 'B', 'start', 'select'];
-let jeu, version = '';
+let jeu, version = '', grosseur = 1;                        // (grosseur : la taille d'un pixel du jeu)
 
 let ouverte = null, avantOptions = '';
 
@@ -19,7 +19,7 @@ const boite = window.Oracles || (() => {
   };
 })();
 function relire(nom) { const t = boite.lire(nom); try { return t ? enOctets(t) : null; } catch (e) { return null; } }
-const reglages = Object.assign({ son: true, vibre: true }, JSON.parse(localStorage.getItem('reglages') || '{}'));
+const reglages = Object.assign({ son: true, vibre: true, image: 'net' }, JSON.parse(localStorage.getItem('reglages') || '{}'));
 
 /* ---- La mise en page : tout se mesure en « gros pixels » (u), pour que tout le décor ait le même grain ---- */
 function ranger() {
@@ -27,7 +27,8 @@ function ranger() {
   const W = Math.round(cadre.width * r), H = Math.round(cadre.height * r);
   const bord = c => { const d = document.createElement('div'); d.style.cssText = `position:fixed;visibility:hidden;height:env(safe-area-inset-${c})`; document.body.append(d); const h = d.offsetHeight * r; d.remove(); return h; };
   const haut = bord('top'), bas = bord('bottom'), gauche = bord('left'), droite = bord('right');
-  const entier = k => { const e = Math.floor(k); return e / k >= 0.9 ? e : k; };
+  // des pixels tous de la même taille ; Eagle, lui, peut remplir l'écran
+  const entier = k => { const e = Math.max(1, Math.floor(k)); return reglages.image !== 'eagle' || e / k >= 0.9 ? e : k; };
   const place = (el, x, y, l, h) => { const s = $(el).style; s.left = x / r + 'px'; s.top = y / r + 'px'; s.width = l / r + 'px'; if (h) s.height = h / r + 'px'; };
   const doigts = !document.body.classList.contains('sansdoigts');
   let u, k, X, Y, roues;
@@ -38,7 +39,7 @@ function ranger() {
     const R0 = H - haut - bas - 144 * k;
     u = Math.max(2, Math.floor(Math.min(W / 158, R0 / 137)));
     const logo = R0 >= 150 * u;
-    Y = haut + 4 * u;
+    Y = Math.round(haut + 4 * u);
     const y = Y + 144 * k + 4 * u, R = H - bas - y;               // la place qui reste sous le jeu
     const tete = (logo ? 46 : 36) * u, pied = 25 * u;
     const c = y + tete + (R - tete - pied) / 2;                       // le milieu de la croix et des boutons
@@ -70,6 +71,9 @@ function ranger() {
     roues = doigts ? [[m + (S - 5 * u) / 2, c], [x, c]] : [];
   }
   place('#ecran', X, Y, 160 * k, 144 * k);
+  grosseur = k;
+  if (jeu) { jeu.rendu.regler(reglages.image, k); jeu.montrer(); }
+  if (ouverte === 'image') lesRendus();
   if (ouverte === 'famille') montrerApercu();
   document.documentElement.style.setProperty('--u', u / r + 'px');
   peindre(W, H, u, X, Y, k, doigts ? roues : []);
@@ -260,7 +264,7 @@ function garderAuto() { if (jeu) { garderPile(); boite.ecrire(nomEtat('auto'), e
 
 function sauver(n) {
   const v = document.createElement('canvas'); v.width = 160; v.height = 144;
-  v.getContext('2d').drawImage($('#ecran'), 0, 0);
+  v.getContext('2d').drawImage(jeu.rendu.nue(), 0, 0);
   const ok = boite.ecrire(nomEtat('place' + n), enTexte(jeu.etat()));
   if (ok) boite.ecrire(nomEtat('fiche' + n), btoa(JSON.stringify({ date: Date.now(), vue: v.toDataURL('image/png') })));
   dire(ok ? dit('C’est sauvé !', 'Saved!') : dit('Pas assez de place sur le téléphone', 'Not enough room on the phone'));
@@ -326,6 +330,23 @@ $('#importer').onchange = async () => {
 window.exporte = oui => dire(oui ? dit('Le .sav est rangé.', 'The .sav is saved.') : dit('Le .sav n’a pas pu être écrit', 'The .sav could not be written'));
 $('#exporter').onclick = () => boite.exporter('Zelda Oracles Combined.sav', enTexte(jeu.pile()));
 
+/* ---- L'image : trois rendus, montrés sur la partie en cours ---- */
+function lesRendus() {
+  const liste = $('#rendus'); liste.textContent = '';
+  for (const r of RENDUS) {
+    const b = document.createElement('button');
+    b.innerHTML = '<canvas></canvas><span><b></b><i></i></span>';
+    b.querySelector('b').textContent = dit(r.fr, r.en); b.querySelector('i').textContent = dit(r.frDesc, r.enDesc);
+    b.classList.toggle('choisi', reglages.image === r.id);
+    b.onclick = () => {
+      reglages.image = r.id; montrerReglages(); ranger();
+      if (document.body.classList.contains('auclavier')) $('#rendus .choisi').focus({ preventScroll: true });
+    };
+    liste.append(b);
+  }
+  RENDUS.forEach((r, n) => jeu.rendu.vignette(liste.children[n].firstChild, r.id, grosseur));
+}
+
 /* ---- Les menus ---- */
 function page(nom) {
   for (const b of document.querySelectorAll('.boite')) b.hidden = b.id !== 'p-' + nom;
@@ -385,7 +406,7 @@ $('#jouer').onclick = fermer;
 $('#son').onclick = () => { reglages.son = !reglages.son; montrerReglages(); };
 $('#vibre').onclick = () => { reglages.vibre = !reglages.vibre; montrerReglages(); };
 for (const b of document.querySelectorAll('.retour')) b.onclick = reculer;
-for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => { if (b.dataset.page === 'places') lesPlaces(); else montrerFamilles(); page(b.dataset.page); };
+for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => { const p = b.dataset.page; if (p === 'places') lesPlaces(); else if (p === 'options') montrerFamilles(); page(p); if (p === 'image') lesRendus(); };
 deuxFois($('#zero'), () => dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
 
 /** Le bouton Retour du téléphone : ouvrir la pause, revenir d'une page, puis mettre l'appli de côté. */
@@ -418,6 +439,7 @@ ranger();
   const rom = await fabriquer();
   version = laVersion();
   jeu = await Noyau.ouvrir(rom, $('#ecran'));
+  ranger();
   const pile = relire('pile'), auto = relire(nomEtat('auto'));
   if (pile) jeu.remettrePile(pile);
   if (auto) jeu.remettre(auto);

@@ -7,6 +7,7 @@ canvas, img { display: block; image-rendering: pixelated; }
 #fond { position: fixed; inset: 0; width: 100%; height: 100%; }
 #ecran, #logo, #manette > *, #menu { position: absolute; }
 #ecran { background: #000; }
+#ecran.lisse { image-rendering: auto; }
 #manette img, #logo { pointer-events: none; }
 #croix > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 #croix .fl { opacity: 0; }
@@ -61,6 +62,14 @@ b { color: #ffe882; font-weight: normal; }
 .place button { font-size: 8px; padding: 8px 1px; }
 .bouton, #exporter { font-size: 9px; padding: 11px 2px; }
 
+#p-image { grid-template-rows: auto minmax(0, 1fr); }
+#rendus { display: grid; gap: 8px; min-height: 0; }
+#rendus button { display: grid; grid-template-columns: 46% 1fr; gap: 10px; align-items: center; text-align: left; padding: 6px; min-height: 0; background: rgba(0, 0, 0, .35); border-top-color: transparent; border-bottom-color: transparent; }
+#rendus button.choisi { background: #e2801c; border-top-color: #ffd070; border-bottom-color: #8c3c08; }
+#rendus canvas { width: 100%; height: min(24vh, 130px); }
+#rendus b { display: block; font-size: 10px; margin-bottom: 6px; } #rendus .choisi b { color: #fff; }
+#rendus i { font-style: normal; font-size: 8px; line-height: 1.5; }
+
 #langues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 #langues button { font-size: 7px; padding: 10px 0; background: rgba(0, 0, 0, .35); border-top-color: transparent; border-bottom-color: transparent; }
 #langues button.choisi { background: #e2801c; border-top-color: #ffd070; border-bottom-color: #8c3c08; }
@@ -95,6 +104,9 @@ b { color: #ffe882; font-weight: normal; }
 @media (orientation: landscape) and (max-height: 560px) {
   .boite { max-width: 760px; gap: 8px; padding: 9px 11px; }
   #places { grid-template-columns: repeat(4, 1fr); }
+  #rendus { grid-template-columns: repeat(3, 1fr); }
+  #rendus button { grid-template-columns: 1fr; align-content: start; text-align: center; gap: 7px; }
+  #rendus canvas { height: min(40vh, 170px); }
   #familles { grid-template-columns: 1fr 1fr; }
   #familles button:nth-child(even) { background: #480e80; border-top-color: #965cd6; border-bottom-color: #26064a; }
   #familles button:nth-child(4n+2), #familles button:nth-child(4n) { background: #960a16; border-top-color: #e85c48; border-bottom-color: #540010; }

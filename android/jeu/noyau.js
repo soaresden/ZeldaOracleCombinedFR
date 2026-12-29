@@ -12,8 +12,7 @@ class Noyau {
   constructor(M, rom, toile) {
     this.M = M;
     this.rom = rom;
-    this.ctx = toile.getContext('2d', { alpha: false });
-    this.pixels = this.ctx.createImageData(160, 144);
+    this.rendu = new Rendu(toile);
     this.son = new Son();
     this.marche = false;
     this.pileChange = false;
@@ -26,13 +25,13 @@ class Noyau {
   /** La mémoire de l'émulateur : à redemander à chaque fois, elle change de place quand elle grandit. */
   vue(adresse, taille) { return new Uint8Array(this.M.HEAPU8.buffer, adresse, taille); }
 
-  /** Allumer la console (courbe 2 : les couleurs d'une vraie Game Boy Color). */
+  /** Allumer la console (courbe 0 : les couleurs pures, voir rendu.js). */
   naitre() {
     const M = this.M;
     if (this.e) { M._emulator_delete(this.e); M._joypad_delete(this.touches); }
     const copie = M._malloc(this.rom.length);     // une copie neuve : l'émulateur l'efface en s'éteignant
     this.vue(copie, this.rom.length).set(this.rom);
-    this.e = M._emulator_new_simple(copie, this.rom.length, this.son.debit, Son.MORCEAU, 2);
+    this.e = M._emulator_new_simple(copie, this.rom.length, this.son.debit, Son.MORCEAU, 0);
     if (!this.e) throw new Error('ROM refusée');
     this.touches = M._joypad_new();
     M._emulator_set_default_joypad_callback(this.e, this.touches);
@@ -52,8 +51,7 @@ class Noyau {
   }
 
   montrer() {
-    this.pixels.data.set(this.vue(this.M._get_frame_buffer_ptr(this.e), 160 * 144 * 4));
-    this.ctx.putImageData(this.pixels, 0, 0);
+    this.rendu.montrer(this.vue(this.M._get_frame_buffer_ptr(this.e), 160 * 144 * 4));
   }
 
   /** À chaque rafraîchissement du téléphone. Sur un écran 60 ou 120 Hz, une image de jeu pour un ou

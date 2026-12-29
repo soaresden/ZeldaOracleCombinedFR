@@ -42,7 +42,7 @@
       <p data-en="First, save your game inside the game itself: that save follows you.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit.</p>
     </div>
     <button id="majretour" hidden></button>
-    <button id="zero" data-en="Restart the game">Redémarrer le jeu</button>
+    <div class="deux"><button data-page="image" data-en="Picture">Image</button><button id="zero" data-en="Restart">Redémarrer</button></div>
     <p data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
     <p class="petit"><span id="numero"></span><span data-en="Original mod by Daniel Jianoran, follow-up by soaresden. Emulator: binjgb, © Ben Smith.">Mod d’origine de Daniel Jianoran, suite par soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
   </div>
@@ -53,6 +53,12 @@
     <div id="places"></div>
     <div class="deux"><label class="bouton"><span data-en="Import a .sav">Importer un .sav</span><input id="importer" type="file"></label><button id="exporter" data-en="Export my .sav">Exporter mon .sav</button></div>
     <p data-en="The .sav (or .srm) is the save made inside the game: the same one as on your console or in another emulator.">Le .sav (ou .srm) est la partie enregistrée dans le jeu : la même que sur ta console ou dans un autre émulateur.</p>
+  </div>
+
+  <!-- L'image : trois rendus -->
+  <div class="boite" id="p-image" role="dialog" aria-label="Image" data-en-label="Picture" hidden>
+    <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 data-en="Picture">Image</h2></div>
+    <div id="rendus"></div>
   </div>
 
   <!-- Les options : la langue et les familles, puis une famille -->
@@ -74,6 +80,7 @@
 <div id="mot" role="status"></div>
 <script src="emulateur/binjgb.js"></script>
 <script src="langue.js"></script>
+<script src="rendu.js"></script>
 <script src="noyau.js"></script>
 <script src="rom.js"></script>
 <script src="options.js"></script>

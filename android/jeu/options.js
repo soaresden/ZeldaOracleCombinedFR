@@ -88,7 +88,7 @@ function tenir() {
   im.hidden = !voirImage; texte.hidden = voirImage;
   tour.textContent = voirImage ? dit('Lire le texte', 'Read the text') : dit('Voir l’image', 'See the picture');
 }
-$('#tour').onclick = () => { voirImage = !voirImage; montrerApercu(); };
+document.querySelector('#tour').onclick = () => { voirImage = !voirImage; montrerApercu(); };
 
 function montrerApercu() {
   const o = choisie, v = valeur(o), c = o.choices && choix(o), im = $('#vue');
