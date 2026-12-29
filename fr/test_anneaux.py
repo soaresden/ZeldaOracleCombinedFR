@@ -117,8 +117,7 @@ class Test(G.Test):
             self.shown.clear()
 
     def inventory(self):
-        self.press('start', 60)
-        self.press('select', 60)
+        self.inventory_page2()
         self.s('wInventorySubmenu1CursorPos', 0xe)
         self.press('a', 60)
 

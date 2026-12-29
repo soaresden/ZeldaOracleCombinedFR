@@ -117,9 +117,17 @@ class Test:
         self.tick(6)
         return self.text()
 
+    def inventory_page2(self):
+        """Deuxième page de l'inventaire (une touche pendant un fondu ne compte pas)."""
+        for b in ('start', 'select'):
+            self.press(b, 60)
+            for _ in range(20):
+                if self.g('wPaletteThread_mode') == 0 and self.g('wMenuActiveState') == 1:
+                    break
+                self.tick(5)
+
     def open_list(self):
-        self.press('start', 60)
-        self.press('select', 60)
+        self.inventory_page2()
         self.s('wInventorySubmenu1CursorPos', 4)
         self.press('a', 60)
         for _ in range(12):
@@ -167,8 +175,7 @@ class Test:
         self.plant([0, 1], 50)
         self.tick(60)
         self.check(not self.g('wTextIsActive') and self.g('wGashaSpotKillCounters') == 50, 'option éteinte : message')
-        self.press('start', 60)
-        self.press('select', 60)
+        self.inventory_page2()
         self.s('wInventorySubmenu1CursorPos', 4)
         self.press('a', 60)
         self.check(self.g('wOpenedMenuType') == 1, "option éteinte : l'inventaire ouvre autre chose")

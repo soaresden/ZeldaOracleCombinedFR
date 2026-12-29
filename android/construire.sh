@@ -40,7 +40,7 @@ mkdir -p "$T/assets/jeu/patches" "$T/assets/jeu/previews" "$T/cls" "$T/dex"
 cp -r jeu/. "$T/assets/jeu/"
 cp ../docs/options.json "$T/assets/jeu/"
 cp ../docs/patches/manifest.json ../docs/patches/{en,fr,de,it,es}.bps "$T/assets/jeu/patches/"
-cp ../docs/previews/*.png "$T/assets/jeu/previews/"
+cp ../docs/previews/*.{png,gif} "$T/assets/jeu/previews/"
 ! find "$T/assets" -iname '*.gb*' -o -iname '*.sav' | grep . || arret "Un jeu dans l'appli ? / a ROM inside the app?"
 
 # Le nom affiché

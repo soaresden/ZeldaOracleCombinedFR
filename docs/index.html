@@ -29,11 +29,13 @@
   :root{
     --bg:#0d0a1a;--bg2:#141030;--card:#17122f;--card2:#1e1840;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
     --tx:#f4f0ff;--mut:#aaa2c8;--ages:#f2741a;--ages2:#ffb04a;--seasons:#5aa8f8;--seasons2:#9fd0ff;
-    --royal:#6a44c8;--gold:#f0c45a;--ok:#5fd38d;--bad:#ff6b6b;--r:18px
+    --royal:#6a44c8;--gold:#f0c45a;--ok:#5fd38d;--bad:#ff6b6b;--r:18px;--gap:12px
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;height:100%}
+  /* Rien ne défile : la page fait la taille de l'écran, le contenu passe par des onglets et des pages */
+  body{margin:0;height:100%;overflow:hidden;color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
     background:
       radial-gradient(900px 520px at -10% -15%,rgba(242,116,26,.30),transparent 62%),
       radial-gradient(900px 520px at 110% -15%,rgba(90,168,248,.30),transparent 62%),
@@ -41,301 +43,351 @@
       linear-gradient(180deg,var(--bg2),var(--bg) 480px);
     background-color:var(--bg)}
   a{color:var(--seasons2)}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .pix{image-rendering:pixelated;image-rendering:crisp-edges}
-  main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
   .serif{font-family:Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.02em}
-
-  /* En-tête */
-  .hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:center;padding:36px 0 18px}
-  .bezel{position:relative;padding:14px 14px 30px;border-radius:16px 16px 40px 16px;
-    background:linear-gradient(160deg,#3b2f6e,#231b48 60%,#1a1438);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.35)}
-  .bezel::after{content:"";position:absolute;left:18px;bottom:11px;width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
-  .screen-in{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:160/144;box-shadow:inset 0 0 0 3px #0b0818}
-  .screen-in img{display:block;width:100%;height:100%}
-  .kicker{margin:0 0 6px;color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-  h1{margin:0 0 12px;font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.08;font-weight:800}
-  h1 .a{color:var(--ages2)} h1 .s{color:var(--seasons2)}
-  h1 small{display:block;font-size:.5em;color:var(--tx);opacity:.92;margin-top:4px}
-  .lead{margin:0 0 16px;color:var(--mut);font-size:1.03rem;max-width:56ch}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-  .chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.9rem;font-weight:600}
-  .chips a{color:inherit;text-decoration:none}
-  .chips a:hover{text-decoration:underline}
   .ico{display:inline-block;width:16px;height:16px;flex:none}
   .ico svg{display:block;width:100%;height:100%}
 
-  /* Étapes */
-  section{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;margin:22px 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  section::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ages),var(--royal),var(--seasons));opacity:.8}
-  section h2{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-size:1.28rem;font-weight:800}
-  section > p{margin:0 0 14px;color:var(--mut)}
-  section > p.note{font-size:.92rem;padding:10px 12px;border-radius:12px;background:rgba(240,196,90,.07);border:1px solid rgba(240,196,90,.22);color:#dcd2b4}
-  section > p.note b{color:var(--gold)}
-  .num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin:0 2px;transform:rotate(45deg);border-radius:7px;
-    background:linear-gradient(135deg,var(--ages),var(--royal) 55%,var(--seasons));box-shadow:0 0 0 2px rgba(240,196,90,.55),0 6px 16px rgba(106,68,200,.4)}
-  .num span{transform:rotate(-45deg);font:800 .95rem system-ui}
+  #app{height:100vh;height:100dvh;max-width:1240px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);
+    padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 
-  /* ROMs */
-  #drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:110px;padding:20px;text-align:center;cursor:pointer;
-    border:2px dashed rgba(255,255,255,.22);border-radius:16px;background:rgba(255,255,255,.025);transition:border-color .15s,background .15s}
-  #drop:hover,#drop.over{border-color:var(--seasons);background:rgba(90,168,248,.08)}
-  #drop:focus-within{outline:2px solid var(--seasons);outline-offset:3px}
-  #drop .big{font-size:1.05rem;font-weight:700}
-  #drop .small{color:var(--mut);font-size:.88rem}
-  #drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .roms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .rom{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.18)}
-  .rom .ico{grid-row:span 2;width:28px;height:28px}
-  .rom b{display:block}
-  .rom span{color:var(--mut);font-size:.9rem;overflow-wrap:anywhere}
-  .rom.ok{border-color:rgba(95,211,141,.6);background:rgba(95,211,141,.06)} .rom.ok span{color:var(--ok)}
-  .rom.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.06)} .rom.bad span{color:var(--bad)}
-  #rom-ages{box-shadow:inset 3px 0 0 var(--ages)} #rom-seasons{box-shadow:inset 3px 0 0 var(--seasons)}
+  /* Haut : titre, onglets, langue de la page */
+  .top{display:flex;align-items:center;gap:8px 18px}
+  .brand{display:flex;align-items:center;gap:8px;margin:0;font-size:1.25rem;font-weight:800;line-height:1.1;white-space:nowrap}
+  .brand .a{color:var(--ages2)} .brand .s{color:var(--seasons2)}
+  .brand .ico{width:20px;height:20px}
+  .tabs{display:flex;gap:6px;flex:1;justify-content:center}
+  .tabs button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid transparent;border-radius:12px;background:none;color:var(--mut);font-weight:700;white-space:nowrap}
+  .tabs button:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+  .tabs button[aria-selected=true]{color:var(--tx);background:rgba(240,196,90,.12);border-color:rgba(240,196,90,.55)}
+  .num{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin:0 3px;transform:rotate(45deg);border-radius:5px;
+    background:linear-gradient(135deg,var(--ages),var(--royal) 55%,var(--seasons));box-shadow:0 0 0 1.5px rgba(240,196,90,.55)}
+  .num span{transform:rotate(-45deg);font:800 .75rem/1 system-ui;color:#fff}
+  .tabs .done .num{background:#2a9a5c}
+  #lang{border:1px solid var(--line2);background:rgba(23,18,47,.85);border-radius:999px;padding:8px 14px;font:700 14px system-ui;min-height:40px;white-space:nowrap}
+  #lang:hover{border-color:var(--gold)}
 
-  /* Langues */
+  /* Onglets */
+  .panel{position:relative;height:100%;min-height:0;display:none;gap:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);overflow:hidden}
+  .panel::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ages),var(--royal),var(--seasons));opacity:.8}
+  .panel.on{display:grid}
+  h2{margin:0 0 8px;font-size:1.15rem;font-weight:800;line-height:1.25}
+  .bezel{position:relative;padding:12px 12px 26px;border-radius:14px 14px 34px 14px;
+    background:linear-gradient(160deg,#3b2f6e,#231b48 60%,#1a1438);box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.35)}
+  .bezel::after{content:"";position:absolute;left:16px;bottom:9px;width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
+  .screen{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:160/144;box-shadow:inset 0 0 0 3px #0b0818}
+  .screen img{display:block;width:100%;height:100%}
+
+  /* 1. Le jeu */
+  #p-game{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:32px;padding:24px 28px}
+  .intro{display:grid;gap:18px;justify-items:center;text-align:center}
+  .intro .bezel{width:min(100%,360px,44vh)}
+  .lead{margin:0;color:var(--mut);max-width:46ch}
+  .modes{display:grid;gap:8px;margin-bottom:18px}
+  .modes label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.03)}
+  .modes label:hover{border-color:var(--seasons)}
+  .modes label.sel{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,116,26,.12),rgba(90,168,248,.10))}
+  .modes input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ages);flex:none}
+  .modes b{display:block}
+  .modes span{display:block;color:var(--mut);font-size:.92rem;line-height:1.4}
   .langs{display:flex;flex-wrap:wrap;gap:8px}
-  .langs label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px;background:rgba(0,0,0,.2);font-weight:600;transition:.15s}
+  .langs label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:44px;background:rgba(0,0,0,.2);font-weight:600}
   .langs label:hover{border-color:var(--seasons)}
   .langs label:has(input:checked){border-color:var(--gold);background:rgba(240,196,90,.12);box-shadow:0 0 0 1px var(--gold) inset}
   .langs input{accent-color:var(--gold);margin:0}
 
-  /* Options et aperçu */
-  .optgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
-  .preview{position:sticky;top:16px}
-  .preview .bezel{padding:12px 12px 26px}
-  .screen{position:relative}
-  #pv-note{position:absolute;inset:auto 0 0 0;background:rgba(13,10,26,.9);color:var(--ok);font-weight:700;padding:10px 12px;font-size:.92rem;display:none}
-  .screen.dim img{filter:grayscale(.6) brightness(.55)}
-  .pv-cap{margin-top:12px;font-size:.95rem}
-  .pv-cap b{display:block}
-  .badge{display:inline-block;margin-top:6px;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.85rem}
-  .badge.on{background:rgba(95,211,141,.15);color:var(--ok)} .badge.off{background:rgba(255,107,107,.13);color:var(--bad)}
-  /* Familles d'options, dépliables */
-  .grp{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.16);overflow:hidden}
-  .grp[open]{border-color:var(--line2);background:rgba(0,0,0,.24)}
-  .grp summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 14px;cursor:pointer;list-style:none;user-select:none}
-  .grp summary::-webkit-details-marker{display:none}
-  .grp summary::before{content:"";width:9px;height:9px;margin:0 4px 0 2px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s}
-  .grp[open] summary::before{transform:rotate(45deg)}
-  .grp summary:hover{background:rgba(255,255,255,.04)}
-  .grp summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:14px}
-  .grp summary b{font-size:1.06rem}
-  .grp summary .count{color:var(--mut);font-size:.86rem;font-weight:700;white-space:nowrap}
-  .grp summary .names{grid-column:2/-1;color:var(--mut);font-size:.86rem;line-height:1.4}
-  .grp summary .names i{font-style:normal;display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
-  .grp summary .names .yes{color:var(--tx);background:rgba(240,196,90,.1);border-color:rgba(240,196,90,.3)} .grp summary .names .no{opacity:.55}
-  .grp[open] summary .names{display:none}
-  .grp .in{padding:0 8px 8px}
-  .new-tag{display:inline-block;margin-left:8px;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800;vertical-align:2px;background:rgba(240,196,90,.16);color:var(--gold);border:1px solid rgba(240,196,90,.4)}
-  /* Case qui dépend du réglage juste au-dessus : en retrait, et cachée quand elle ne sert à rien */
-  .opt.sub{margin-left:26px;border-top:0;border-left:2px solid rgba(240,196,90,.35);border-radius:0 12px 12px 0;animation:pop .18s ease-out}
-  .opt.sub.cur{box-shadow:none;border-left-color:var(--gold)}
-  .opt[hidden]{display:none}
-  .opt.sub + .opt:not(.sub){margin-top:6px}
-  @keyframes pop{from{opacity:0;transform:translateY(-4px)}}
-  .opt-tools{display:flex;justify-content:flex-end;gap:8px;margin:2px 0 0}
-  .opt-tools button{border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:8px 14px;min-height:38px;font:600 .88rem system-ui;cursor:pointer}
-  .opt-tools button:hover{color:var(--tx);border-color:var(--gold)}
-  .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-top:1px solid var(--line);border-radius:12px;cursor:pointer;transition:background .12s}
-  .opt:first-of-type{border-top:0}
-  .opt:hover{background:rgba(255,255,255,.03)}
-  .opt.cur{background:linear-gradient(90deg,rgba(242,116,26,.10),rgba(90,168,248,.08));box-shadow:inset 3px 0 0 var(--gold)}
-  .opt.na{opacity:.55;cursor:not-allowed}
-  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
-  .modes label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.03);transition:background .12s,border-color .12s}
-  .modes label.sel{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,116,26,.12),rgba(90,168,248,.10))}
-  .modes input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ages);flex:none}
-  .modes b{display:block;font-size:1.05rem}
-  .modes span{color:var(--mut);font-size:.93rem}
-  .soon{display:inline-block;margin-left:6px;border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--mut);font-weight:700}
-  .opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ages);flex:none}
-  .opt b{display:block}
-  .choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:8px 0 6px}
-  .choices label{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:600;font-size:.93rem;cursor:pointer}
-  .choices label:hover{border-color:var(--gold)}
-  .choices label.sel{border-color:var(--gold);background:rgba(242,116,26,.14)}
-  .choices label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
-  .choices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-  .opt .desc{color:var(--mut);font-size:.93rem;margin-top:2px}
-  .opt span.new-tag{color:var(--gold);font-size:.72rem}
+  /* 2. Mes ROMs */
+  #p-roms{grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px}
+  #p-roms>div:first-child p{margin:0;color:var(--mut)}
+  #drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:12px;text-align:center;cursor:pointer;
+    border:2px dashed rgba(255,255,255,.22);border-radius:16px;background:rgba(255,255,255,.025)}
+  #drop:hover,#drop.over{border-color:var(--seasons);background:rgba(90,168,248,.08)}
+  #drop:focus-within{outline:2px solid var(--seasons);outline-offset:3px}
+  #drop .big{font-size:1.08rem;font-weight:700}
+  #drop .small{color:var(--mut);font-size:.9rem}
+  #drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .roms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rom{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(0,0,0,.18)}
+  .rom .ico{grid-row:span 2;width:28px;height:28px}
+  .rom b{display:block;line-height:1.3}
+  .rom span{color:var(--mut);font-size:.88rem;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .rom.ok{border-color:rgba(95,211,141,.6);background:rgba(95,211,141,.06)} .rom.ok span{color:var(--ok)}
+  .rom.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.06)} .rom.bad span{color:var(--bad)}
+  #rom-ages{box-shadow:inset 3px 0 0 var(--ages)} #rom-seasons{box-shadow:inset 3px 0 0 var(--seasons)}
+  #kept{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;margin:0;color:var(--mut);font-size:.9rem;line-height:1.35}
+  .soft{border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:6px 14px;min-height:38px;font-weight:600;font-size:.88rem;white-space:nowrap}
+  .soft:hover{color:var(--tx);border-color:var(--gold)}
 
-  /* Cartouche couchée qui se remplit : reste en bas de l'écran pendant qu'on choisit */
-  .cart{position:sticky;bottom:10px;z-index:3;margin:0 0 22px;padding:12px 16px 14px;border:1px solid var(--line2);border-radius:18px;background:rgba(20,15,42,.94);backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.55)}
-  .cart[hidden]{display:none}
-  .cart-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:9px}
-  .cart-head b{font-size:1.02rem} .cart-head span{color:var(--mut);font-size:.93rem}
-  .cart-head .verdict{margin-left:auto;font-weight:800;color:var(--ok)}
-  .cart-track{--grip:18px;position:relative;height:50px;overflow:hidden}
-  .cart-shell{position:absolute;inset:0;border-radius:6px 12px 12px 6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0 2px,rgba(255,255,255,.16) 2px 3px,transparent 3px 5px) right 4px center/10px 62% no-repeat,linear-gradient(180deg,#6b6484,#443e5c 55%,#312c45);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.3)}
-  .cart-shell::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:15px;border-radius:3px;background:repeating-linear-gradient(180deg,#e8c25a 0 3px,#7a5d1c 3px 5px)}
-  .cart-shell::after{content:"";position:absolute;left:30px;right:var(--grip);top:8px;bottom:8px;border-radius:5px;background:#0e0a1e;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
-  .cart-fill{position:absolute;left:30px;right:var(--grip);top:8px;bottom:8px;display:flex;border-radius:5px;overflow:hidden}
+  /* Liste à gauche, fiche à droite (mods, versions, infos) ; sur téléphone, l'une puis l'autre */
+  .md{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px;min-height:0;height:100%}
+  .md>div{min-width:0;min-height:0;display:flex;flex-direction:column}
+  #p-mods{grid-template-rows:auto minmax(0,1fr);gap:14px;padding-top:16px}
+  .fams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .fams button{position:relative;display:flex;align-items:center;justify-content:center;gap:0 8px;flex-wrap:wrap;min-height:44px;padding:4px 6px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2);color:var(--mut);font-weight:700;line-height:1.2}
+  .fams button:hover{color:var(--tx);border-color:var(--line2)}
+  .fams button[aria-selected=true]{color:var(--tx);border-color:var(--gold);background:rgba(240,196,90,.12)}
+  .fams small{white-space:nowrap;font-weight:600;font-size:.78rem;color:var(--mut)}
+  .fams .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px;margin:-3px;padding:3px}
+  .row{flex:none;display:flex;align-items:center;min-height:44px;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.03)}
+  .row:hover{background:rgba(255,255,255,.06)}
+  .row.cur{border-color:rgba(240,196,90,.6);background:linear-gradient(90deg,rgba(242,116,26,.12),rgba(90,168,248,.10))}
+  .row.sub{margin-left:22px}
+  .row .tick{flex:none;display:grid;place-items:center;align-self:stretch;width:44px;cursor:pointer}
+  .row .tick input{width:21px;height:21px;margin:0;accent-color:var(--ages);cursor:inherit}
+  .row .tick i{font-style:normal;color:var(--gold)}
+  .row button{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;gap:4px 10px;padding:4px 12px 4px 2px;border:0;background:none;text-align:left;line-height:1.25;border-radius:10px}
+  .row button b{flex:1;min-width:0;font-weight:600}
+  .row button small{color:var(--gold);font-size:.82rem;font-weight:700;text-align:right}
+  .row time{color:var(--mut);font-size:.82rem;white-space:nowrap}
+  .row .ver{flex:none;width:3.4em;color:var(--gold);font-weight:700}
+  .row.plain button{padding-left:14px}
+  .new-tag{display:inline-block;margin-left:7px;border-radius:999px;padding:0 8px;font-size:.7rem;font-weight:800;vertical-align:1px;background:rgba(240,196,90,.16);color:var(--gold);border:1px solid rgba(240,196,90,.4)}
+  .md-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
+  .md-foot:not(:has(>:not([hidden]))){display:none}
+  .pager{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--mut);font-size:.88rem;font-weight:700}
+  .pager button{display:grid;place-items:center;width:44px;height:38px;border:1px solid var(--line2);border-radius:10px;background:rgba(0,0,0,.2);font-size:1.2rem;line-height:1}
+  .pager button:disabled{opacity:.3;cursor:default}
+  .pager button:hover:not(:disabled){border-color:var(--gold)}
+
+  .view{border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);padding:16px}
+  .view-nav{display:none;align-items:center;justify-content:space-between;gap:8px;margin:-6px -4px 10px}
+  .view-nav span{color:var(--mut);font-size:.88rem;font-weight:700}
+  .view-in{flex:1;min-height:0;container-type:size}
+  .sheet{height:100%;display:flex;gap:18px}
+  .sheet .bezel{flex:none;align-self:center;width:min(48cqw,(100cqh - 38px)*1.11 + 24px,344px)}
+  .sheet .tx{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+  @container (max-aspect-ratio:115/100){
+    .sheet{flex-direction:column;gap:12px}
+    .sheet .bezel{width:min(100cqw,(46cqh - 38px)*1.11 + 24px,344px)}
+  }
+  .sheet h3{margin:0 0 8px;font-size:1.12rem;line-height:1.25}
+  .sheet h3 time{display:block;color:var(--mut);font-size:.85rem;font-weight:600}
+  .switch{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;padding:5px 16px 5px 6px;min-height:40px;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.25);font-weight:700;color:var(--mut)}
+  .switch::before{content:"";width:46px;height:26px;border-radius:99px;background:radial-gradient(circle at 13px 50%,#fff 9px,transparent 9.5px),#5a5278}
+  .switch[aria-checked=true]{color:var(--ok);border-color:rgba(95,211,141,.5)}
+  .switch[aria-checked=true]::before{background:radial-gradient(circle at 33px 50%,#fff 9px,transparent 9.5px),#2f9e62}
+  .switch:hover{border-color:var(--gold)}
+  .choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:0 0 10px}
+  .choices button{min-height:42px;padding:4px 8px;border:1px solid var(--line2);border-radius:10px;background:rgba(0,0,0,.2);font-weight:600;font-size:.93rem;line-height:1.2}
+  .choices button:hover{border-color:var(--gold)}
+  .choices button[aria-checked=true]{border-color:var(--gold);background:rgba(242,116,26,.16)}
+  #pv-note{position:absolute;inset:auto 0 0 0;background:rgba(13,10,26,.9);color:var(--ok);font-weight:700;padding:8px 10px;font-size:.88rem;line-height:1.3}
+  .screen.dim img{filter:grayscale(.6) brightness(.55)}
+  .body{flex:1;min-height:0;overflow:hidden;color:var(--mut);line-height:1.45}
+  .body p,.body ul{margin:0} .body p + p,.body ul + p,.body .desc + .desc{margin-top:.5em}
+  .body ul{margin-top:.2em;padding:0 0 0 1.1em} .body li{margin:.12em 0}
+  .body li::marker{color:var(--gold)}
+  .body b{color:var(--tx)}
+  .body small{display:block;margin-top:.45em;font-size:max(.86em,11px);opacity:.8}
+  .view .pager{align-self:flex-end;padding-top:6px}
+
+  /* Bas : la cartouche couchée qui se remplit, et le bouton */
+  .dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,auto);gap:8px 16px;align-items:center;padding:12px 16px;border:1px solid var(--line2);border-radius:18px;background:rgba(20,15,42,.94)}
+  .cart-head{display:flex;align-items:baseline;gap:4px 12px;margin-bottom:6px;font-size:.92rem;line-height:1.25;white-space:nowrap}
+  .cart-head span{color:var(--mut)} .cart-head .verdict{margin-left:auto;font-weight:800;color:var(--ok)}
+  .cart-track{--grip:16px;position:relative;height:38px;overflow:hidden}
+  .cart-shell{position:absolute;inset:0;border-radius:6px 12px 12px 6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0 2px,rgba(255,255,255,.16) 2px 3px,transparent 3px 5px) right 4px center/9px 62% no-repeat,linear-gradient(180deg,#6b6484,#443e5c 55%,#312c45);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.3)}
+  .cart-shell::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:15px;border-radius:3px;background:repeating-linear-gradient(180deg,#e8c25a 0 3px,#7a5d1c 3px 5px)}
+  .cart-shell::after{content:"";position:absolute;left:26px;right:var(--grip);top:7px;bottom:7px;border-radius:5px;background:#0e0a1e;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+  .cart-fill{position:absolute;left:26px;right:var(--grip);top:7px;bottom:7px;display:flex;border-radius:5px;overflow:hidden}
   .cart-fill i{flex:none;width:0;height:100%;transition:width .45s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.22)}
   .cl-game{background:linear-gradient(90deg,var(--ages),var(--royal) 50%,var(--seasons))} .cl-text{background:var(--gold)} .cl-tight{background:#e071b6}
-  .cart-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:9px;color:var(--mut);font-size:.86rem}
-  .cart-foot span{display:inline-flex;align-items:center;gap:6px} .cart-foot span i{width:11px;height:11px;border-radius:3px}
-  .cart-foot .hint{opacity:.85}
-
-  /* Bouton */
-  button.go{position:relative;width:100%;border:0;border-radius:16px;padding:17px;min-height:58px;cursor:pointer;color:#fff;font:800 1.15rem Cinzel,Georgia,serif;letter-spacing:.06em;
-    background:linear-gradient(110deg,var(--ages),var(--royal) 50%,var(--seasons));box-shadow:0 0 0 2px rgba(240,196,90,.65),0 14px 34px rgba(106,68,200,.45);transition:transform .12s,filter .12s}
-  button.go:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
-  button.go:disabled{opacity:.4;cursor:not-allowed;box-shadow:0 0 0 1px var(--line2)}
-  #status{margin-top:12px;min-height:1.5em;color:var(--mut);text-align:center}
+  .cart-foot{display:flex;gap:6px 16px;margin-top:5px;color:var(--mut);font-size:.82rem;line-height:1.5;white-space:nowrap;overflow:hidden}
+  .cart-foot span{display:inline-flex;align-items:center;gap:6px} .cart-foot span i{width:10px;height:10px;border-radius:3px}
+  button.go{min-height:54px;padding:8px 26px;border:0;border-radius:15px;color:#fff;font:800 1.08rem/1.2 Cinzel,Georgia,serif;letter-spacing:.04em;
+    background:linear-gradient(110deg,var(--ages),var(--royal) 50%,var(--seasons));box-shadow:0 0 0 2px rgba(240,196,90,.65),0 8px 22px rgba(106,68,200,.4);transition:filter .12s}
+  button.go:hover:not(:disabled){filter:brightness(1.1)}
+  button.go:disabled{opacity:.4;cursor:not-allowed}
+  button.go.ask{background:rgba(240,196,90,.12);color:var(--gold);box-shadow:0 0 0 2px rgba(240,196,90,.65)}
+  .dock.nocart{grid-template-columns:1fr}
+  #status{grid-column:1/-1;grid-row:1;color:var(--mut);text-align:center;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
+  #status:empty{display:none}
   #status.err{color:var(--bad)} #status.done{color:var(--ok)}
 
-  /* Historique : une ligne par version, le détail au clic */
-  .versions{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .versions details{border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-  .versions summary{display:flex;align-items:baseline;gap:12px;padding:7px 12px;cursor:pointer;list-style:none;border-radius:10px}
-  .versions summary::-webkit-details-marker{display:none}
-  .versions summary:hover{background:rgba(255,255,255,.05)}
-  .versions .ver{color:var(--tx);min-width:3.6em}
-  .versions details[open] .ver{color:var(--gold)}
-  .versions .t{flex:1;min-width:0;color:var(--tx);font-size:.94rem}
-  .versions time{color:var(--mut);font-size:.85rem;white-space:nowrap}
-  .versions .desc{padding:2px 12px 12px;border-top:1px solid var(--line);margin-top:0;padding-top:10px}
-  .versions .desc > a{display:inline-block;margin-top:8px;font-size:.85em}
-  .older{margin-top:8px} .older > summary{cursor:pointer;color:var(--mut);font-size:.92rem;padding:4px 2px} .older[open] > summary{margin-bottom:6px}
-  .versions .desc{font-size:.94rem;color:var(--mut)}
-  .versions .desc b{color:var(--gold)}
-  /* Textes en paragraphes, puces et crédits (voir fmt) */
-  .desc{line-height:1.5}
-  .desc p{margin:0} .desc p + p,.desc ul + p{margin-top:8px}
-  .desc ul{margin:3px 0 0;padding:0 0 0 1.05em} .desc li{margin:2px 0}
-  .desc li::marker{color:var(--gold)}
-  .desc small{display:block;margin-top:6px;font-size:.84em;opacity:.75}
-  footer{color:var(--mut);font-size:.9rem;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
-  footer a{color:var(--tx)}
-  #lang{position:absolute;top:16px;right:16px;z-index:2;border:1px solid var(--line2);background:rgba(23,18,47,.85);color:var(--tx);border-radius:999px;padding:8px 14px;font:700 14px system-ui;cursor:pointer;min-height:40px}
-  #lang:hover{border-color:var(--gold)}
-
-  @media (max-width:760px){
-    .hero{grid-template-columns:1fr;gap:22px;padding-top:44px;text-align:center}
-    .hero .bezel{max-width:300px;width:100%;margin:0 auto}
-    .lead{margin-left:auto;margin-right:auto}
-    .chips{justify-content:center}
-    .optgrid{grid-template-columns:1fr}
-    .modes{grid-template-columns:1fr}
-    .cart{padding:10px 12px;bottom:6px} .cart-track{height:40px;--grip:14px} .cart-head{flex-wrap:nowrap;margin-bottom:6px;font-size:.88rem} .cart-head b,.cart-head .verdict{font-size:inherit} .cart-head span:not(.verdict),.cart-foot{display:none}
-    .preview{position:static;order:-1;max-width:320px;width:100%;margin:0 auto}
+  /* Tablette debout et téléphone */
+  @media (max-width:980px){
+    .top{flex-wrap:wrap;justify-content:space-between}
+    .tabs{order:3;flex:1 0 100%}
+    .tabs button{flex:1 1 auto;justify-content:center;padding:6px 10px}
+    #p-game{grid-template-columns:1fr;gap:20px}
+    .intro{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left} .intro .bezel{width:230px}
+    .cart-foot{display:none}
   }
-  @media (max-width:560px){.roms{grid-template-columns:1fr} section{padding:18px 16px 20px} section::before{left:16px;right:16px}}
+  @media (max-width:600px){
+    :root{--gap:8px}
+    #app{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+    .top{gap:8px 6px} .brand{font-size:.95rem;gap:6px} #lang{min-height:34px;padding:4px 11px;font-size:13px}
+    .tabs{gap:3px} .tabs button{padding:4px 3px;font-size:.82rem;gap:3px;min-height:40px;border-radius:10px;flex-basis:0} .tabs .num{display:none}
+    .panel,#p-game,#p-mods{padding:14px 12px 12px}
+    .intro{grid-template-columns:1fr;text-align:center} .intro .bezel{display:none} .lead{font-size:.92rem;line-height:1.4}
+    .modes label{padding:10px 12px;align-items:center} .modes label:not(.sel) span{display:none} .modes label.sel{align-items:flex-start}
+    .langs{gap:6px} .langs label{padding:4px 11px;min-height:42px;font-size:.92rem}
+    .fams{gap:4px} .fams button{flex-direction:column;gap:0;font-size:.76rem;padding:3px 1px;flex-wrap:nowrap} .fams small{font-size:.68rem} .fams .dot{position:absolute;top:4px;right:4px;width:6px;height:6px}
+    #p-mods{gap:10px}
+    .roms{gap:8px} .rom{padding:8px 10px;column-gap:9px;font-size:.92rem} .rom .ico{width:22px;height:22px}
+    .dock{grid-template-columns:minmax(0,1fr) auto;padding:9px 10px;gap:6px 12px;border-radius:14px}
+    .cart-head{font-size:.8rem;margin-bottom:4px} .cart-foot,.cart-head span:not(.verdict){display:none}
+    .cart-head b{overflow:hidden;text-overflow:ellipsis} .cart-track{height:26px;--grip:13px} .cart-shell::before,.cart-shell::after,.cart-fill{top:5px;bottom:5px}
+    button.go{min-height:46px;padding:6px 14px;font-size:.92rem;letter-spacing:.01em}
+  }
+  /* Écran d'ordinateur portable : la légende de la cartouche laisse sa place aux textes */
+  @media (max-height:700px){.cart-foot{display:none} .panel{padding:16px} .view{padding:12px 14px}}
+  @media (max-width:430px){.cart-head b{display:none} .cart-head .verdict{margin:0}}
+  @media (max-width:385px){.fams button{font-size:.69rem}}
+  @media (max-width:340px){.brand{font-size:.8rem} .brand .ico{width:15px;height:15px} button.go{padding:6px 10px;font-size:.84rem} .tabs button{font-size:.76rem} .fams{gap:3px} .fams button{font-size:.66rem;padding:3px 0;letter-spacing:-.03em} .soft{white-space:normal;line-height:1.1}}
+  /* Couché ou fenêtre basse */
+  @media (max-height:540px) and (min-width:481px) and (orientation:landscape){
+    :root{--gap:6px}
+    #app{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+    .top{flex-wrap:nowrap;gap:10px} .tabs{order:0;flex:1;gap:3px;min-width:0} .tabs button{flex:0 1 auto;min-height:36px;padding:2px 9px;font-size:.88rem} .tabs .num{display:none}
+    .brand .t{display:none} #lang{min-height:34px;padding:3px 10px;font-size:13px}
+    .panel,#p-game,#p-mods{padding:12px 12px 10px} #p-mods{gap:8px}
+    #p-game{grid-template-columns:1fr;align-items:start} .intro{display:none}
+    .pick{display:grid;grid-template-columns:1.35fr 1fr;gap:16px} .modes{margin:0;gap:6px} .modes label{padding:7px 10px;align-items:center} .modes label:not(.sel) span{display:none} .modes span{font-size:.84rem;line-height:1.3}
+    h2{font-size:1rem;margin-bottom:6px} .langs label{min-height:38px;padding:3px 11px;font-size:.9rem}
+    .fams button{min-height:32px;font-size:.84rem;flex-direction:row;flex-wrap:nowrap}
+    .row{min-height:36px} .row button{min-height:34px;padding-top:2px;padding-bottom:2px;font-size:.92rem} .rows{gap:3px} .md{gap:12px;grid-template-columns:minmax(0,4fr) minmax(0,8fr)} .view{padding:10px 12px 8px}
+    .md-foot{padding-top:5px} .soft,.pager button{min-height:32px;height:32px;padding-top:2px;padding-bottom:2px}
+    .sheet .bezel{padding:7px 7px 16px;width:min(38cqw,(100cqh - 23px)*1.11 + 14px)} .bezel::after{bottom:5px;width:5px;height:5px} .sheet h3{font-size:1rem;margin-bottom:5px} .switch{min-height:34px;margin-bottom:6px;font-size:.88rem;padding:2px 12px 2px 4px} .choices{margin-bottom:6px} .choices button{min-height:36px;font-size:.84rem}
+    #p-roms{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:8px 12px} #p-roms>div:first-child,#kept{grid-column:1/-1;font-size:.86rem} .roms{grid-template-columns:1fr;align-content:center} #drop{min-height:60px;padding:6px}
+    #app{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto} #panels{grid-column:1/-1;grid-row:2;min-height:0}
+    .top .ico{display:none} .dock{display:contents} .cart{display:none} #status{grid-column:1/-1;grid-row:3}
+    button.go{grid-column:2;grid-row:1;min-height:36px;padding:4px 14px;font-size:.88rem;letter-spacing:0;border-radius:10px;box-shadow:0 0 0 1.5px rgba(240,196,90,.65)}
+    .tx-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:5px} .tx-head h3{flex:1 1 140px;margin:0} .row time{display:none} .sheet .switch{margin:0} .sheet .choices{flex:1 0 100%;margin:0} .sheet .body{line-height:1.38} .sheet .tx{font-size:.93rem}
+    #status{font-size:.86rem}
+  }
+  /* Étroit : la liste, puis la fiche du mod touché */
+  @media (max-width:700px) and (orientation:portrait),(max-width:480px),(max-height:300px){
+    .md{grid-template-columns:1fr}
+    .md .view{display:none} .md.open .view{display:flex} .md.open>.list{display:none}
+    .view{padding:0;border:0;background:none}
+    .view-nav{display:flex;margin:0 0 10px} #p-mods:has(.md.open){grid-template-rows:minmax(0,1fr)} #p-mods:has(.md.open) .fams{display:none}
+    .sheet .pager{display:none} .sheet .body{grid-column:1/-1}
+    /* l'image à gauche du titre et du réglage, le texte dessous sur toute la largeur */
+    .sheet:has(.bezel){display:grid;grid-template-columns:min(174px,50%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px 12px} .sheet:has(.bezel) .tx{display:contents}
+    .sheet .bezel{width:100%;padding:7px 7px 16px;border-radius:12px 12px 24px 12px} .sheet .bezel::after{left:12px;bottom:5px;width:5px;height:5px}
+    @media (max-height:300px){.sheet:has(.bezel){grid-template-columns:112px minmax(0,1fr);gap:4px 12px} .sheet .bezel{grid-row:1/3;align-self:start} .sheet .body{grid-column:2} #pv-note{font-size:.7rem;padding:3px 5px} .view-nav{margin-bottom:5px}}
+    @media (min-height:301px) and (max-height:520px){.sheet:has(.bezel){grid-template-columns:132px minmax(0,1fr);gap:7px 10px}}
+    .tx-head{align-self:center} .sheet h3{font-size:1.05rem}
+    .sheet .switch{margin:0;min-height:38px;padding:3px 13px 3px 5px;font-size:.92rem} .sheet .choices{grid-auto-flow:row;margin:0} .sheet .choices button{min-height:36px}
+    @media (max-height:300px){.sheet .choices{grid-auto-flow:column}}
+  }
+  /* Encore trop haut ? Le script retire d'abord l'accessoire (voir squeeze) */
+  .t1 .lead,.t1 .modes label:not(.sel) span{display:none} .t1 .modes label{align-items:center;padding-top:8px;padding-bottom:8px} .t1 .modes{margin-bottom:12px;gap:6px} .t1 .langs{gap:5px} .t1 .langs label{min-height:38px;padding:3px 10px;font-size:.88rem} .t1.panel{gap:12px}
+  .t2 .intro,.t2 .modes span{display:none} .t2#p-game{grid-template-columns:1fr} .t2#p-roms{gap:8px} .t2 #drop{min-height:50px;padding:4px} .t2 #drop .small{display:none}
+  .t3 h2,.t3 #kept span,.t3 #roms-help{display:none} .t3 .modes label{padding:6px 10px} .t3 .langs{gap:4px} .t3 .langs label{padding:2px 8px;min-height:36px}
+  @media (max-height:540px) and (min-width:481px) and (max-width:760px) and (orientation:landscape){.fams small{display:none} .row .tick{width:36px} .view{padding:8px 9px 6px} .sheet{gap:11px} .sheet h3{margin:0;font-size:.95rem} .tx-head{margin-bottom:3px}}
+  @media (max-height:540px) and (min-width:481px) and (max-width:640px) and (orientation:landscape){.tabs button{padding:2px 6px;font-size:.82rem} button.go{padding:4px 9px;font-size:.8rem} .top{gap:6px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<button id="lang" title="Français / English">🇬🇧 EN</button>
-<main>
-  <header class="hero">
-    <div class="bezel"><div class="screen-in"><img class="pix" src="screenshots/1-title.png" width="160" height="144" alt="Zelda Oracle of Ages + Seasons"></div></div>
-    <div>
-      <p class="kicker">Oracle of Ages + Oracle of Seasons</p>
-      <h1 class="serif">Zelda <span class="a">Oracles</span> <span class="s">Combined</span><small data-en="ROM generator">Générateur de ROM</small></h1>
-      <p class="lead" data-en="Both Oracle games in a single ROM, in the language of your choice, built from your own European ROMs on the American version's code. Nothing is uploaded: everything happens in your browser.">Les deux Oracle dans une seule ROM, dans la langue de ton choix, fabriquée à partir de tes propres ROMs européennes sur le code de la version américaine. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
-      <ul class="chips">
-        <li><i class="ico" data-icon="ages"></i>Ages <i class="ico" data-icon="seasons"></i>Seasons</li>
-        <li data-en="5 languages">5 langues</li>
-        <li data-en="In your browser">Dans ton navigateur</li>
-        <li><a href="#versions" data-en="v2.2.2 of Dec 29, 2026: what's new">v2.2.2 du 29 déc. 2026 : nouveautés</a></li>
-        <li><a href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk" data-en="Android app">Appli Android</a></li>
-      </ul>
-    </div>
+<div id="app">
+  <header class="top">
+    <h1 class="brand serif"><i class="ico" data-icon="ages"></i><i class="ico" data-icon="seasons"></i><span class="t">Zelda <span class="a">Oracles</span> <span class="s">Combined</span></span></h1>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" id="t-game" aria-controls="p-game"><i class="num"><span>1</span></i><span data-en="The game">Le jeu</span></button>
+      <button type="button" role="tab" id="t-roms" aria-controls="p-roms"><i class="num"><span>2</span></i><span data-en="My ROMs">Mes ROMs</span></button>
+      <button type="button" role="tab" id="t-mods" aria-controls="p-mods"><i class="num"><span>3</span></i><span>Mods</span></button>
+      <button type="button" role="tab" id="t-versions" aria-controls="p-versions"><span>Versions</span></button>
+      <button type="button" role="tab" id="t-info" aria-controls="p-info"><span data-en="About">Infos</span></button>
+    </nav>
+    <button id="lang" title="Français / English">🇬🇧 EN</button>
   </header>
 
-  <section>
-    <h2 class="serif" data-en="What do you want to make?">Que veux-tu fabriquer ?</h2>
-    <div class="modes" id="modes">
-      <label><input type="radio" name="mode" value="combined">
-        <div><b data-en="One game: Ages + Seasons">Jeu unique : Ages + Seasons</b><span data-en="Both games merged into one ROM: you travel between them through Vasu's shop, with a single inventory, and all the options.">Les deux jeux fusionnés dans une seule ROM : on passe de l'un à l'autre par la boutique de Vasu, avec un seul inventaire, et toutes les options.</span></div></label>
-      <label><input type="radio" name="mode" value="hud">
-        <div><b data-en="Separate games: Ages and/or Seasons">Jeux séparés : Ages et/ou Seasons</b><span data-en="The original games, not merged, one ROM per game, with the options that make sense without merging (status bar at the bottom, Advance shop…).">Les jeux d'origine, non fusionnés, une ROM par jeu, avec les options qui ont du sens sans la fusion (barre d'état en bas, boutique Advance…).</span></div></label>
-      <label><input type="radio" name="mode" value="mbc3">
-        <div><b data-en="2 MB flash cart (MBC3)">Cartouche flash 2 Mo (MBC3)</b><span data-en="Both games on one MBC3 cart (ChisFlash MBCX RTC…). Choose any of the five languages. All options fit, including Tight letters.">Les deux jeux sur une cartouche MBC3 (ChisFlash MBCX RTC…). Choisis l'une des cinq langues. Toutes les options tiennent, même les lettres resserrées.</span></div></label>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="serif"><span class="num"><span>1</span></span><span data-en="Your European ROMs">Tes ROMs européennes</span></h2>
-    <p id="roms-help"></p>
-    <label id="drop">
-      <input id="files" type="file" accept=".gbc,.gb,.bin,.zip,application/zip" multiple>
-      <span class="big" id="drop-big"></span>
-      <span class="small" data-en="or click to choose them">ou clique pour les choisir</span>
-    </label>
-    <div class="roms">
-      <div class="rom" id="rom-ages"><i class="ico" data-icon="ages"></i><b>Oracle of Ages (Europe)</b><span data-en="Missing">Manquante</span></div>
-      <div class="rom" id="rom-seasons"><i class="ico" data-icon="seasons"></i><b>Oracle of Seasons (Europe)</b><span data-en="Missing">Manquante</span></div>
-    </div>
-  </section>
-
-  <div>
-  <section>
-    <h2 class="serif"><span class="num"><span>2</span></span><span data-en="Game language">Langue du jeu</span></h2>
-    <p data-en="Nintendo's official translation, taken from the European ROMs.">La traduction officielle de Nintendo, reprise des ROMs européennes.</p>
-    <p class="note" data-en="Good to know: the game is built on the &lt;b&gt;American version&lt;/b&gt; (the code of the oracles-disasm disassembly), into which the European texts and images are put back. The generated ROM therefore contains a single language, the one chosen here, with no language menu at startup.">Bon à savoir : le jeu est construit sur la <b>version américaine</b> (le code du désassemblage oracles-disasm), dans laquelle on remet les textes et images européens. La ROM générée contient donc une seule langue, celle choisie ici, sans menu de langue au démarrage.</p>
-    <div class="langs" id="langs"></div>
-  </section>
-
-  <section>
-    <h2 class="serif"><span class="num"><span>3</span></span><span data-en="Your way to play">Ton expérience de jeu</span></h2>
-    <p data-en="Little mods to pick from: open a family and tick what you like, the picture shows the result.&lt;br&gt;Bug fixes are always included.">Des petits mods à la carte : ouvre une famille et coche ce qui te plaît, l'image montre le résultat.<br>Les corrections de bugs sont toujours incluses.</p>
-    <div class="optgrid">
-      <div>
-        <div id="options"></div>
-        <div class="opt-tools">
-          <button type="button" id="opt-all"></button>
-          <button type="button" id="opt-reset" data-en="Recommended settings">Réglages conseillés</button>
+  <main id="panels">
+    <section class="panel" id="p-game" role="tabpanel" aria-labelledby="t-game">
+      <div class="intro">
+        <div class="bezel"><div class="screen"><img class="pix" src="screenshots/1-title.png" width="160" height="144" alt="Zelda Oracle of Ages + Seasons"></div></div>
+        <p class="lead" data-en="Oracle of Ages and Oracle of Seasons in a single ROM, made here from your own games. Nothing is uploaded: everything happens in your browser.">Oracle of Ages et Oracle of Seasons dans une seule ROM, fabriquée ici à partir de tes propres jeux. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
+      </div>
+      <div class="pick">
+        <div>
+          <h2 class="serif" data-en="What do you want to make?">Que veux-tu fabriquer ?</h2>
+          <div class="modes" id="modes">
+            <label><input type="radio" name="mode" value="combined">
+              <div><b data-en="One game: Ages + Seasons">Jeu unique : Ages + Seasons</b><span data-en="The two games merged: you travel between them through Vasu's shop, with a single inventory and all the mods.">Les deux jeux fusionnés : on passe de l'un à l'autre par la boutique de Vasu, avec un seul inventaire et tous les mods.</span></div></label>
+            <label><input type="radio" name="mode" value="hud">
+              <div><b data-en="Separate games: Ages and/or Seasons">Jeux séparés : Ages et/ou Seasons</b><span data-en="The original games, one ROM per game, with the mods that make sense without merging.">Les jeux d'origine, une ROM par jeu, avec les mods qui ont du sens sans la fusion.</span></div></label>
+            <label><input type="radio" name="mode" value="mbc3">
+              <div><b data-en="2 MB flash cart (MBC3)">Cartouche flash 2 Mo (MBC3)</b><span data-en="The merged game for an MBC3 cart (ChisFlash MBCX RTC…), with all the mods.">Le jeu unique pour une cartouche MBC3 (ChisFlash MBCX RTC…), avec tous les mods.</span></div></label>
+          </div>
+        </div>
+        <div>
+          <h2 class="serif" data-en="Game language">Langue du jeu</h2>
+          <div class="langs" id="langs"></div>
         </div>
       </div>
-      <aside class="preview" aria-live="polite">
-        <div class="bezel"><div class="screen-in screen" id="pv-screen"><img class="pix" id="pv-img" alt=""><div id="pv-note"></div></div></div>
-        <div class="pv-cap"><b id="pv-title"></b><span class="badge" id="pv-state"></span></div>
-      </aside>
+    </section>
+
+    <section class="panel" id="p-roms" role="tabpanel" aria-labelledby="t-roms">
+      <div><h2 class="serif" data-en="Your European ROMs">Tes ROMs européennes</h2><p id="roms-help"></p></div>
+      <label id="drop">
+        <input id="files" type="file" accept=".gbc,.gb,.bin,.zip,application/zip" multiple>
+        <span class="big" id="drop-big"></span>
+        <span class="small" data-en="or click to choose them">ou clique pour les choisir</span>
+      </label>
+      <div class="roms">
+        <div class="rom" id="rom-ages"><i class="ico" data-icon="ages"></i><b>Oracle of Ages</b><span data-en="Missing">Manquante</span></div>
+        <div class="rom" id="rom-seasons"><i class="ico" data-icon="seasons"></i><b>Oracle of Seasons</b><span data-en="Missing">Manquante</span></div>
+      </div>
+      <p id="kept" hidden><span data-en="💾 Your games stay in this browser. Next version: just click “Generate the ROM”.">💾 Tes jeux restent dans ce navigateur. Prochaine version : clique juste sur « Générer la ROM ».</span>
+        <button type="button" class="soft" id="forget" data-en="Forget them">Les oublier</button></p>
+    </section>
+
+    <section class="panel" id="p-mods" role="tabpanel" aria-labelledby="t-mods">
+      <div class="fams" id="fams" role="tablist"></div>
+      <div class="md" id="md-mods" data-tools="1"></div>
+    </section>
+
+    <section class="panel" id="p-versions" role="tabpanel" aria-labelledby="t-versions"><div class="md" id="md-versions"></div></section>
+    <section class="panel" id="p-info" role="tabpanel" aria-labelledby="t-info"><div class="md" id="md-info"></div></section>
+  </main>
+
+  <footer class="dock" id="dock">
+    <div class="cart" id="cart" hidden>
+      <div class="cart-head"><b id="cart-name"></b><span id="cart-need"></span><span class="verdict" id="cart-verdict"></span></div>
+      <div class="cart-track" aria-hidden="true"><div class="cart-shell"></div><div class="cart-fill"><i class="cl-game"></i><i class="cl-text"></i><i class="cl-tight"></i></div></div>
+      <div class="cart-foot" id="cart-foot"></div>
     </div>
-  </section>
-
-  <div class="cart" id="cart" role="status" hidden>
-    <div class="cart-head"><b id="cart-name"></b><span id="cart-need"></span><span class="verdict" id="cart-verdict"></span></div>
-    <div class="cart-track" aria-hidden="true"><div class="cart-shell"></div><div class="cart-fill"><i class="cl-game"></i><i class="cl-text"></i><i class="cl-tight"></i></div></div>
-    <div class="cart-foot" id="cart-foot"></div>
-  </div>
-  </div>
-
-  <button class="go" id="go" disabled data-en="Generate the ROM">Générer la ROM</button>
-  <div id="status"></div>
-
-  <section id="versions">
-    <h2 class="serif" data-en="Version history">Historique des versions</h2>
-    <p data-en="Is a line more recent than your ROM? Make it again here with the same options.&lt;br&gt;Your saves keep working: keep the .sav or .srm file next to the new ROM, with the same name.">Une ligne est plus récente que ta ROM ? Refais-la ici avec les mêmes options.<br>Tes sauvegardes restent valables : garde le fichier .sav ou .srm à côté de la nouvelle ROM, avec le même nom.</p>
-    <ol class="versions">
-      <li><details><summary><b class="ver">v2.2.2</b><span class="t" data-en="Freeze during a text: fixed">Gel pendant un texte : corrigé</span><time datetime="2026-12-29" data-en="Dec 29, 2026">29 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&quot;Tight letters&quot; option: the game could freeze during a text, mostly with the status bar at the bottom&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Using tight letters? Make your ROM again.&lt;/b&gt; Your in-game save keeps working. Start from it, not from an emulator save state.&lt;/p&gt;&lt;p&gt;Otherwise nothing changes for you.&lt;/p&gt;&lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2.2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub ↗&lt;/a&gt;"><p><b>Corrigé</b></p><ul><li>Option « Lettres resserrées » : le jeu pouvait se figer pendant un texte, surtout avec la barre d'état en bas</li></ul><p><b>Tu utilises les lettres resserrées ? Refais ta ROM.</b> Ta sauvegarde du jeu reste valable. Repars d'elle, pas d'une sauvegarde instantanée de l'émulateur.</p><p>Sinon, rien ne change pour toi.</p><a href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2.2" target="_blank" rel="noopener">GitHub ↗</a></div></details></li>
-      <li><details><summary><b class="ver">Page</b><span class="t" data-en="2 MB version: all 5 languages">Version 2 Mo : les 5 langues</span><time datetime="2026-12-29" data-en="Dec 29, 2026">29 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;2 MB flash cart (MBC3)&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;All 5 languages, no longer just English&lt;/li&gt;&lt;li&gt;Tight letters fit too&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Your saves keep working. Nothing changes for the single game and the separate games.&lt;/p&gt;&lt;small&gt;Work by 999sian&lt;/small&gt;"><p><b>Cartouche flash 2 Mo (MBC3)</b></p><ul><li>Les 5 langues, et plus seulement l'anglais</li><li>Les lettres resserrées y tiennent aussi</li></ul><p>Tes sauvegardes restent valables. Rien ne change pour le jeu unique et les jeux séparés.</p><small>Travail de 999sian</small></div></details></li>
-      <li><details><summary><b class="ver">v2.2.1</b><span class="t" data-en="Swimming: fixed">La nage : corrigée</span><time datetime="2026-12-28" data-en="Dec 28, 2026">28 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&quot;Swim without mashing&quot; option: tapping the direction no longer slows Link down, and holding it still works&lt;/li&gt;&lt;li&gt;Separate games: with the status bar at the bottom, the inventory of Ages no longer gets scrambled&lt;/li&gt;&lt;li&gt;2 MB version: the &quot;HÉROS&quot; button, left in French, now says &quot;HERO&quot;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;None of this concerns you? No need to make your ROM again.&lt;/p&gt;"><p><b>Corrigé</b></p><ul><li>Option « Nager sans marteler les touches » : tapoter la direction ne freine plus Link, et la garder appuyée marche toujours</li><li>Jeux séparés : avec la barre d'état en bas, l'inventaire d'Ages ne se brouille plus</li><li>Version 2 Mo : le bouton « HÉROS », resté en français, dit maintenant « HERO »</li></ul><p>Rien de tout ça ne te concerne ? Inutile de refaire ta ROM.</p></div></details></li>
-      <li><details><summary><b class="ver">v2.2</b><span class="t" data-en="13 new options, sorted into families">13 nouvelles options, rangées par familles</span><time datetime="2026-12-27" data-en="Dec 27, 2026">27 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;More to play&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Boss cave: the 8 bosses in a row, once the adventure is finished&lt;/li&gt;&lt;li&gt;Three rings at once&lt;/li&gt;&lt;li&gt;Transformed by a ring: you have the creature&#x27;s attack&lt;/li&gt;&lt;li&gt;Bombchus dropped by enemies, seed tree in Goron Mountain&lt;/li&gt;&lt;li&gt;Both games finished: a &quot;Hero&quot; button for a new game&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Comfort&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Less grinding: rings, Maple, Gasha nuts, Goron dance&lt;/li&gt;&lt;li&gt;Gale Seed in a dungeon: back to the entrance&lt;/li&gt;&lt;li&gt;Swim without mashing, shorter scenes, low-heart beep off&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Going for 100%&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Nothing is lost for good: everything can be found in a single playthrough&lt;/li&gt;&lt;li&gt;Soft soil on the map&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Display&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Tight letters: dialogues take fewer lines&lt;/li&gt;&lt;li&gt;New game and files: icons show the order of the two games&lt;/li&gt;&lt;li&gt;Game Link removed: it was useless here&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages: the animal could stay silent in the Fairies&#x27; Woods, and Symmetry&#x27;s bridge was never built&lt;/li&gt;&lt;li&gt;Seasons: the icon of the harp and of the Magnetic Gloves turned black after a text&lt;/li&gt;&lt;li&gt;German: the shop&#x27;s Gasha Seed text ran into another one&lt;/li&gt;&lt;/ul&gt;"><p><b>Du jeu en plus</b></p><ul><li>Grotte des boss : les 8 boss à la suite, une fois l'aventure finie</li><li>Trois anneaux à la fois</li><li>Transformé par un anneau : tu as l'attaque de la créature</li><li>Missiles laissés par les ennemis, arbre à graines au mont Goron</li><li>Les deux jeux finis : bouton « Héros » pour une nouvelle partie</li></ul><p><b>Confort</b></p><ul><li>Moins de répétition : anneaux, Maple, noix Gasha, danse des Gorons</li><li>Graine Vent dans un donjon : retour à l'entrée</li><li>Nager sans marteler, scènes plus courtes, bip des cœurs coupé</li></ul><p><b>Finir à 100 %</b></p><ul><li>Rien n'est perdu pour toujours : tout peut se trouver en une seule partie</li><li>Terre meuble sur la carte</li></ul><p><b>Affichage</b></p><ul><li>Lettres resserrées : les dialogues tiennent sur moins de lignes</li><li>Nouvelle partie et fichiers : des icônes montrent l'ordre des deux jeux</li><li>Game Link retiré : il ne servait à rien ici</li></ul><p><b>Corrigé</b></p><ul><li>Ages : l'animal pouvait rester muet dans la forêt des fées, et le pont de Symétrie ne se construisait jamais</li><li>Seasons : l'icône de la harpe et des gants magnétiques devenait noire après un texte</li><li>Allemand : le texte de la Graine Gasha se mélangeait avec un autre à la boutique</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v2.1</b><span class="t" data-en="Door to the other game: two settings">Porte vers l'autre jeu : deux réglages</span><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Door to the other game: two settings&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Where: at Vasu&#x27;s, at Farore&#x27;s or both&lt;/li&gt;&lt;li&gt;When: from the start, or after the first adventure&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The former “Original” choice is converted automatically.&lt;/p&gt;&lt;small&gt;pixelarchivist&#x27;s idea&lt;/small&gt;"><p><b>Porte vers l'autre jeu : deux réglages</b></p><ul><li>Où : chez Vasu, chez Farore ou les deux</li><li>Quand : dès le début, ou après la première aventure</li></ul><p>L'ancien choix « Original » est converti tout seul.</p><small>Idée de pixelarchivist</small></div></details></li>
-      <li><details><summary><b class="ver">v2.0.1</b><span class="t" data-en="Inventory freeze in Ages: fixed">Inventaire figé dans Ages : corrigé</span><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages: inventory frozen after the Tokays&#x27; theft, if the slingshot was set on a stolen seed (affected saves are repaired)&lt;/li&gt;&lt;li&gt;If the cartridge&#x27;s memory gets switched off by accident, the game switches it back on instead of crashing&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Ages : inventaire figé après le vol des Tokays, si le lance-pierres était réglé sur une graine volée (les sauvegardes touchées sont réparées)</li><li>Si la mémoire de la cartouche se coupe par accident, le jeu la rallume au lieu de planter</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v2.0</b><span class="t" data-en="Lost items and dead ends fixed">Objets perdus et blocages corrigés</span><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Choice of the door to the other game&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Original, at Vasu&#x27;s, at Farore&#x27;s or both&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Lost items: fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The ending of Seasons and the boomerang game could erase or double items&lt;/li&gt;&lt;li&gt;Erased items come back when the save is loaded&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Dead ends fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Companion called too early in Ages with the flute from Seasons&lt;/li&gt;&lt;li&gt;Tingle without Ricky&lt;/li&gt;&lt;li&gt;Moosh and the ghosts&lt;/li&gt;&lt;li&gt;Gale Seed used before visiting any seed tree&lt;/li&gt;&lt;li&gt;Rafton&#x27;s raft before the Tune of Echoes&lt;/li&gt;&lt;li&gt;Jabu-Jabu&#x27;s water level&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Shared items&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Bomb bag: 99 at most&lt;/li&gt;&lt;li&gt;A shield lost in one game can be bought again in the other&lt;/li&gt;&lt;/ul&gt;"><p><b>Porte vers l'autre jeu au choix</b></p><ul><li>Original, chez Vasu, chez Farore ou les deux</li></ul><p><b>Objets perdus : corrigé</b></p><ul><li>La fin de Seasons et le jeu du boomerang pouvaient effacer ou doubler des objets</li><li>Les objets effacés reviennent au chargement</li></ul><p><b>Blocages corrigés</b></p><ul><li>Compagnon appelé trop tôt dans Ages avec la flûte de Seasons</li><li>Tingle sans Ricky</li><li>Moosh et les fantômes</li><li>Graine Vent utilisée avant d'avoir vu un arbre à graines</li><li>Radeau de Rafton avant l'Air de l'Écho</li><li>Niveau d'eau de Jabu-Jabu</li></ul><p><b>Objets communs</b></p><ul><li>Sac de bombes : 99 au maximum</li><li>Un bouclier perdu dans un jeu se rachète dans l'autre</li></ul></div></details></li>
-    </ol>
-    <details class="older"><summary data-en="Older versions">Versions plus anciennes</summary>
-    <ol class="versions">
-      <li><details><summary><b class="ver">v1.9</b><span class="t" data-en="New title screen, door at Farore&#x27;s">Nouvel écran titre, porte chez Farore</span><time datetime="2026-12-26" data-en="Dec 26, 2026">26 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Title screen, floor tiles and icons drawn by pixelarchivist&lt;/li&gt;&lt;li&gt;Option: door to the other game at Farore&#x27;s&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Façade frozen in Seasons dungeon 2&lt;/li&gt;&lt;li&gt;Long note stuck in the file menus&lt;/li&gt;&lt;li&gt;Wrong colors beyond 20 hearts&lt;/li&gt;&lt;li&gt;Broken graphics when equipping an item with the bar at the bottom&lt;/li&gt;&lt;li&gt;Secret entry screen: B closes it when there is nothing to erase&lt;/li&gt;&lt;li&gt;EverDrive GB X7: no more freeze after a save state&lt;/li&gt;&lt;/ul&gt;"><p><b>Nouveau</b></p><ul><li>Écran titre, dalles et icônes dessinés par pixelarchivist</li><li>Option : porte vers l'autre jeu chez Farore</li></ul><p><b>Corrigé</b></p><ul><li>Façade figé dans le donjon 2 de Seasons</li><li>Note qui traînait dans les menus de sauvegarde</li><li>Couleurs abîmées au-delà de 20 cœurs</li><li>Graphismes abîmés en équipant un objet avec la barre en bas</li><li>Écran des codes : B ferme quand il n'y a rien à effacer</li><li>EverDrive GB X7 : plus de gel après une sauvegarde instantanée</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.8</b><span class="t" data-en="Freeze at Farore&#x27;s: fixed">Gel chez Farore : corrigé</span><time datetime="2026-12-22" data-en="Dec 22, 2026">22 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Farore: the game froze as soon as she received a return secret&lt;/li&gt;&lt;li&gt;Seed satchel: beyond level 3, Tingle froze the game (affected saves are repaired)&lt;/li&gt;&lt;li&gt;Beyond 16 hearts, the low health beep rang at full health&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Farore : le jeu se figeait dès qu'elle recevait un code de retour</li><li>Sacoche à graines : au-delà du niveau 3, Tingle figeait le jeu (les sauvegardes touchées sont réparées)</li><li>Au-delà de 16 cœurs, le bip de vie faible sonnait à pleine vie</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.7</b><span class="t" data-en="Pyramid Jewel: fixed">Joyau Pyramide : corrigé</span><time datetime="2026-12-18" data-en="Dec 18, 2026">18 déc. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Seasons linked game: Vire puts down the Pyramid Jewel (stuck saves find it back on the ledge)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Default options&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The map no longer gives anything away&lt;/li&gt;&lt;li&gt;Advance shop open&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Seasons en partie liée : Vire pose bien le Joyau Pyramide (les parties bloquées le retrouvent sur la corniche)</li></ul><p><b>Options cochées d'office</b></p><ul><li>La carte ne dévoile plus rien</li><li>Boutique Advance ouverte</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.6</b><span class="t" data-en="Seasons finished before Ages: fixed">Seasons fini avant Ages : corrigé</span><time datetime="2026-11-16" data-en="Nov 16, 2026">16 nov. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Seasons finished before Ages: its items blocked the Ages story (past portal, companion, tree guard)&lt;/li&gt;&lt;li&gt;Ages shop prices hidden by the status bar&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Credits on the title screen&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Seasons fini avant Ages : ses objets bloquaient l'histoire d'Ages (portail du passé, compagnon, garde de l'arbre)</li><li>Prix des boutiques d'Ages cachés par la barre</li></ul><p><b>Nouveau</b></p><ul><li>Crédits sur l'écran titre</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.5</b><span class="t" data-en="Rupees and kid&#x27;s name between the games">Rubis et nom du gamin entre les jeux</span><time datetime="2026-10-23" data-en="Oct 23, 2026">23 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The kid&#x27;s name and character follow from one game to the other&lt;/li&gt;&lt;li&gt;Rupees and counters half copied (199 rupees became 99)&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Le nom et le caractère du gamin suivent d'un jeu à l'autre</li><li>Rubis et compteurs copiés à moitié (199 rubis devenaient 99)</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.4</b><span class="t" data-en="Ages seed trees: fixed">Arbres à graines d'Ages : corrigé</span><time datetime="2026-10-22" data-en="Oct 22, 2026">22 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages seed trees drawn with status bar digits&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Arbres à graines d'Ages dessinés avec les chiffres de la barre</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.3</b><span class="t" data-en="100% counter, separate games">Compteur 100 %, jeux séparés</span><time datetime="2026-10-22" data-en="Oct 22, 2026">22 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Heart pieces on the map&lt;/li&gt;&lt;li&gt;100% counter in the Start menu&lt;/li&gt;&lt;li&gt;All rings carry over between the games&lt;/li&gt;&lt;li&gt;“Separate games” mode&lt;/li&gt;&lt;/ul&gt;"><p><b>Nouveau</b></p><ul><li>Quarts de cœur sur la carte</li><li>Compteur 100 % dans le menu Start</li><li>Toutes les bagues passent d'un jeu à l'autre</li><li>Mode « jeux séparés »</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.2</b><span class="t" data-en="Ages dungeon map: fixed">Carte de donjon d'Ages : corrigé</span><time datetime="2026-10-21" data-en="Oct 21, 2026">21 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The Ages dungeon map changed the first inventory item&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>La carte de donjon d'Ages changeait le premier objet de l'inventaire</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.1</b><span class="t" data-en="Level 0 items: fixed">Objets de niveau 0 : corrigé</span><time datetime="2026-10-21" data-en="Oct 21, 2026">21 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;A level 0 item was shown as another one (feather as a slingshot)&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Un objet de niveau 0 s'affichait comme un autre (plume en lance-pierres)</li></ul></div></details></li>
-      <li><details><summary><b class="ver">v1.0</b><span class="t" data-en="First release">Première version</span><time datetime="2026-10-16" data-en="Oct 16, 2026">16 oct. 2026</time></summary><div class="desc" data-en="&lt;p&gt;First release.&lt;/p&gt;"><p>Première version.</p></div></details></li>
-    </ol></details>
-  </section>
-
-  <footer>
-    <p data-en="Based on the &lt;i&gt;crossworld&lt;/i&gt; hack of &lt;a href=&quot;https://github.com/Stewmath/oracles-disasm&quot;&gt;oracles-disasm&lt;/a&gt;. No ROM is distributed. Sources and details: &lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR&quot;&gt;ZeldaOracleCombinedFR&lt;/a&gt;.">D'après le hack <i>crossworld</i> d'<a href="https://github.com/Stewmath/oracles-disasm">oracles-disasm</a>. Aucune ROM n'est distribuée. Sources et détails : <a href="https://github.com/soaresden/ZeldaOracleCombinedFR">ZeldaOracleCombinedFR</a>.</p>
+    <button type="button" class="go" id="go" disabled data-en="Generate the ROM">Générer la ROM</button>
+    <div id="status" role="status"></div>
   </footer>
-</main>
+</div>
+
+<!-- Onglet Versions : la plus récente en premier -->
+<ol id="src-versions" hidden>
+  <li data-ver="v2.3" data-date="2026-12-29"><b data-en="Gasha Seeds and rings, without the walk">Graines Gasha et anneaux, sans se déplacer</b><div data-en="&lt;p&gt;&lt;b&gt;New mods&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gasha Seeds from afar: plant and harvest from the inventory&lt;/li&gt;&lt;li&gt;Rings appraised on the spot: the game offers it as soon as you find one&lt;/li&gt;&lt;li&gt;Letters and numbers around the map, to find your way&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;This page&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Your two games stay in your browser: no need to give them again for each version&lt;/li&gt;&lt;li&gt;Tabs, and nothing left to scroll&lt;/li&gt;&lt;li&gt;Animated pictures for the mods that move&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Only if you like these mods.&lt;/b&gt; Nothing was fixed: your v2.2.2 ROM is still fine. Your saves keep working.&lt;/p&gt;"><p><b>Nouveaux mods</b></p><ul><li>Graines Gasha à distance : planter et récolter depuis l'inventaire</li><li>Anneaux évalués sur place : le jeu te le propose dès que tu en trouves un</li><li>Lettres et numéros autour de la carte, pour te repérer</li></ul><p><b>Cette page</b></p><ul><li>Tes deux jeux restent dans ton navigateur : plus besoin de les redonner à chaque version</li><li>Des onglets, et plus rien à faire défiler</li><li>Des images animées pour les mods qui bougent</li></ul><p><b>Seulement si ces mods te tentent.</b> Rien n'est corrigé : ta ROM v2.2.2 reste bonne. Tes sauvegardes restent valables.</p></div></li>
+  <li data-ver="v2.2.2" data-date="2026-12-29"><b data-en="Freeze during a text: fixed">Gel pendant un texte : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&quot;Tight letters&quot; option: the game could freeze during a text, mostly with the status bar at the bottom&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Using tight letters? Make your ROM again.&lt;/b&gt; Your in-game save keeps working. Start from it, not from an emulator save state.&lt;/p&gt;&lt;p&gt;Otherwise nothing changes for you.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2.2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub ↗&lt;/a&gt;&lt;/p&gt;"><p><b>Corrigé</b></p><ul><li>Option « Lettres resserrées » : le jeu pouvait se figer pendant un texte, surtout avec la barre d'état en bas</li></ul><p><b>Tu utilises les lettres resserrées ? Refais ta ROM.</b> Ta sauvegarde du jeu reste valable. Repars d'elle, pas d'une sauvegarde instantanée de l'émulateur.</p><p>Sinon, rien ne change pour toi.</p><p><a href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/tag/v2.2.2" target="_blank" rel="noopener">GitHub ↗</a></p></div></li>
+  <li data-ver="Page" data-date="2026-12-29"><b data-en="2 MB version: all 5 languages">Version 2 Mo : les 5 langues</b><div data-en="&lt;p&gt;&lt;b&gt;2 MB flash cart (MBC3)&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;All 5 languages, no longer just English&lt;/li&gt;&lt;li&gt;Tight letters fit too&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Your saves keep working. Nothing changes for the single game and the separate games.&lt;/p&gt;&lt;small&gt;Work by 999sian&lt;/small&gt;"><p><b>Cartouche flash 2 Mo (MBC3)</b></p><ul><li>Les 5 langues, et plus seulement l'anglais</li><li>Les lettres resserrées y tiennent aussi</li></ul><p>Tes sauvegardes restent valables. Rien ne change pour le jeu unique et les jeux séparés.</p><small>Travail de 999sian</small></div></li>
+  <li data-ver="v2.2.1" data-date="2026-12-28"><b data-en="Swimming: fixed">La nage : corrigée</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&quot;Swim without mashing&quot; option: tapping the direction no longer slows Link down, and holding it still works&lt;/li&gt;&lt;li&gt;Separate games: with the status bar at the bottom, the inventory of Ages no longer gets scrambled&lt;/li&gt;&lt;li&gt;2 MB version: the &quot;HÉROS&quot; button, left in French, now says &quot;HERO&quot;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;None of this concerns you? No need to make your ROM again.&lt;/p&gt;"><p><b>Corrigé</b></p><ul><li>Option « Nager sans marteler les touches » : tapoter la direction ne freine plus Link, et la garder appuyée marche toujours</li><li>Jeux séparés : avec la barre d'état en bas, l'inventaire d'Ages ne se brouille plus</li><li>Version 2 Mo : le bouton « HÉROS », resté en français, dit maintenant « HERO »</li></ul><p>Rien de tout ça ne te concerne ? Inutile de refaire ta ROM.</p></div></li>
+  <li data-ver="v2.2" data-date="2026-12-27"><b data-en="13 new options, sorted into families">13 nouvelles options, rangées par familles</b><div data-en="&lt;p&gt;&lt;b&gt;More to play&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Boss cave: the 8 bosses in a row, once the adventure is finished&lt;/li&gt;&lt;li&gt;Three rings at once&lt;/li&gt;&lt;li&gt;Transformed by a ring: you have the creature&#x27;s attack&lt;/li&gt;&lt;li&gt;Bombchus dropped by enemies, seed tree in Goron Mountain&lt;/li&gt;&lt;li&gt;Both games finished: a &quot;Hero&quot; button for a new game&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Comfort&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Less grinding: rings, Maple, Gasha nuts, Goron dance&lt;/li&gt;&lt;li&gt;Gale Seed in a dungeon: back to the entrance&lt;/li&gt;&lt;li&gt;Swim without mashing, shorter scenes, low-heart beep off&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Going for 100%&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Nothing is lost for good: everything can be found in a single playthrough&lt;/li&gt;&lt;li&gt;Soft soil on the map&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Display&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Tight letters: dialogues take fewer lines&lt;/li&gt;&lt;li&gt;New game and files: icons show the order of the two games&lt;/li&gt;&lt;li&gt;Game Link removed: it was useless here&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages: the animal could stay silent in the Fairies&#x27; Woods, and Symmetry&#x27;s bridge was never built&lt;/li&gt;&lt;li&gt;Seasons: the icon of the harp and of the Magnetic Gloves turned black after a text&lt;/li&gt;&lt;li&gt;German: the shop&#x27;s Gasha Seed text ran into another one&lt;/li&gt;&lt;/ul&gt;"><p><b>Du jeu en plus</b></p><ul><li>Grotte des boss : les 8 boss à la suite, une fois l'aventure finie</li><li>Trois anneaux à la fois</li><li>Transformé par un anneau : tu as l'attaque de la créature</li><li>Missiles laissés par les ennemis, arbre à graines au mont Goron</li><li>Les deux jeux finis : bouton « Héros » pour une nouvelle partie</li></ul><p><b>Confort</b></p><ul><li>Moins de répétition : anneaux, Maple, noix Gasha, danse des Gorons</li><li>Graine Vent dans un donjon : retour à l'entrée</li><li>Nager sans marteler, scènes plus courtes, bip des cœurs coupé</li></ul><p><b>Finir à 100 %</b></p><ul><li>Rien n'est perdu pour toujours : tout peut se trouver en une seule partie</li><li>Terre meuble sur la carte</li></ul><p><b>Affichage</b></p><ul><li>Lettres resserrées : les dialogues tiennent sur moins de lignes</li><li>Nouvelle partie et fichiers : des icônes montrent l'ordre des deux jeux</li><li>Game Link retiré : il ne servait à rien ici</li></ul><p><b>Corrigé</b></p><ul><li>Ages : l'animal pouvait rester muet dans la forêt des fées, et le pont de Symétrie ne se construisait jamais</li><li>Seasons : l'icône de la harpe et des gants magnétiques devenait noire après un texte</li><li>Allemand : le texte de la Graine Gasha se mélangeait avec un autre à la boutique</li></ul></div></li>
+  <li data-ver="v2.1" data-date="2026-12-26"><b data-en="Door to the other game: two settings">Porte vers l'autre jeu : deux réglages</b><div data-en="&lt;p&gt;&lt;b&gt;Door to the other game: two settings&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Where: at Vasu&#x27;s, at Farore&#x27;s or both&lt;/li&gt;&lt;li&gt;When: from the start, or after the first adventure&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The former “Original” choice is converted automatically.&lt;/p&gt;&lt;small&gt;pixelarchivist&#x27;s idea&lt;/small&gt;"><p><b>Porte vers l'autre jeu : deux réglages</b></p><ul><li>Où : chez Vasu, chez Farore ou les deux</li><li>Quand : dès le début, ou après la première aventure</li></ul><p>L'ancien choix « Original » est converti tout seul.</p><small>Idée de pixelarchivist</small></div></li>
+  <li data-ver="v2.0.1" data-date="2026-12-26"><b data-en="Inventory freeze in Ages: fixed">Inventaire figé dans Ages : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages: inventory frozen after the Tokays&#x27; theft, if the slingshot was set on a stolen seed (affected saves are repaired)&lt;/li&gt;&lt;li&gt;If the cartridge&#x27;s memory gets switched off by accident, the game switches it back on instead of crashing&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Ages : inventaire figé après le vol des Tokays, si le lance-pierres était réglé sur une graine volée (les sauvegardes touchées sont réparées)</li><li>Si la mémoire de la cartouche se coupe par accident, le jeu la rallume au lieu de planter</li></ul></div></li>
+  <li data-ver="v2.0" data-date="2026-12-26"><b data-en="Lost items and dead ends fixed">Objets perdus et blocages corrigés</b><div data-en="&lt;p&gt;&lt;b&gt;Choice of the door to the other game&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Original, at Vasu&#x27;s, at Farore&#x27;s or both&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Lost items: fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The ending of Seasons and the boomerang game could erase or double items&lt;/li&gt;&lt;li&gt;Erased items come back when the save is loaded&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Dead ends fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Companion called too early in Ages with the flute from Seasons&lt;/li&gt;&lt;li&gt;Tingle without Ricky&lt;/li&gt;&lt;li&gt;Moosh and the ghosts&lt;/li&gt;&lt;li&gt;Gale Seed used before visiting any seed tree&lt;/li&gt;&lt;li&gt;Rafton&#x27;s raft before the Tune of Echoes&lt;/li&gt;&lt;li&gt;Jabu-Jabu&#x27;s water level&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Shared items&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Bomb bag: 99 at most&lt;/li&gt;&lt;li&gt;A shield lost in one game can be bought again in the other&lt;/li&gt;&lt;/ul&gt;"><p><b>Porte vers l'autre jeu au choix</b></p><ul><li>Original, chez Vasu, chez Farore ou les deux</li></ul><p><b>Objets perdus : corrigé</b></p><ul><li>La fin de Seasons et le jeu du boomerang pouvaient effacer ou doubler des objets</li><li>Les objets effacés reviennent au chargement</li></ul><p><b>Blocages corrigés</b></p><ul><li>Compagnon appelé trop tôt dans Ages avec la flûte de Seasons</li><li>Tingle sans Ricky</li><li>Moosh et les fantômes</li><li>Graine Vent utilisée avant d'avoir vu un arbre à graines</li><li>Radeau de Rafton avant l'Air de l'Écho</li><li>Niveau d'eau de Jabu-Jabu</li></ul><p><b>Objets communs</b></p><ul><li>Sac de bombes : 99 au maximum</li><li>Un bouclier perdu dans un jeu se rachète dans l'autre</li></ul></div></li>
+  <li data-ver="v1.9" data-date="2026-12-26"><b data-en="New title screen, door at Farore&#x27;s">Nouvel écran titre, porte chez Farore</b><div data-en="&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Title screen, floor tiles and icons drawn by pixelarchivist&lt;/li&gt;&lt;li&gt;Option: door to the other game at Farore&#x27;s&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Façade frozen in Seasons dungeon 2&lt;/li&gt;&lt;li&gt;Long note stuck in the file menus&lt;/li&gt;&lt;li&gt;Wrong colors beyond 20 hearts&lt;/li&gt;&lt;li&gt;Broken graphics when equipping an item with the bar at the bottom&lt;/li&gt;&lt;li&gt;Secret entry screen: B closes it when there is nothing to erase&lt;/li&gt;&lt;li&gt;EverDrive GB X7: no more freeze after a save state&lt;/li&gt;&lt;/ul&gt;"><p><b>Nouveau</b></p><ul><li>Écran titre, dalles et icônes dessinés par pixelarchivist</li><li>Option : porte vers l'autre jeu chez Farore</li></ul><p><b>Corrigé</b></p><ul><li>Façade figé dans le donjon 2 de Seasons</li><li>Note qui traînait dans les menus de sauvegarde</li><li>Couleurs abîmées au-delà de 20 cœurs</li><li>Graphismes abîmés en équipant un objet avec la barre en bas</li><li>Écran des codes : B ferme quand il n'y a rien à effacer</li><li>EverDrive GB X7 : plus de gel après une sauvegarde instantanée</li></ul></div></li>
+  <li data-ver="v1.8" data-date="2026-12-22"><b data-en="Freeze at Farore&#x27;s: fixed">Gel chez Farore : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Farore: the game froze as soon as she received a return secret&lt;/li&gt;&lt;li&gt;Seed satchel: beyond level 3, Tingle froze the game (affected saves are repaired)&lt;/li&gt;&lt;li&gt;Beyond 16 hearts, the low health beep rang at full health&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Farore : le jeu se figeait dès qu'elle recevait un code de retour</li><li>Sacoche à graines : au-delà du niveau 3, Tingle figeait le jeu (les sauvegardes touchées sont réparées)</li><li>Au-delà de 16 cœurs, le bip de vie faible sonnait à pleine vie</li></ul></div></li>
+  <li data-ver="v1.7" data-date="2026-12-18"><b data-en="Pyramid Jewel: fixed">Joyau Pyramide : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Seasons linked game: Vire puts down the Pyramid Jewel (stuck saves find it back on the ledge)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Default options&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The map no longer gives anything away&lt;/li&gt;&lt;li&gt;Advance shop open&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Seasons en partie liée : Vire pose bien le Joyau Pyramide (les parties bloquées le retrouvent sur la corniche)</li></ul><p><b>Options cochées d'office</b></p><ul><li>La carte ne dévoile plus rien</li><li>Boutique Advance ouverte</li></ul></div></li>
+  <li data-ver="v1.6" data-date="2026-11-16"><b data-en="Seasons finished before Ages: fixed">Seasons fini avant Ages : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Seasons finished before Ages: its items blocked the Ages story (past portal, companion, tree guard)&lt;/li&gt;&lt;li&gt;Ages shop prices hidden by the status bar&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Credits on the title screen&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Seasons fini avant Ages : ses objets bloquaient l'histoire d'Ages (portail du passé, compagnon, garde de l'arbre)</li><li>Prix des boutiques d'Ages cachés par la barre</li></ul><p><b>Nouveau</b></p><ul><li>Crédits sur l'écran titre</li></ul></div></li>
+  <li data-ver="v1.5" data-date="2026-10-23"><b data-en="Rupees and kid&#x27;s name between the games">Rubis et nom du gamin entre les jeux</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The kid&#x27;s name and character follow from one game to the other&lt;/li&gt;&lt;li&gt;Rupees and counters half copied (199 rupees became 99)&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Le nom et le caractère du gamin suivent d'un jeu à l'autre</li><li>Rubis et compteurs copiés à moitié (199 rubis devenaient 99)</li></ul></div></li>
+  <li data-ver="v1.4" data-date="2026-10-22"><b data-en="Ages seed trees: fixed">Arbres à graines d'Ages : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ages seed trees drawn with status bar digits&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Arbres à graines d'Ages dessinés avec les chiffres de la barre</li></ul></div></li>
+  <li data-ver="v1.3" data-date="2026-10-22"><b data-en="100% counter, separate games">Compteur 100 %, jeux séparés</b><div data-en="&lt;p&gt;&lt;b&gt;New&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Heart pieces on the map&lt;/li&gt;&lt;li&gt;100% counter in the Start menu&lt;/li&gt;&lt;li&gt;All rings carry over between the games&lt;/li&gt;&lt;li&gt;“Separate games” mode&lt;/li&gt;&lt;/ul&gt;"><p><b>Nouveau</b></p><ul><li>Quarts de cœur sur la carte</li><li>Compteur 100 % dans le menu Start</li><li>Toutes les bagues passent d'un jeu à l'autre</li><li>Mode « jeux séparés »</li></ul></div></li>
+  <li data-ver="v1.2" data-date="2026-10-21"><b data-en="Ages dungeon map: fixed">Carte de donjon d'Ages : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The Ages dungeon map changed the first inventory item&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>La carte de donjon d'Ages changeait le premier objet de l'inventaire</li></ul></div></li>
+  <li data-ver="v1.1" data-date="2026-10-21"><b data-en="Level 0 items: fixed">Objets de niveau 0 : corrigé</b><div data-en="&lt;p&gt;&lt;b&gt;Fixed&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;A level 0 item was shown as another one (feather as a slingshot)&lt;/li&gt;&lt;/ul&gt;"><p><b>Corrigé</b></p><ul><li>Un objet de niveau 0 s'affichait comme un autre (plume en lance-pierres)</li></ul></div></li>
+  <li data-ver="v1.0" data-date="2026-10-16"><b data-en="First release">Première version</b><div data-en="&lt;p&gt;First release.&lt;/p&gt;"><p>Première version.</p></div></li>
+</ol>
+<!-- Onglet Infos -->
+<ol id="src-info" hidden>
+  <li><b data-en="Make the ROM again, or not?">Refaire sa ROM, ou pas ?</b><div data-en="&lt;p&gt;The Versions tab says what each version changes. &lt;b&gt;Nothing for you? Keep your ROM&lt;/b&gt;, it still works.&lt;/p&gt;&lt;p&gt;To update:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;open this page: your games and your mods are still there&lt;/li&gt;&lt;li&gt;click “Generate the ROM”&lt;/li&gt;&lt;li&gt;keep the .sav or .srm file next to the new ROM, with the same name: your game goes on&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Start from the in-game save, not from an emulator save state.&lt;/p&gt;"><p>L'onglet Versions dit ce que chaque version change. <b>Rien ne te concerne ? Garde ta ROM</b>, elle marche toujours.</p><p>Pour mettre à jour :</p><ul><li>ouvre cette page : tes jeux et tes mods y sont encore</li><li>clique sur « Générer la ROM »</li><li>garde le fichier .sav ou .srm à côté de la nouvelle ROM, avec le même nom : ta partie continue</li></ul><p>Repars de la sauvegarde du jeu, pas d'une sauvegarde instantanée de l'émulateur.</p></div></li>
+  <li><b data-en="Which games do I need?">Quels jeux faut-il ?</b><div data-en="&lt;p&gt;Your own European ROMs of Oracle of Ages and Oracle of Seasons.&lt;/p&gt;&lt;p&gt;The game is built on the &lt;b&gt;American version&lt;/b&gt; (the code of the oracles-disasm disassembly). The European texts and pictures are put back into it: this is Nintendo&#x27;s official translation.&lt;/p&gt;&lt;p&gt;So the ROM holds a single language, the one you chose, with no language menu at startup.&lt;/p&gt;&lt;p&gt;No ROM is distributed.&lt;/p&gt;"><p>Tes propres ROMs européennes d'Oracle of Ages et d'Oracle of Seasons.</p><p>Le jeu est construit sur la <b>version américaine</b> (le code du désassemblage oracles-disasm). On y remet les textes et les images européens : c'est la traduction officielle de Nintendo.</p><p>La ROM contient donc une seule langue, celle que tu as choisie, sans menu de langue au démarrage.</p><p>Aucune ROM n'est distribuée.</p></div></li>
+  <li><b data-en="Are my games uploaded?">Mes jeux sont-ils envoyés ?</b><div data-en="&lt;p&gt;No. The ROM is made by your browser, on your device.&lt;/p&gt;&lt;p&gt;Your two games are kept in this browser for next time. The “Forget them” button, in the My ROMs tab, erases them.&lt;/p&gt;"><p>Non. La ROM est fabriquée par ton navigateur, sur ton appareil.</p><p>Tes deux jeux sont gardés dans ce navigateur pour la prochaine fois. Le bouton « Les oublier », dans l'onglet Mes ROMs, les efface.</p></div></li>
+  <li><b data-en="Android app">Appli Android</b><div data-en="&lt;p&gt;The game in an app, with on-screen buttons or a gamepad. It updates itself from this page.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download the app (APK)&lt;/a&gt;&lt;/p&gt;"><p>Le jeu dans une appli, avec les boutons à l'écran ou une manette. Elle se met à jour depuis cette page.</p><p><a href="https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk" target="_blank" rel="noopener">Télécharger l'appli (APK)</a></p></div></li>
+  <li><b data-en="Credits and sources">Crédits et sources</b><div data-en="&lt;p&gt;Based on the &lt;i&gt;crossworld&lt;/i&gt; hack of &lt;a href=&quot;https://github.com/Stewmath/oracles-disasm&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;oracles-disasm&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Sources and details: &lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ZeldaOracleCombinedFR&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;A bug, an idea? &lt;a href=&quot;https://github.com/soaresden/ZeldaOracleCombinedFR/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Write here&lt;/a&gt;.&lt;/p&gt;"><p>D'après le hack <i>crossworld</i> d'<a href="https://github.com/Stewmath/oracles-disasm" target="_blank" rel="noopener">oracles-disasm</a>.</p><p>Sources et détails : <a href="https://github.com/soaresden/ZeldaOracleCombinedFR" target="_blank" rel="noopener">ZeldaOracleCombinedFR</a>.</p><p>Un bug, une idée ? <a href="https://github.com/soaresden/ZeldaOracleCombinedFR/issues" target="_blank" rel="noopener">Écris ici</a>.</p></div></li>
+</ol>
 
 <script>
 (function () {
@@ -346,7 +398,7 @@
   var LANG_KEY = 'zoc.gameLang', OPT_KEY = 'zoc.options';
   var roms = { ages: null, seasons: null };
   var manifest = null, options = null, hudManifest = null, cart = null;
-  var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions', OPEN_KEY = 'zoc.openGroups';
+  var MODE_KEY = 'zoc.mode', HUD_OPT_KEY = 'zoc.hudOptions', FAMILY_KEY = 'zoc.family';
   var $ = function (id) { return document.getElementById(id); };
   // Le navigateur garde les fichiers 10 minutes : redemander s'ils ont changé, pour ne jamais mélanger deux versions
   function fresh(url) { return fetch(url, { cache: 'no-cache' }); }
@@ -430,6 +482,7 @@
     el.className = 'rom ' + state;
     el.querySelector('span').textContent = text;
   }
+  function shortName(name) { return '✔ ' + name.replace(/^.*(?=Oracle of )/, ''); }
   // Fichiers .zip : on lit le sommaire, puis on décompresse les ROMs qu'il contient
   function inflate(bytes) {
     if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('old'));
@@ -495,67 +548,253 @@
           return true;
         })[0];
         roms[game] = good ? good.bytes : null;
-        showRom(game, good ? 'ok' : 'bad', good ? '✔ ' + good.name : bad);
+        showRom(game, good ? 'ok' : 'bad', good ? shortName(good.name) : bad);
+        if (good) memory.set(game, { name: good.name, bytes: good.bytes }).then(showKept, noMemory);
       });
       setStatus(errors.join(' '), errors.length ? 'err' : '');
       refresh();
     });
   }
 
-  // ---- Interface
+  // ---- Les deux jeux restent rangés dans le navigateur, pour ne pas les redemander à chaque version
+  var memory = (function () {
+    function run(mode, action) {
+      return new Promise(function (done, fail) {
+        var open = indexedDB.open('zoc-roms', 1);
+        open.onupgradeneeded = function () { open.result.createObjectStore('roms'); };
+        open.onerror = function () { fail(open.error); };
+        open.onsuccess = function () {
+          var db = open.result, tx = db.transaction('roms', mode), request = action(tx.objectStore('roms'));
+          tx.oncomplete = function () { db.close(); done(request.result); };
+          tx.onabort = function () { db.close(); fail(tx.error); };
+        };
+      });
+    }
+    return {
+      get: function (game) { return run('readonly', function (s) { return s.get(game); }); },
+      set: function (game, rom) { return run('readwrite', function (s) { return s.put(rom, game); }); },
+      clear: function () { return run('readwrite', function (s) { return s.clear(); }); }
+    };
+  })();
+  function noMemory() {}   // navigation privée, espace plein : la page marche comme avant, sans mémoire
+  function showKept() { $('kept').hidden = false; layout(); }
+  function recallRoms() {
+    ['ages', 'seasons'].forEach(function (game) {
+      memory.get(game).then(function (rom) {
+        if (!rom || roms[game] || crc32(rom.bytes) !== manifest.source[game].crc32) return;
+        roms[game] = rom.bytes;
+        showRom(game, 'ok', shortName(rom.name));
+        showKept();
+        refresh();
+      }).catch(noMemory);
+    });
+  }
+  $('forget').onclick = function () {
+    memory.clear().then(function () {
+      $('kept').hidden = true;
+      ['ages', 'seasons'].forEach(function (game) { roms[game] = null; showRom(game, '', SBT('Manquante', 'Missing')); });
+      setStatus('');
+      refresh();
+      layout();
+    }, noMemory);
+  };
+
+  // ---- Interface : tout tient dans l'écran, sans défilement
   function setStatus(text, cls) { var s = $('status'); s.textContent = text; s.className = cls || ''; }
-  // Mode : « combined » (jeu unique), « hud » (jeux séparés, patches/hud/) ou « mbc3 » (2 Mo)
-  function hudOnly() { return (document.querySelector('input[name=mode]:checked') || {}).value === 'hud'; }
-  function mbc3Only() { return (document.querySelector('input[name=mode]:checked') || {}).value === 'mbc3'; }
+  function overflows(box) { return box.scrollHeight > box.clientHeight + 1; }
+  // Texte d'un élément dans la langue de la page
+  function tr(el) { return SB_LANG === 'en' && el.dataset.en ? el.dataset.en : solid(el.innerHTML); }
+  // Pas de « : » ni de « ? » tout seul au début d'une ligne
+  function solid(s) { return s.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0'); }
+
+  // Ce qui dépasse d'une boîte passe à la page suivante : « ‹ 1 / 2 › »
+  function Pages(box, nav, changed) {
+    var self = {}, units = [], pages = [[]], page = 0;
+    nav.innerHTML = '<button type="button" aria-label="' + SBT('Page précédente', 'Previous page') + '">‹</button><span></span>' +
+      '<button type="button" aria-label="' + SBT('Page suivante', 'Next page') + '">›</button>';
+    var arrows = nav.querySelectorAll('button');
+    function show(n) {
+      page = Math.max(0, Math.min(n, pages.length - 1));
+      units.forEach(function (u) { u.hidden = pages[page].indexOf(u) < 0; });
+      nav.hidden = pages.length < 2;
+      nav.querySelector('span').textContent = (page + 1) + ' / ' + pages.length;
+      arrows[0].disabled = !page; arrows[1].disabled = page === pages.length - 1;
+      self.at = page; self.count = pages.length;
+      if (changed) changed();
+    }
+    self.go = show;
+    arrows[0].onclick = function () { show(page - 1); };
+    arrows[1].onclick = function () { show(page + 1); };
+    // keep : l'élément à garder à l'écran, ou rien pour garder la page. Rend faux si un élément seul est trop haut
+    self.split = function (list, keep) {
+      var fits = true;
+      units = list; pages = [units]; nav.hidden = true;
+      units.forEach(function (u) { u.hidden = false; });
+      if (units.length && overflows(box)) {
+        nav.hidden = false;
+        var css = getComputedStyle(box), room = box.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (keep ? 0 : 6);
+        var spots = units.map(function (u) { return u.getBoundingClientRect(); }), top = spots[0].top;
+        pages = [[]];
+        units.forEach(function (u, i) {
+          var last = pages[pages.length - 1];
+          if (last.length && spots[i].bottom - top > room) {
+            // un titre ne reste pas seul en bas de page
+            var title = last.length > 1 && /^<b>[^<]*<\/b>$/.test(last[last.length - 1].innerHTML) ? [last.pop()] : [];
+            top = spots[i - title.length].top;
+            pages.push(title);
+          }
+          pages[pages.length - 1].push(u);
+          if (spots[i].height > room) fits = false;
+        });
+      }
+      show(keep ? pages.findIndex(function (p) { return p.indexOf(keep) >= 0; }) : page);
+      return fits;
+    };
+    self.first = function () { page = 0; };
+    return self;
+  }
+
+  // Liste à gauche, fiche à droite ; écran étroit : la liste, puis la fiche
+  function MasterDetail(root, draw) {
+    root.innerHTML = '<div class="list"><div class="rows"></div><div class="md-foot"><div class="pager"></div></div></div>' +
+      '<div class="view"><div class="view-nav"><button type="button" class="soft">☰ ' + SBT('Liste', 'List') + '</button><span></span><div class="pager">' +
+      '<button type="button" aria-label="' + SBT('Précédent', 'Previous') + '">‹</button><button type="button" aria-label="' + SBT('Suivant', 'Next') + '">›</button></div></div><div class="view-in"><div class="sheet"></div></div></div>';
+    var self = { root: root, sheet: root.querySelector('.sheet'), current: null }, rows = [], text = null;
+    var box = root.querySelector('.rows'), nav = root.querySelectorAll('.view-nav button'), list = Pages(box, root.querySelector('.list .pager'));
+    function shown() { return rows.filter(function (r) { return !r.off; }); }
+    self.set = function (r) {
+      rows = r; box.innerHTML = ''; root.classList.remove('open'); list.first();
+      rows.forEach(function (x) {
+        box.appendChild(x.el);
+        x.el.addEventListener('click', function (e) { if (!e.target.closest('.tick')) self.pick(x.id, true); });
+      });
+      self.pick(rows[0].id);
+    };
+    self.pick = function (id, open) {
+      self.current = id;
+      if (open) root.classList.add('open');
+      rows.forEach(function (r) { r.el.classList.toggle('cur', r.id === id); });
+      draw(id, self.sheet);
+      text = Pages(self.sheet.querySelector('.body'), self.sheet.querySelector('.pager'), arrows);
+      self.layout();
+    };
+    self.layout = function () {
+      if (!root.clientHeight || !rows.length) return;
+      var on = shown(), at = on.findIndex(function (r) { return r.id === self.current; });
+      rows.forEach(function (r) { if (r.off) r.el.hidden = true; });
+      if (box.clientHeight) list.split(on.map(function (r) { return r.el; }), at >= 0 && on[at].el);
+      // Le texte de la fiche : un peu plus petit s'il le faut, en deux pages sinon
+      var body = self.sheet.querySelector('.body');
+      if (!body.clientWidth) return;
+      var units = Array.prototype.slice.call(body.querySelectorAll('p,li,small')), sizes = ['1em', '.94em', '.88em'];
+      units.forEach(function (u) { u.hidden = false; });
+      self.sheet.querySelector('.pager').hidden = true;
+      if (sizes.some(function (s) { body.style.fontSize = s; return !overflows(body); })) text.split(units);
+      else ['.94em', '.86em', '.8em', '.76em'].some(function (s) { body.style.fontSize = s; return text.split(units); });
+    };
+    // Écran étroit : une seule paire de flèches, pour les pages de la fiche puis les fiches voisines
+    function place() {
+      var on = shown(), at = on.findIndex(function (r) { return r.id === self.current; });
+      return { at: at, all: on.length, before: on[at - 1], after: on[at + 1] };
+    }
+    function arrows() {
+      var p = place();
+      root.querySelector('.view-nav span').textContent = (p.at + 1) + ' / ' + p.all + (text.count > 1 ? ' · p. ' + (text.at + 1) + '/' + text.count : '');
+      nav[1].disabled = !p.before && !text.at; nav[2].disabled = !p.after && text.at === text.count - 1;
+    }
+    nav[0].onclick = function () { root.classList.remove('open'); self.layout(); };
+    nav[1].onclick = function () { if (text.at) text.go(text.at - 1); else if (place().before) { self.pick(place().before.id, true); text.go(text.count - 1); } };
+    nav[2].onclick = function () { if (text.at < text.count - 1) text.go(text.at + 1); else if (place().after) self.pick(place().after.id, true); };
+    return self;
+  }
+
+  // ---- Onglets du haut
+  var TABS = ['game', 'roms', 'mods', 'versions', 'info'], tab = null, lists = {};
+  // Écran trop petit pour un onglet sans liste : on retire l'accessoire, étape par étape (.t1, .t2, .t3)
+  function squeeze(panel) {
+    panel.classList.remove('t1', 't2', 't3');
+    for (var k = 1; k < 4 && overflows(panel); k++) panel.classList.add('t' + k);
+  }
+  function layout() { if (tab) { if (lists[tab]) lists[tab].layout(); else squeeze($('p-' + tab)); } }
+  function showTab(id, focus) {
+    if (TABS.indexOf(id) < 0) id = 'game';
+    var again = tab === id;
+    tab = id;
+    TABS.forEach(function (t) {
+      var b = $('t-' + t);
+      b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1;
+      $('p-' + t).classList.toggle('on', t === id);
+    });
+    if (focus) $('t-' + id).focus();
+    if (again && lists[id]) lists[id].root.classList.remove('open');   // re-toucher l'onglet : retour à la liste
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+    layout();
+  }
+  // Flèches du clavier dans une rangée d'onglets
+  function arrowKeys(bar) {
+    bar.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      var all = Array.prototype.slice.call(bar.children), next = all[(all.indexOf(e.target.closest('[role=tab]')) + step + all.length) % all.length];
+      next.click(); next.focus(); e.preventDefault();
+    });
+  }
+  TABS.forEach(function (t) { $('t-' + t).onclick = function () { showTab(t); }; });
+  arrowKeys($('tabs')); arrowKeys($('fams'));
+  window.addEventListener('hashchange', function () { showTab(location.hash.slice(1)); });
+
+  // Versions et infos : une ligne par fiche, écrites plus haut dans la page
+  function sheets(name) {
+    var items = Array.prototype.slice.call($('src-' + name).children).map(function (li, i) {
+      var date = li.dataset.date && new Date(li.dataset.date + 'T12:00').toLocaleDateString(SBT('fr-FR', 'en-US'), { day: 'numeric', month: 'short', year: 'numeric' });
+      var el = document.createElement('div');
+      el.className = 'row plain';
+      el.innerHTML = '<button type="button">' + (li.dataset.ver ? '<span class="ver">' + li.dataset.ver + '</span>' : '') +
+        '<b>' + tr(li.children[0]) + '</b>' + (date ? '<time>' + date + '</time>' : '') + '</button>';
+      return { id: i, el: el, title: tr(li.children[0]), ver: li.dataset.ver, date: date, body: tr(li.children[1]) };
+    });
+    lists[name] = MasterDetail($('md-' + name), function (i, sheet) {
+      var x = items[i];
+      sheet.innerHTML = '<div class="tx"><h3>' + (x.ver ? x.ver + ' · ' : '') + x.title + (x.date ? '<time>' + x.date + '</time>' : '') + '</h3>' +
+        '<div class="body">' + x.body + '</div><div class="pager"></div></div>';
+    });
+    lists[name].set(items);
+  }
+
+  // ---- Mode : « combined » (jeu unique), « hud » (jeux séparés, patches/hud/) ou « mbc3 » (2 Mo)
+  function mode() { return (document.querySelector('input[name=mode]:checked') || {}).value; }
+  function hudOnly() { return mode() === 'hud'; }
+  function mbc3Only() { return mode() === 'mbc3'; }
+  function missingRoms() { return hudOnly() ? !roms.ages && !roms.seasons : !(roms.ages && roms.seasons); }
+  // Le bouton du bas : demande les jeux tant qu'il en manque, puis fabrique la ROM
   function refresh() {
-    var hud = hudOnly(), mbc3 = mbc3Only();
-    $('go').disabled = hud ? !(hudManifest && options && (roms.ages || roms.seasons))
-                  : mbc3 ? !(roms.ages && roms.seasons && manifest && manifest.mbc3 && manifest.mbc3[gameLang()] && options && cartSize())
-                           : !(roms.ages && roms.seasons && manifest && options);
+    var need = missingRoms(), go = $('go');
+    go.classList.toggle('ask', need);
+    go.textContent = !need ? SBT('Générer la ROM', 'Generate the ROM')
+      : hudOnly() ? SBT('Ajouter un jeu', 'Add a game')
+      : roms.ages || roms.seasons ? SBT('Ajouter l\'autre jeu', 'Add the other game') : SBT('Ajouter mes 2 jeux', 'Add my 2 games');
+    go.disabled = !need && !(options && (hudOnly() ? hudManifest : mbc3Only() ? manifest && manifest.mbc3 && manifest.mbc3[gameLang()] && cartSize() : manifest));
+    $('t-roms').classList.toggle('done', !need);
+    $('t-roms').querySelector('.num span').textContent = need ? '2' : '✔';
   }
-  // Options du mode en cours : jeux séparés = celles qui ont un « hudOffset »
-  function modeOptions() {
-    return options.options.filter(function (o) { return !hudOnly() || o.hudOffset; });
-  }
-  function optOffset(o) { return parseInt(hudOnly() ? o.hudOffset : o.offset, 16); }
-  // Réglage à plusieurs choix (« choices ») : la valeur est un nombre, pas une case
-  function choiceOf(o, value) {
-    if (value === true || value === false) value = value ? 1 : 0;   // ancienne case à cocher (v1.8, v1.9)
-    return o.choices.filter(function (c) { return c.value === value; })[0] ||
-           o.choices.filter(function (c) { return c.value === optDefault(o); })[0];
-  }
-  function optValue(o) {
-    if (o.choices) return +document.querySelector('#options input[name=opt-' + o.id + ']:checked').value;
-    return document.querySelector('#options input[data-id=' + o.id + ']').checked;
-  }
-  // Case qui dépend d'un autre réglage (« if » dans options.json) : utile avec ce qui est choisi ?
-  function applies(o) {
-    return !o['if'] || Object.keys(o['if']).every(function (id) {
-      var parent = modeOptions().filter(function (x) { return x.id === id; })[0];
-      return !parent || o['if'][id].indexOf(Number(optValue(parent))) >= 0;
-    });
-  }
-  function updateConditions() {
-    modeOptions().forEach(function (o) { document.querySelector('#options .opt[data-id=' + o.id + ']').hidden = !applies(o); });
-  }
-  function optDefault(o) { return hudOnly() && 'hudDefault' in o ? o.hudDefault : o['default']; }
-  function setMode(mode) {
+  function setMode(id) {
     document.querySelectorAll('input[name=mode]').forEach(function (i) {
-      i.checked = i.value === mode; i.parentNode.classList.toggle('sel', i.checked);
+      i.checked = i.value === id; i.closest('label').classList.toggle('sel', i.checked);
     });
-    store.set(MODE_KEY, mode);
-    $('roms-help').textContent = mode === 'hud'
-      ? SBT('Oracle of Ages et/ou Oracle of Seasons, version Europe (En,Fr,De,Es,It). Une seule suffit : tu obtiens un jeu par ROM déposée. Pas besoin de dézipper.',
-            'Oracle of Ages and/or Oracle of Seasons, European version (En,Fr,De,Es,It). One is enough: you get one game per ROM you drop. No need to unzip.')
-      : SBT('Oracle of Ages et Oracle of Seasons, version Europe (En,Fr,De,Es,It). Pas besoin de dézipper.',
-            'Oracle of Ages and Oracle of Seasons, European version (En,Fr,De,Es,It). No need to unzip.');
-    $('drop-big').textContent = mode === 'hud'
+    store.set(MODE_KEY, id);
+    $('roms-help').textContent = id === 'hud'
+      ? SBT('La version Europe (En,Fr,De,Es,It) d\'Ages et/ou de Seasons. Une seule suffit : tu obtiens un jeu par ROM déposée.',
+            'The European version (En,Fr,De,Es,It) of Ages and/or Seasons. One is enough: you get one game per ROM you drop.')
+      : SBT('La version Europe (En,Fr,De,Es,It) d\'Ages et de Seasons. Pas besoin de dézipper.',
+            'The European version (En,Fr,De,Es,It) of Ages and Seasons. No need to unzip.');
+    $('drop-big').textContent = id === 'hud'
       ? SBT('📂 Glisse le ou les fichiers ici (.gbc ou .zip)', '📂 Drop the file(s) here (.gbc or .zip)')
       : SBT('📂 Glisse les deux jeux ici (.gbc ou .zip)', '📂 Drop both games here (.gbc or .zip)');
     if (options) buildOptions();
     refresh();
+    layout();
   }
-
+  function gameLang() { return (document.querySelector('input[name=lang]:checked') || {}).value; }
   function buildLangs() {
     var saved = store.get(LANG_KEY) || (SB_LANG === 'fr' ? 'fr' : 'en');
     LANGS.forEach(function (l) {
@@ -565,94 +804,142 @@
       if (!available) lab.title = SBT('Pas encore disponible', 'Not available yet');
       $('langs').appendChild(lab);
     });
-    $('langs').onchange = function (e) { store.set(LANG_KEY, e.target.value); if (currentPreview) showPreview(currentPreview); updateCart(); };
+    $('langs').onchange = function (e) { store.set(LANG_KEY, e.target.value); showState(); updateCart(); };
   }
+
+  // ---- Mods : une famille par onglet, la liste, et la fiche du mod choisi
+  var values = {}, family = null, rowsOf = {};
+  // Options du mode en cours : jeux séparés = celles qui ont un « hudOffset »
+  function modeOptions() {
+    return options.options.filter(function (o) { return !hudOnly() || o.hudOffset; });
+  }
+  function option(id) { return options.options.filter(function (o) { return o.id === id; })[0]; }
+  function optOffset(o) { return parseInt(hudOnly() ? o.hudOffset : o.offset, 16); }
+  function optDefault(o) { return hudOnly() && 'hudDefault' in o ? o.hudDefault : o['default']; }
+  function optValue(o) { return values[o.id]; }
+  // Réglage à plusieurs choix (« choices ») : la valeur est un nombre, pas une case
+  function choiceOf(o, value) {
+    if (value === true || value === false) value = value ? 1 : 0;   // ancienne case à cocher (v1.8, v1.9)
+    return o.choices.filter(function (c) { return c.value === value; })[0] ||
+           o.choices.filter(function (c) { return c.value === optDefault(o); })[0];
+  }
+  // Case qui dépend d'un autre réglage (« if » dans options.json) : utile avec ce qui est choisi ?
+  function applies(o) {
+    return !o['if'] || Object.keys(o['if']).every(function (id) {
+      return !(id in values) || o['if'][id].indexOf(Number(values[id])) >= 0;
+    });
+  }
+  function newTag() { return '<span class="new-tag">' + SBT('nouveau', 'new') + '</span>'; }
   function buildOptions() {
-    var saved = {}, key = hudOnly() ? HUD_OPT_KEY : OPT_KEY;
-    try { saved = JSON.parse(store.get(key) || '{}'); } catch (_) {}
+    var saved = {};
+    try { saved = JSON.parse(store.get(hudOnly() ? HUD_OPT_KEY : OPT_KEY) || '{}'); } catch (_) {}
     // v2.0 : « Original » était un endroit ; c'est maintenant chez Vasu + après la première aventure
     if (saved.doors_place === 3) { saved.doors_place = 0; saved.doors_later = 1; }
-    $('options').innerHTML = '';
-    var opened = {}, boxes = {};
-    try { opened = JSON.parse(store.get(OPEN_KEY) || '{}'); } catch (_) {}
-    options.groups.forEach(function (g) {
-      var list = modeOptions().filter(function (o) { return o.group === g.id; });
-      if (!list.length) return;
-      var det = document.createElement('details');
-      det.className = 'grp'; det.dataset.group = g.id;
-      det.open = g.id in opened ? opened[g.id] : !$('options').children.length;
-      det.innerHTML = '<summary><b>' + SBT(g.fr, g.en) + (list.some(function (o) { return o['new']; }) ? newTag() : '') +
-        '</b><span class="count"></span><span class="names"></span></summary><div class="in"></div>';
-      det.addEventListener('toggle', function () {
-        var st = {};
-        document.querySelectorAll('#options .grp').forEach(function (d) { st[d.dataset.group] = d.open; });
-        store.set(OPEN_KEY, JSON.stringify(st));
-        allLabel();
-      });
-      // Clic sur la famille : l'aperçu montre sa première option
-      det.firstChild.addEventListener('click', function () { if (!det.open) showPreview(list[0].id); });
-      boxes[g.id] = det.lastChild;
-      $('options').appendChild(det);
-    });
+    values = {}; rowsOf = {};
     modeOptions().forEach(function (o) {
-      var available = o.available !== false;
-      var on = available && (o.id in saved ? saved[o.id] : optDefault(o));
-      var div = document.createElement(o.choices ? 'div' : 'label');
-      div.className = 'opt' + (available ? '' : ' na') + (o['if'] ? ' sub' : '');
-      div.dataset.id = o.id;
-      if (o.choices) {
-        var cur = choiceOf(o, on);
-        div.setAttribute('role', 'radiogroup');
-        div.setAttribute('aria-label', SBT(o.fr, o.en));
-        div.innerHTML = '<div style="flex:1;min-width:0"><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + '</b>' + fmt(SBT(o.frDesc, o.enDesc)) + '<div class="choices">' +
-          o.choices.map(function (c) {
-            return '<label' + (c === cur ? ' class="sel"' : '') + '><input type="radio" name="opt-' + o.id + '" data-id="' + o.id + '" value="' + c.value + '"' +
-              (c === cur ? ' checked' : '') + '>' + SBT(c.fr, c.en) + '</label>';
-          }).join('') + '</div><div class="choice-desc">' + fmt(SBT(cur.frDesc, cur.enDesc)) + '</div></div>';
-      } else div.innerHTML = '<input type="checkbox" data-id="' + o.id + '"' + (on ? ' checked' : '') + (available ? '' : ' disabled') + '>' +
-        '<div><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + (available ? '' : '<span class="soon">' + SBT('bientôt', 'soon') + '</span>') + '</b>' +
-        fmt(hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + '</div>';
-      div.addEventListener('mouseenter', function () { showPreview(o.id); });
-      div.addEventListener('focusin', function () { showPreview(o.id); });
-      boxes[o.group].appendChild(div);
+      var v = o.available === false ? false : o.id in saved ? saved[o.id] : optDefault(o), el = document.createElement('div');
+      values[o.id] = o.choices ? choiceOf(o, v).value : !!v;
+      el.className = 'row' + (o['if'] ? ' sub' : '') + (o.choices ? ' plain' : '');
+      el.innerHTML = (o.choices ? '' : '<label class="tick"><input type="checkbox"' + (o.available === false ? ' disabled' : '') + ' aria-label="' + SBT(o.fr, o.en).replace(/"/g, '&quot;') + '"></label>') +
+        '<button type="button"><b>' + SBT(o.fr, o.en) + (o['new'] ? newTag() : '') + '</b>' + (o.choices ? '<small></small>' : '') + '</button>';
+      if (!o.choices) el.querySelector('input').onchange = function (e) { setValue(o, e.target.checked); lists.mods.pick(o.id); };
+      (rowsOf[o.group] = rowsOf[o.group] || []).push({ id: o.id, el: el, option: o });
     });
-    updateConditions();
-    countOptions();
-    allLabel();
-    $('options').onchange = function (e) {
-      var s = {};
-      modeOptions().forEach(function (o) {
-        s[o.id] = optValue(o);
-        if (!o.choices) return;
-        var box = document.querySelector('#options .opt[data-id=' + o.id + ']'), c = choiceOf(o, s[o.id]);
-        box.querySelectorAll('.choices label').forEach(function (l) { l.classList.toggle('sel', l.firstChild.checked); });
-        box.querySelector('.choice-desc').innerHTML = fmt(SBT(c.frDesc, c.enDesc));
-      });
-      store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, JSON.stringify(s));
-      updateConditions();
-      countOptions();
-      if (e.target.dataset.id) showPreview(e.target.dataset.id);
-    };
-    var first = modeOptions().filter(function (o) { return o.preview; })[0];
-    if (first) showPreview(first.id);
+    var groups = options.groups.filter(function (g) { return rowsOf[g.id]; });
+    $('fams').style.gridTemplateColumns = 'repeat(' + groups.length + ',minmax(0,1fr))';
+    $('fams').innerHTML = '';
+    groups.forEach(function (g) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.id = g.id; b.title = SBT(g.fr, g.en); b.setAttribute('role', 'tab');
+      b.innerHTML = '<span>' + SBT(g.shortFr, g.shortEn) + '</span><small></small>' + (rowsOf[g.id].some(function (r) { return r.option['new']; }) ? '<i class="dot" title="' + SBT('nouveau', 'new') + '"></i>' : '');
+      b.onclick = function () { showFamily(g.id); };
+      $('fams').appendChild(b);
+    });
+    showFamily(rowsOf[family] ? family : groups[0].id);
   }
+  function showFamily(id) {
+    family = id;
+    store.set(FAMILY_KEY, id);
+    Array.prototype.forEach.call($('fams').children, function (b) { b.setAttribute('aria-selected', b.dataset.id === id); b.tabIndex = b.dataset.id === id ? 0 : -1; });
+    sync();
+    lists.mods.set(rowsOf[id]);
+  }
+  function setValue(o, value) {
+    values[o.id] = value;
+    store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, JSON.stringify(values));
+    sync();
+  }
+  // Coches, choix, compte par famille et cartouche : tout suit « values »
+  function sync() {
+    Object.keys(rowsOf).forEach(function (g) {
+      rowsOf[g].forEach(function (r) {
+        var o = r.option;
+        r.off = !applies(o);
+        if (o.choices) { var c = choiceOf(o, values[o.id]); r.el.querySelector('small').textContent = SBT(c.fr, c.en); }
+        else r.el.querySelector('input').checked = values[o.id];
+      });
+      var boxes = rowsOf[g].filter(function (r) { return !r.off && !r.option.choices; });
+      $('fams').querySelector('[data-id=' + g + '] small').textContent = boxes.filter(function (r) { return values[r.id]; }).length + '/' + boxes.length + ' ✔';
+    });
+    updateCart();
+  }
+  $('md-mods').addEventListener('click', function (e) {
+    if (e.target.id !== 'opt-reset') return;
+    store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, '{}');
+    buildOptions();
+  });
 
   // Texte -> paragraphes ; « - » en début de ligne = puce, « > » = source ou crédit
   function fmt(s) {
     var out = '', list = '';
-    s.split('\n').concat('').forEach(function (l, i, all) {
+    solid(s).split('\n').concat('').forEach(function (l, i, all) {
       if (l.slice(0, 2) === '- ') { list += '<li>' + l.slice(2) + '</li>'; return; }
       if (list) { out += '<ul>' + list + '</ul>'; list = ''; }
       if (i < all.length - 1) out += l.slice(0, 2) === '> ' ? '<small>' + l.slice(2) + '</small>' : '<p>' + l + '</p>';
     });
     return '<div class="desc">' + out + '</div>';
   }
-  // Lien « nouveautés » du haut : ouvre la dernière version
-  document.querySelector('.chips a[href="#versions"]').addEventListener('click', function () { document.querySelector('.versions details').open = true; });
-  function newTag() { return '<span class="new-tag">' + SBT('nouveau', 'new') + '</span>'; }
-  // Famille repliée : « 2 / 5 » cases cochées, et le résumé de ce qui est choisi
+  function drawMod(id, sheet) {
+    var o = option(id), name = SBT(o.fr, o.en);
+    sheet.innerHTML = '<div class="bezel"><div class="screen"><img class="pix" width="160" height="144"><div id="pv-note"></div></div></div>' +
+      '<div class="tx"><div class="tx-head"><h3>' + name + '</h3>' + (o.choices
+        ? '<div class="choices" role="radiogroup" aria-label="' + name + '">' + o.choices.map(function (c) {
+            return '<button type="button" role="radio" data-value="' + c.value + '">' + SBT(c.fr, c.en) + '</button>'; }).join('') + '</div>'
+        : '<button type="button" class="switch" role="switch" aria-label="' + name + '"' + (o.available === false ? ' disabled' : '') + '></button>') +
+      '</div><div class="body"></div><div class="pager"></div></div>';
+    sheet.querySelectorAll('.choices button').forEach(function (b) {
+      b.onclick = function () { setValue(o, +b.dataset.value); showState(); lists.mods.layout(); };
+    });
+    if (!o.choices) sheet.querySelector('.switch').onclick = function () { setValue(o, !values[id]); showState(); };
+    showState(id);
+  }
+  // {lang} : langue du jeu ; {place} : endroit de la porte choisi (chez Vasu, chez Farore, les deux)
+  function previewFile(file) {
+    return 'previews/' + file.replace('{lang}', gameLang() || 'fr').replace('{place}', values.doors_place || 0);
+  }
+  // La fiche montre le jeu avec le réglage tel qu'il est
+  function showState(id) {
+    var o = option(id || (lists.mods && lists.mods.current)), sheet = lists.mods && lists.mods.sheet;
+    if (!o || !sheet || !sheet.firstChild) return;
+    var on = values[o.id], c = o.choices && choiceOf(o, on), img = sheet.querySelector('img');
+    var file = c ? c.preview : (on ? o.preview.on : o.preview.off) || o.preview.off;
+    var note = c ? c.noteFr && SBT(c.noteFr, c.noteEn) : on && !o.preview.on && SBT(o.preview.onNoteFr, o.preview.onNoteEn);
+    img.src = previewFile(file);
+    img.alt = SBT(o.fr, o.en);
+    $('pv-note').textContent = note || ''; $('pv-note').hidden = !note;
+    sheet.querySelector('.screen').classList.toggle('dim', !c && !!note);
+    var desc = fmt(hudOnly() && o.hudFrDesc ? SBT(o.hudFrDesc, o.hudEnDesc) : SBT(o.frDesc, o.enDesc)) + (c ? fmt(SBT(c.frDesc, c.enDesc)) : '');
+    var body = sheet.querySelector('.body');
+    if (id || c) body.innerHTML = desc;
+    if (c) sheet.querySelectorAll('.choices button').forEach(function (b) { b.setAttribute('aria-checked', +b.dataset.value === c.value); });
+    else {
+      var s = sheet.querySelector('.switch');
+      s.setAttribute('aria-checked', on);
+      s.textContent = on ? SBT('Activé', 'On') : SBT('Désactivé', 'Off');
+    }
+  }
+
   // ---- Cartouche : place prise par les choix (patches/cart.json, fait par fr/cart_sizes.py)
-  function gameLang() { return (document.querySelector('input[name=lang]:checked') || {}).value; }
   function cartSize() {
     var sizes = cart && (mbc3Only() ? cart.mbc3 : cart.sizes);
     return sizes && sizes[gameLang()];
@@ -663,81 +950,20 @@
   function updateCart() {
     var size = cartSize(), box = $('cart');
     box.hidden = !size || hudOnly();
+    $('dock').classList.toggle('nocart', box.hidden);
     refresh();
     if (box.hidden) return;
     var mbc3 = mbc3Only(), cap = mbc3 ? 2 : 8;
-    var tight = !mbc3 && document.querySelector('#options input[data-id=tight_text]');
-    var need = [size.game, size.text, tight && tight.checked ? size.tight : 0].map(function (n) { return n * cart.bank / 1048576; });
+    var need = [size.game, size.text, !mbc3 && values.tight_text ? size.tight : 0].map(function (n) { return n * cart.bank / 1048576; });
     var total = need[0] + need[1] + need[2];
     box.querySelectorAll('.cart-fill i').forEach(function (e, k) { e.style.width = need[k] / cap * 100 + '%'; });
     $('cart-name').textContent = SBT('Cartouche de ' + cap + ' Mo', cap + ' MB cartridge');
     $('cart-need').textContent = SBT('ton jeu prend ', 'your game takes ') + mb(total);
-    $('cart-verdict').textContent = mbc3 ? SBT('✔ Ça rentre pile poil !', '✔ It just fits!')
-      : SBT('✔ Ça rentre, il reste ', '✔ It fits, ') + mb(cap - total) + SBT('', ' left');
+    $('cart-verdict').textContent = mbc3 ? SBT('✔ Ça rentre !', '✔ It fits!') : SBT('✔ Reste ', '✔ ') + mb(cap - total) + SBT('', ' left');
     var parts = [['cl-game', 'Ages + Seasons'], ['cl-text', SBT('Textes de la langue', 'Texts of the language')], ['cl-tight', SBT('Lettres resserrées', 'Tight letters')]];
     $('cart-foot').innerHTML = parts.map(function (x, k) {
       return need[k] ? '<span><i class="' + x[0] + '"></i>' + x[1] + ' ' + mb(need[k]) + '</span>' : '';
-    }).join('') + '<span class="hint">' + (mbc3 ? SBT('Toutes les options incluses', 'All options included')
-      : SBT('Les autres options : déjà dedans', 'Other options: already inside')) + '</span>';
-  }
-  function countOptions() {
-    updateCart();
-    document.querySelectorAll('#options .grp').forEach(function (d) {
-      var list = modeOptions().filter(function (o) { return o.group === d.dataset.group && applies(o); });
-      var boxes = list.filter(function (o) { return !o.choices; });
-      d.querySelector('.count').textContent = boxes.filter(optValue).length + ' / ' + boxes.length + ' ✔';
-      d.querySelector('.names').innerHTML = list.map(function (o) {
-        if (o.choices) { var c = choiceOf(o, optValue(o)); return '<i class="yes">' + SBT(c.fr, c.en) + '</i>'; }
-        return '<i class="' + (optValue(o) ? 'yes' : 'no') + '">' + SBT(o.fr, o.en) + '</i>';
-      }).join('');
-    });
-  }
-  function allOpen() { return !document.querySelector('#options .grp:not([open])'); }
-  function allLabel() { $('opt-all').textContent = allOpen() ? SBT('Tout replier', 'Collapse all') : SBT('Tout déplier', 'Expand all'); }
-  $('opt-all').onclick = function () {
-    var open = !allOpen();
-    document.querySelectorAll('#options .grp').forEach(function (d) { d.open = open; });
-  };
-  $('opt-reset').onclick = function () {
-    store.set(hudOnly() ? HUD_OPT_KEY : OPT_KEY, '{}');
-    buildOptions();
-  };
-
-  // ---- Aperçu : capture du jeu avec l'option activée ou non, dans la langue choisie
-  var currentPreview = null;
-  // {place} : endroit de la porte choisi (chez Vasu, chez Farore, les deux)
-  function previewFile(file, lang) {
-    var place = document.querySelector('#options input[name=opt-doors_place]:checked');
-    return 'previews/' + file.replace('{lang}', lang).replace('{place}', place ? place.value : 0);
-  }
-  function showPreview(id) {
-    var o = options.options.filter(function (x) { return x.id === id; })[0];
-    if (!o || !(o.preview || o.choices)) return;
-    currentPreview = id;
-    document.querySelectorAll('#options .opt').forEach(function (d) { d.classList.toggle('cur', d.dataset.id === id); });
-    if (o.choices) {
-      var c = choiceOf(o, optValue(o));
-      $('pv-img').src = previewFile(c.preview, '');
-      $('pv-img').alt = $('pv-title').textContent = SBT(o.fr, o.en);
-      $('pv-note').textContent = c.noteFr ? SBT(c.noteFr, c.noteEn) : '';
-      $('pv-note').style.display = c.noteFr ? 'block' : 'none';
-      $('pv-screen').classList.remove('dim');
-      $('pv-state').textContent = SBT(c.fr, c.en);
-      $('pv-state').className = 'badge on';
-      return;
-    }
-    var on = optValue(o);
-    var lang = (document.querySelector('input[name=lang]:checked') || {}).value || 'fr';
-    var file = (on ? o.preview.on : o.preview.off) || o.preview.off;
-    $('pv-img').src = previewFile(file, lang);
-    $('pv-img').alt = SBT(o.fr, o.en);
-    var note = on && !o.preview.on ? SBT(o.preview.onNoteFr, o.preview.onNoteEn) : '';
-    $('pv-note').textContent = note;
-    $('pv-note').style.display = note ? 'block' : 'none';
-    $('pv-screen').classList.toggle('dim', !!note);
-    $('pv-title').textContent = SBT(o.fr, o.en);
-    $('pv-state').textContent = on ? SBT('✔ Activé', '✔ On') : SBT('✘ Désactivé', '✘ Off');
-    $('pv-state').className = 'badge ' + (on ? 'on' : 'off');
+    }).join('') + '<span>' + (mbc3 ? SBT('Tous les mods inclus', 'All mods included') : SBT('Autres mods : déjà dedans', 'Other mods: already inside')) + '</span>';
   }
 
   // Options : signature puis un octet par option, et somme de contrôle globale
@@ -805,15 +1031,27 @@
     }).then(refresh);
   }
 
-  var drop = $('drop');
   $('files').onchange = function (e) { readFiles(Array.prototype.slice.call(e.target.files)); e.target.value = ''; };
-  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { readFiles(e.dataTransfer.files); });
-  $('go').onclick = generate;
+  // Les fichiers se déposent n'importe où sur la page
+  ['dragenter', 'dragover'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); if (tab !== 'roms') showTab('roms'); $('drop').classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); $('drop').classList.remove('over'); }); });
+  window.addEventListener('drop', function (e) { if (e.dataTransfer.files.length) readFiles(e.dataTransfer.files); });
+  $('go').onclick = function () {
+    if (!missingRoms()) return generate();
+    if (tab === 'roms') $('files').click(); else showTab('roms');
+  };
   $('modes').onchange = function (e) { setMode(e.target.value); };
+
+  sheets('versions'); sheets('info');
+  lists.mods = MasterDetail($('md-mods'), drawMod);
+  $('md-mods').querySelector('.md-foot').insertAdjacentHTML('beforeend', '<button type="button" class="soft" id="opt-reset">' + SBT('Réglages conseillés', 'Recommended settings') + '</button>');
+  family = store.get(FAMILY_KEY);
+  showTab(location.hash.slice(1));
+  new ResizeObserver(layout).observe($('panels'));
+  if (document.fonts) document.fonts.ready.then(layout);
+
   fresh('patches/hud/manifest.json').then(function (r) { return r.json(); }).then(function (m) { hudManifest = m; refresh(); })
-    .catch(function () { var i = document.querySelector('input[name=mode][value=hud]'); i.disabled = true; i.parentNode.style.opacity = '.5'; });
+    .catch(function () { var i = document.querySelector('input[name=mode][value=hud]'); i.disabled = true; i.closest('label').style.opacity = '.5'; });
 
   Promise.all([
     fresh('patches/manifest.json').then(function (r) { return r.json(); }),
@@ -822,11 +1060,11 @@
   ]).then(function (res) {
     manifest = res[0]; options = res[1]; cart = res[2];
     var mbc3radio = document.querySelector('input[name=mode][value=mbc3]');
-    if (!manifest.mbc3 || !cart) { mbc3radio.disabled = true; mbc3radio.parentNode.style.opacity = '.5'; }
+    if (!manifest.mbc3 || !cart) { mbc3radio.disabled = true; mbc3radio.closest('label').style.opacity = '.5'; }
     var savedMode = store.get(MODE_KEY);
     if (savedMode !== 'hud' && savedMode !== 'mbc3') savedMode = 'combined';
     if (savedMode === 'mbc3' && !(manifest.mbc3 && cart)) savedMode = 'combined';
-    buildLangs(); setMode(savedMode);
+    buildLangs(); setMode(savedMode); recallRoms();
   }).catch(function () {
     setStatus(SBT('Impossible de charger les patchs.', 'Could not load the patches.'), 'err');
   });

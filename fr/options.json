@@ -6,32 +6,44 @@
     {
       "id": "doors",
       "fr": "La porte entre les deux jeux",
-      "en": "The door between the two games"
+      "en": "The door between the two games",
+      "shortFr": "Porte",
+      "shortEn": "Door"
     },
     {
       "id": "secrets",
       "fr": "Les codes entre les deux jeux",
-      "en": "The secrets between the two games"
+      "en": "The secrets between the two games",
+      "shortFr": "Codes",
+      "shortEn": "Secrets"
     },
     {
       "id": "full",
       "fr": "Finir à 100 %",
-      "en": "Going for 100%"
+      "en": "Going for 100%",
+      "shortFr": "100 %",
+      "shortEn": "100%"
     },
     {
       "id": "comfort",
       "fr": "Confort de jeu",
-      "en": "Comfort"
+      "en": "Comfort",
+      "shortFr": "Confort",
+      "shortEn": "Comfort"
     },
     {
       "id": "plus",
       "fr": "Du jeu en plus",
-      "en": "More to play"
+      "en": "More to play",
+      "shortFr": "En plus",
+      "shortEn": "Extras"
     },
     {
       "id": "look",
       "fr": "Affichage et écriture",
-      "en": "Display and lettering"
+      "en": "Display and lettering",
+      "shortFr": "Affichage",
+      "shortEn": "Display"
     }
   ],
   "options": [
@@ -203,7 +215,6 @@
       "group": "full",
       "offset": "0x3ffe",
       "default": true,
-      "new": true,
       "fr": "Rien n'est perdu pour toujours",
       "en": "Nothing is lost for good",
       "frDesc": "Dans les jeux d'origine, finir un jeu avant l'autre fermait des lieux et faisait perdre 4 anneaux. Il fallait tout recommencer pour les avoir.\nAvec cette case, une seule partie suffit pour tout trouver :\n- Grotte du Héros : ouverte dès la première aventure (Seasons : après les 3 coffres de la première grotte)\n- Mers des Tempêtes d'Ages : les deux s'ouvrent, la seconde après le départ des pirates\n- 4 anneaux perdus : offerts par Mamamu, Plen, le maître plongeur et la fée du temple\n- Anneau de la Victoire : donné par Vasu une fois Ganon vaincu\n> D'après les recherches de d0k3",
@@ -241,7 +252,7 @@
       "frDesc": "Un cœur clignote sur la carte partout où il en reste un à prendre.\n- dans une grotte : le cœur est sur la case de l'entrée\n- une fois pris : il disparaît",
       "enDesc": "A heart blinks on the map wherever one is left to take.\n- in a cave: the heart is on the entrance square\n- once taken: it disappears",
       "preview": {
-        "on": "map_hearts_on.png",
+        "on": "map_hearts_on.gif",
         "off": "map_hearts_off.png"
       }
     },
@@ -250,14 +261,28 @@
       "group": "full",
       "offset": "0x3feb",
       "default": false,
-      "new": true,
       "fr": "Terre meuble sur la carte",
       "en": "Soft soil on the map",
       "frDesc": "Une pousse clignote sur la carte là où tu peux encore planter une Graine Gasha.\n- seulement sur les cases où tu es déjà passé\n- une fois la graine plantée : elle disparaît",
       "enDesc": "A sprout blinks on the map wherever you can still plant a Gasha Seed.\n- only on the squares you have already been to\n- once the seed is planted: it disappears",
       "preview": {
-        "on": "soft_soil_on.png",
+        "on": "soft_soil_on.gif",
         "off": "soft_soil_off.png"
+      }
+    },
+    {
+      "id": "remote_gasha",
+      "group": "full",
+      "offset": "0x3fdb",
+      "default": false,
+      "new": true,
+      "fr": "Graines Gasha à distance",
+      "en": "Gasha Seeds from afar",
+      "frDesc": "Appuie sur A sur les Graines Gasha de l'inventaire : la liste de tes terres meubles s'ouvre, avec la carte.\n- plante et récolte de là, sans te déplacer\n- ennemis encore à battre : en rouge au début, en vert quand la noix est bientôt mûre\n- un message te prévient quand une noix est mûre\n- seulement les terres que tu as déjà trouvées",
+      "enDesc": "Press A on the Gasha Seeds in the inventory: the list of your soft soils opens, with the map.\n- plant and harvest from there, without walking\n- enemies left to beat: red at first, green when the nut is almost ripe\n- a message tells you when a nut is ripe\n- only the soils you have already found",
+      "preview": {
+        "on": "remote_gasha_on_{lang}.gif",
+        "off": "remote_gasha_off.png"
       }
     },
     {
@@ -265,7 +290,6 @@
       "group": "comfort",
       "offset": "0x3fff",
       "default": false,
-      "new": true,
       "fr": "Moins de répétition",
       "en": "Less grinding",
       "frDesc": "- Vasu : évalue tous les anneaux à la suite (garde B appuyé pour arrêter)\n- Anneau au hasard : d'abord un que tu n'as pas\n- Quarts de cœur : plus fréquents chez Maple (x4) et dans les noix Gasha (x2)\n- Anneau des rubis : 5 000 rubis au lieu de 10 000\n- Anneaux des pancartes et de l'évaluation : 50 au lieu de 100\n- Danse des Gorons : 2 fautes permises\n> Liste de d0k3",
@@ -273,6 +297,21 @@
       "preview": {
         "on": "less_grind_on_{lang}.png",
         "off": "less_grind_off_{lang}.png"
+      }
+    },
+    {
+      "id": "remote_appraisal",
+      "group": "comfort",
+      "offset": "0x3fd9",
+      "default": true,
+      "new": true,
+      "fr": "Anneaux évalués sur place",
+      "en": "Rings appraised on the spot",
+      "frDesc": "Quand tu reçois un anneau, le jeu propose de l'évaluer tout de suite, sans aller chez Vasu.\n- même prix que chez lui : 20 rubis\n- un anneau que tu as déjà : racheté 30 rubis\n- refusé, ou pas assez de rubis ? Plus tard : A sur les anneaux dans l'inventaire\n- à partir de ta première visite chez Vasu",
+      "enDesc": "When you get a ring, the game offers to appraise it right away, without going to Vasu's.\n- same price as his: 20 rupees\n- a ring you already have: bought back for 30 rupees\n- refused, or not enough rupees? Later: A on the rings in the inventory\n- from your first visit to Vasu's",
+      "preview": {
+        "on": "remote_appraisal_on_{lang}.gif",
+        "off": "remote_appraisal_off.png"
       }
     },
     {
@@ -295,7 +334,6 @@
       "group": "comfort",
       "offset": "0x3fec",
       "default": false,
-      "new": true,
       "fr": "Scènes répétées plus courtes",
       "en": "Shorter repeated scenes",
       "frDesc": "- Harpe et flûte : l'air se joue presque 3 fois plus vite\n- Voyage dans le temps (Ages) : 5 secondes au lieu de 11\n- Changement de saison (Seasons) : 2 fois plus rapide",
@@ -310,7 +348,6 @@
       "group": "comfort",
       "offset": "0x3fea",
       "default": true,
-      "new": true,
       "fr": "Graine Vent dans un donjon",
       "en": "Gale Seed in a dungeon",
       "frDesc": "Dans un donjon, une Graine Vent te ramène à l'entrée.\n- ce que tu y as fait est gardé : coffres, portes, clés\n- le jeu te le dit quand tu obtiens tes premières Graines Vent",
@@ -325,14 +362,13 @@
       "group": "comfort",
       "offset": "0x3fed",
       "default": true,
-      "new": true,
       "fr": "Nager sans marteler les touches",
       "en": "Swim without mashing",
       "frDesc": "Avec le costume de sirène (Ages), garder la direction appuyée suffit pour nager.\n- appuyer plusieurs fois marche toujours, comme avant",
       "enDesc": "With the Mermaid Suit (Ages), holding the direction is enough to swim.\n- tapping it still works, as before",
       "preview": {
-        "on": "hold_swim_on.png",
-        "off": "hold_swim_off.png"
+        "on": "hold_swim_on.gif",
+        "off": "hold_swim_off.gif"
       }
     },
     {
@@ -340,7 +376,6 @@
       "group": "comfort",
       "offset": "0x3fee",
       "default": false,
-      "new": true,
       "fr": "Pas de bip quand il reste peu de cœurs",
       "en": "No low-heart beep",
       "frDesc": "Le son répété des derniers cœurs est coupé. Rien d'autre ne change.",
@@ -355,7 +390,6 @@
       "group": "plus",
       "offset": "0x3fdc",
       "default": true,
-      "new": true,
       "fr": "Grotte des boss",
       "en": "Boss cave",
       "frDesc": "Une fois une aventure finie, un portail s'ouvre à l'entrée de son tout premier donjon (Ages : Sentier Bojo, Seasons : Grotte du Héros).\n- les 8 boss à la suite, dans leurs vraies salles\n- entre deux : 3 cœurs, des bombes et des graines\n- à la fin : un anneau à faire évaluer\n- pour abandonner : une Graine Vent\n- autant de fois que tu veux",
@@ -370,7 +404,6 @@
       "group": "plus",
       "offset": "0x3fde",
       "default": false,
-      "new": true,
       "fr": "Trois anneaux à la fois",
       "en": "Three rings at once",
       "frDesc": "Au lieu d'un seul, tu peux porter 3 anneaux de ta boîte.\n- pas de cumul : pour les dégâts, seul le meilleur bonus compte\n- les défauts des anneaux restent\n- dans le menu : A pour mettre ou enlever chaque anneau",
@@ -385,14 +418,13 @@
       "group": "plus",
       "offset": "0x3fdd",
       "default": true,
-      "new": true,
       "fr": "Attaquer quand on est transformé",
       "en": "Attack while transformed",
       "frDesc": "Un anneau te change en créature ? Avec A ou B, tu as maintenant son attaque :\n- Octorok : une pierre\n- Moblin : une flèche\n- Like Like : une bouche qui avale\n- Subrosien : du feu, dès que tu as des Graines Braise\n- Link d'autrefois : un rayon d'épée",
       "enDesc": "A ring turns you into a creature? With A or B you now have its attack:\n- Octorok: a rock\n- Moblin: an arrow\n- Like Like: a mouth that swallows\n- Subrosian: fire, once you have Ember Seeds\n- Old-school Link: a sword beam",
       "preview": {
-        "on": "ring_attacks_on.png",
-        "off": "ring_attacks_off.png"
+        "on": "ring_attacks_on.gif",
+        "off": "ring_attacks_off.gif"
       }
     },
     {
@@ -400,7 +432,6 @@
       "group": "plus",
       "offset": "0x3fdf",
       "default": false,
-      "new": true,
       "fr": "Des Missiles laissés par les ennemis",
       "en": "Bombchus dropped by enemies",
       "frDesc": "Dans les jeux d'origine, les Missiles (Bombchus) ne se trouvent presque nulle part.\n- une fois que tu en as eu, les ennemis en laissent parfois à la place de bombes\n- on peut en porter 99, comme avant",
@@ -415,7 +446,6 @@
       "group": "plus",
       "offset": "0x3fe9",
       "default": false,
-      "new": true,
       "fr": "Arbre à graines au mont Goron",
       "en": "Seed tree in Goron Mountain",
       "frDesc": "Dans Seasons, le mont Goron n'avait pas d'arbre.\n- des Graines Pégase à cueillir\n- une arrivée de plus pour les Graines Vent",
@@ -430,7 +460,6 @@
       "group": "look",
       "offset": "0x3fef",
       "default": false,
-      "new": true,
       "fr": "Lettres resserrées",
       "en": "Tight letters",
       "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre :\n- les dialogues tiennent sur moins de lignes\n- le dessin des lettres ne change pas\n> Idée des versions Redux de ShadowOne333",
@@ -452,6 +481,21 @@
       "preview": {
         "on": "hud_game_icon_on.png",
         "off": "hud_game_icon_off.png"
+      }
+    },
+    {
+      "id": "map_coords",
+      "group": "look",
+      "offset": "0x3fda",
+      "default": true,
+      "new": true,
+      "fr": "Lettres et numéros autour de la carte",
+      "en": "Letters and numbers around the map",
+      "frDesc": "Colonnes A, B, C… et lignes 1, 2, 3… : pratique pour se repérer, ou pour dire à quelqu'un « c'est en H9 ».",
+      "enDesc": "Columns A, B, C… and rows 1, 2, 3…: handy to find your way, or to tell someone “it's at H9”.",
+      "preview": {
+        "on": "map_coords_on.png",
+        "off": "map_coords_off.png"
       }
     },
     {

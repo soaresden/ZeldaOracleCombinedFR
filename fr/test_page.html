@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><title>essai des tailles</title><body style="margin:0"><script>
+// Contrôle de docs/index.html : rien ne doit dépasser de l'écran ni demander de défiler, sur 17 tailles.
+// Servir la racine du dépôt (python -m http.server 8765), ouvrir /fr/test_page.html, puis dans la console :
+//   await essai(['fr', 'en'], SIZES, ['combined', 'hud', 'mbc3'])      -> { bad: 0, … } si tout est bon
+var SIZES = [[1920,950],[1366,650],[1280,560],[1024,700],[768,960],[820,1100],[600,900],[412,780],[390,664],[375,548],[360,560],[320,480],[844,340],[740,320],[667,320],[568,270],[568,240]];
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function open1(w, h) {
+  document.querySelectorAll('iframe').forEach(function (f) { f.remove(); });
+  var f = document.createElement('iframe'); f.style.cssText = 'border:0;width:' + w + 'px;height:' + h + 'px'; f.src = '/docs/index.html?' + Math.random() + '#game';
+  document.body.appendChild(f);
+  for (var i = 0; i < 100; i++) { await wait(50); try { if (f.contentDocument.querySelector('#fams button')) break; } catch (_) {} }
+  await f.contentDocument.fonts.ready; await wait(60);
+  return f;
+}
+function check(f, where, bad) {
+  var d = f.contentDocument, W = f.contentWindow.innerWidth, H = f.contentWindow.innerHeight;
+  var say = function (m) { bad.push(where + ' : ' + m); };
+  if (d.documentElement.scrollHeight > H + 1 || d.documentElement.scrollWidth > W + 1) say('la page dépasse ' + d.documentElement.scrollWidth + 'x' + d.documentElement.scrollHeight);
+  d.querySelectorAll('#app *').forEach(function (e) {
+    if (!e.getClientRects().length || e.closest('svg') || e.closest('.cart-track') || (e.tagName === 'INPUT' && e.type === 'file')) return;
+    var own = Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); });
+    if (!own && e.tagName !== 'IMG' && e.tagName !== 'INPUT') return;
+    var r = e.getBoundingClientRect(), label = (e.className || e.tagName) + ' « ' + e.textContent.trim().slice(0, 30) + ' »';
+    var range = d.createRange(); range.selectNodeContents(e); var t = own ? range.getBoundingClientRect() : r;
+    for (var p = e.parentElement; p && p.id !== 'app'; p = p.parentElement) {
+      if (!/rows|body|panel|dock|top|tabs|fams|sheet|cart|view|bezel/.test(p.className) && p.tagName !== 'BUTTON') continue;
+      var q = p.getBoundingClientRect(); if (!q.width) continue;
+      if (t.top < q.top - 2 || t.bottom > q.bottom + 2 || t.left < q.left - 2 || t.right > q.right + 2) { say(label + ' dépasse de .' + (p.className || p.tagName) + ' ' + [t.left - q.left, t.top - q.top, q.right - t.right, q.bottom - t.bottom].map(Math.round)); break; }
+    }
+    if (t.right > W + 1 || t.bottom > H + 1 || t.left < -1 || t.top < -1) say(label + ' hors écran');
+    if (e.tagName === 'IMG' && r.width < 90) say('image minuscule ' + Math.round(r.width));
+    if (parseFloat(f.contentWindow.getComputedStyle(e).fontSize) < 10.5) say(label + ' écrit trop petit');
+  });
+}
+async function essai(langs, sizes, modes) {
+  var bad = [], info = [];
+  for (var L of langs) for (var M of modes) for (var s of sizes) {
+    localStorage.setItem('sb.lang', L); localStorage.setItem('zoc.mode', M); localStorage.setItem('zoc.gameLang', L);
+    var f = await open1(s[0], s[1]), d = f.contentDocument, tag = L + ' ' + M + ' ' + s.join('x'), pagesL = 0, pagesT = 0, n = 0, long = {};
+    var c = function (w) { check(f, tag + ' ' + w, bad); };
+    c('game'); d.getElementById('t-roms').click(); d.getElementById('kept').hidden = false; d.getElementById('t-roms').click(); await wait(30); c('roms');
+    var walk = function (md, name) {
+      var rows = Array.prototype.slice.call(md.querySelectorAll('.row')), seen = 0, lp = md.querySelector('.list .pager');
+      md.classList.remove('open');
+      rows.forEach(function (r, i) {
+        if (r.hidden && getComputedStyle(md.querySelector('.view')).display === 'none') return;
+        r.querySelector('button').click(); n++;
+        c(name + i);
+        var tp = md.querySelector('.sheet .pager'), k = 1;
+        while (!tp.hidden && !tp.lastChild.disabled) { tp.lastChild.click(); k++; c(name + i + ' page ' + k); }
+        if (k > 5) long[name + i] = k;
+        if (k > pagesT) pagesT = k;
+        if (md.querySelector('.body').textContent.trim() === '') bad.push(tag + name + i + ' fiche vide');
+        md.querySelector('.view-nav button').click();
+      });
+      if (!lp.hidden) { var np = +lp.textContent.split('/')[1].replace(/\D/g, ''); if (np > pagesL) pagesL = np; }
+      c(name + ' liste');
+    };
+    d.getElementById('t-mods').click();
+    d.querySelectorAll('#fams button').forEach(function (b, i, all) { d.querySelectorAll('#fams button')[i].click(); walk(d.getElementById('md-mods'), 'mods' + i + '.'); });
+    d.getElementById('t-versions').click(); walk(d.getElementById('md-versions'), 'versions');
+    d.getElementById('t-info').click(); walk(d.getElementById('md-info'), 'info');
+    info.push(tag + ' : ' + n + ' fiches, liste ' + (pagesL || 1) + ' p., texte ' + pagesT + ' p. ' + JSON.stringify(long) + ' t=' + d.getElementById('p-game').className + '|' + d.getElementById('p-roms').className);
+  }
+  return { bad: bad.length, first: bad.slice(0, 40), info: info };
+}
+</script>
