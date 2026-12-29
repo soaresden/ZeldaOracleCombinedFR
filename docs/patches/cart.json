@@ -26,5 +26,32 @@
       "text": 21,
       "tight": 20
     }
+  },
+  "mbc3": {
+    "en": {
+      "game": 116,
+      "text": 12,
+      "tight": 0
+    },
+    "fr": {
+      "game": 116,
+      "text": 12,
+      "tight": 0
+    },
+    "de": {
+      "game": 116,
+      "text": 12,
+      "tight": 0
+    },
+    "it": {
+      "game": 116,
+      "text": 12,
+      "tight": 0
+    },
+    "es": {
+      "game": 116,
+      "text": 12,
+      "tight": 0
+    }
   }
 }

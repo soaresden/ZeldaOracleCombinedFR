@@ -24,6 +24,9 @@ En,Fr,De,Es,It; as `.gbc` or straight from a `.zip`), pick the language and the
 options, and the page builds the
 ROM in your browser (nothing is uploaded). No ROM is distributed here.
 
+The **2 MB flash cart (MBC3)** version fits both games in any one of the five
+languages with all options, including Tight letters.
+
 ## On Android: [the app](https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk)
 
 ![The app: title screen, options, the game in landscape](android/captures.png)

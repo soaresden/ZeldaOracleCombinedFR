@@ -42,8 +42,28 @@
   "mbc3": {
     "en": {
       "file": "patches/mbc3-en.bps",
-      "size": 387123,
-      "targetCrc32": "ca760d22"
+      "size": 547499,
+      "targetCrc32": "221b92c0"
+    },
+    "fr": {
+      "file": "patches/mbc3-fr.bps",
+      "size": 548543,
+      "targetCrc32": "c75158a1"
+    },
+    "de": {
+      "file": "patches/mbc3-de.bps",
+      "size": 573634,
+      "targetCrc32": "bd183344"
+    },
+    "it": {
+      "file": "patches/mbc3-it.bps",
+      "size": 543642,
+      "targetCrc32": "444450e3"
+    },
+    "es": {
+      "file": "patches/mbc3-es.bps",
+      "size": 553797,
+      "targetCrc32": "e563b430"
     }
   }
 }
