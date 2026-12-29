@@ -338,13 +338,11 @@ function lesRendus() {
     b.innerHTML = '<canvas></canvas><span><b></b><i></i></span>';
     b.querySelector('b').textContent = dit(r.fr, r.en); b.querySelector('i').textContent = dit(r.frDesc, r.enDesc);
     b.classList.toggle('choisi', reglages.image === r.id);
-    b.onclick = () => {
-      reglages.image = r.id; montrerReglages(); ranger();
-      if (document.body.classList.contains('auclavier')) $('#rendus .choisi').focus({ preventScroll: true });
-    };
+    b.onclick = () => { reglages.image = r.id; montrerReglages(); ranger(); };
     liste.append(b);
   }
   RENDUS.forEach((r, n) => jeu.rendu.vignette(liste.children[n].firstChild, r.id, grosseur));
+  if (document.body.classList.contains('auclavier')) $('#rendus .choisi').focus({ preventScroll: true });
 }
 
 /* ---- Les menus ---- */
