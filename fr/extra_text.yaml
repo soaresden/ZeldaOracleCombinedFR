@@ -155,6 +155,205 @@ ages:
       \x98Aqu\xd3 tienes tu
       recompensa!
 
+# Graines Gasha depuis la carte (option OPT_REMOTE_GASHA) : questions, état, et message
+# quand une noix est mûre
+- group: 0x03
+  name: TX_FR_GASHA_PLANT
+  text: &gasha_plant
+    en: |-
+      Plant one? (x\num1)
+        \opt()Yes \opt()No
+    fr: |-
+      Planter? (x\num1)
+        \opt()Oui \opt()Non
+    de: |-
+      Pflanzen? (x\num1)
+        \opt()Ja \opt()Nein
+    it: |-
+      Piantare? (x\num1)
+        \opt()S\xd6 \opt()No
+    es: |-
+      \x99Plantar? (x\num1)
+        \opt()S\xd3 \opt()No
+
+- group: 0x03
+  name: TX_FR_GASHA_HARVEST
+  text: &gasha_harvest
+    en: |-
+      Open the nut?
+        \opt()Yes \opt()No
+    fr: |-
+      Ouvrir la noix?
+        \opt()Oui \opt()Non
+    de: |-
+      Nuss \xacffnen?
+        \opt()Ja \opt()Nein
+    it: |-
+      Aprire la noce?
+        \opt()S\xd6 \opt()No
+    es: |-
+      \x99Abrir la nuez?
+        \opt()S\xd3 \opt()No
+
+- group: 0x03
+  name: TX_FR_GASHA_GROWING
+  text: &gasha_growing
+    en: |-
+      Enemies to beat
+      until ripe: \num1
+    fr: |-
+      Ennemis encore
+      \xa0 battre: \num1
+    de: |-
+      Noch zu besiegen
+      bis reif: \num1
+    it: |-
+      Nemici da
+      battere: \num1
+    es: |-
+      Enemigos por
+      vencer: \num1
+
+- group: 0x03
+  name: TX_FR_GASHA_HERE
+  text: &gasha_here
+    en: |-
+      It's right here,
+      on this screen!
+    fr: |-
+      C'est juste ici,
+      sur cet \xa6cran!
+    de: |-
+      Die Stelle ist
+      gleich hier!
+    it: |-
+      Si trova qui,
+      accanto a te!
+    es: |-
+      \x98Est\xd2 aqu\xd3,
+      en esta zona!
+
+- group: 0x03
+  name: TX_FR_GASHA_BURIED
+  text: &gasha_buried
+    en: |-
+      Soft soil hides
+      on this screen!
+    fr: |-
+      Terre meuble \xa0
+      d\xa6terrer ici!
+    de: |-
+      Weiche Erde ist
+      hier versteckt!
+    it: |-
+      Qui si nasconde
+      terra morbida!
+    es: |-
+      \x98Aqu\xd3 hay tierra
+      blanda oculta!
+
+- group: 0x03
+  name: TX_FR_GASHA_NUT_RIPE
+  text: &gasha_nut_ripe
+    en: |-
+      A \col(1)Gasha Nut\col(0)
+      is ripe!
+    fr: |-
+      Une \col(1)Noix Gasha\col(0)
+      est m\xafre!
+    de: |-
+      Eine \col(1)Gasha-Nuss\col(0)
+      ist reif!
+    it: |-
+      Una \col(1)Noce Gasha\col(0)
+      \xa5 matura!
+    es: |-
+      \x98Una \col(1)Nuez Gasha\col(0)
+      est\xd2 madura!
+
+
+# Anneaux évalués à distance (option OPT_REMOTE_APPRAISAL)
+- group: 0x03
+  name: TX_FR_RING_ASK
+  text: &ring_ask
+    en: |-
+      Appraise ring
+      for 20 Rupees?
+        \opt()Yes \opt()No
+    fr: |-
+      Evaluer l'anneau
+      pour 20 Rubis?
+        \opt()Oui \opt()Non
+    de: |-
+      Ring f\xb0r 20
+      Rubine sch\xa2tzen?
+        \opt()Ja \opt()Nein
+    it: |-
+      Stimare l'anello
+      per 20 rupie?
+        \opt()S\xd6 \opt()No
+    es: |-
+      \x99Tasar anillo
+      por 20 Rupias?
+        \opt()S\xd3 \opt()No
+
+- group: 0x03
+  name: TX_FR_RING_POOR
+  text: &ring_poor
+    en: |-
+      Appraising costs
+      20 Rupees.\stop
+      Later: press A
+      on the ring in
+      the inventory.
+    fr: |-
+      L'\xa6valuation
+      co\xafte 20 Rubis.\stop
+      Plus tard: A sur
+      l'anneau dans
+      l'inventaire.
+    de: |-
+      Sch\xa2tzen kostet
+      20 Rubine.\stop
+      Sp\xa2ter: Dr\xb0ck A
+      auf dem Ring im
+      Inventar.
+    it: |-
+      La stima costa
+      20 rupie.\stop
+      In seguito: A
+      sull'anello
+      nell'inventario.
+    es: |-
+      Tasar cuesta
+      20 Rupias.\stop
+      M\xd2s tarde: A
+      sobre el anillo
+      del inventario.
+
+- group: 0x03
+  name: TX_FR_RING_GIFT
+  text: &ring_gift
+    en: |-
+      \col(3)Vasu\col(0) has a gift
+      for you: go and
+      see him!
+    fr: |-
+      \col(3)Vasu\col(0) a un cadeau
+      pour vous:
+      allez le voir!
+    de: |-
+      \col(3)Vasu\col(0) hat ein
+      Geschenk f\xb0r
+      dich: Geh hin!
+    it: |-
+      \col(3)Vasu\col(0) ha un dono
+      per te: vai a
+      trovarlo!
+    es: |-
+      \col(3)Vasu\col(0) tiene un
+      regalo para ti:
+      \x98ve a verlo!
 
 seasons:
 - group: 0x03
@@ -176,3 +375,39 @@ seasons:
 - group: 0x03
   name: TX_FR_BOSS_CAVE_DONE
   text: *boss_cave_done
+
+- group: 0x03
+  name: TX_FR_GASHA_PLANT
+  text: *gasha_plant
+
+- group: 0x03
+  name: TX_FR_GASHA_HARVEST
+  text: *gasha_harvest
+
+- group: 0x03
+  name: TX_FR_GASHA_GROWING
+  text: *gasha_growing
+
+- group: 0x03
+  name: TX_FR_GASHA_HERE
+  text: *gasha_here
+
+- group: 0x03
+  name: TX_FR_GASHA_BURIED
+  text: *gasha_buried
+
+- group: 0x03
+  name: TX_FR_GASHA_NUT_RIPE
+  text: *gasha_nut_ripe
+
+- group: 0x03
+  name: TX_FR_RING_ASK
+  text: *ring_ask
+
+- group: 0x03
+  name: TX_FR_RING_POOR
+  text: *ring_poor
+
+- group: 0x03
+  name: TX_FR_RING_GIFT
+  text: *ring_gift
