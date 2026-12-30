@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.provider.DocumentsContract;
 import android.util.Base64;
 import android.view.HapticFeedbackConstants;
+import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -186,6 +188,23 @@ public class Jeu extends Activity {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         }
+    }
+
+    /** La page ne voit que les manettes qui ont un stick. Les boutons des autres lui sont dits ici, avec les mêmes
+        numéros qu'une manette du navigateur ; leur croix arrive toute seule, comme les flèches d'un clavier. */
+    static final int[] BOUTONS = {KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y,
+        KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2,
+        KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_BUTTON_THUMBL, KeyEvent.KEYCODE_BUTTON_THUMBR,
+        0, 0, 0, 0, KeyEvent.KEYCODE_BUTTON_MODE};
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        InputDevice d = e.getDevice();
+        if (d == null || !d.supportsSource(InputDevice.SOURCE_JOYSTICK))
+            for (int i = 0; i < BOUTONS.length; i++)
+                if (BOUTONS[i] != 0 && BOUTONS[i] == e.getKeyCode()) {
+                    if (e.getRepeatCount() == 0) web.evaluateJavascript("window.bouton && bouton(" + i + "," + (e.getAction() == KeyEvent.ACTION_DOWN) + ")", null);
+                    return true;
+                }
+        return super.dispatchKeyEvent(e);
     }
 
     void retour() { web.evaluateJavascript("window.retour && retour()", null); }

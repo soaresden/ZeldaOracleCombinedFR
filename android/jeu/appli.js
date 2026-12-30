@@ -185,7 +185,7 @@ function appliquer() {
   }
   if (neuve && reglages.vibre && doigts.size) boite.tic();
 }
-function toutLacher() { doigts.clear(); clavier.clear(); manette = new Set(); appliquer(); }
+function toutLacher() { doigts.clear(); clavier.clear(); sansStick.clear(); manette = new Set(); appliquer(); }
 
 for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
   document.addEventListener(nom, e => {
@@ -211,18 +211,26 @@ for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   if (nom === 'keydown') clavier.add(t); else clavier.delete(t);
   appliquer();
 });
+// Une manette sans stick, que le navigateur ne voit pas : la coquille Android dit ses boutons (Jeu.java, dispatchKeyEvent).
+const sansStick = new Set(); let unSansStick = false;
+window.bouton = (i, oui) => { unSansStick = true; if (oui) sansStick.add(i); else sansStick.delete(i); };
 let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
-  const veut = new Set(); let menu = false;
+  const tenus = new Set(sansStick), pousse = new Set();     // (les numéros des boutons tenus ; le stick)
+  let uneManette = unSansStick;
   for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
     if (!p) continue;
-    const b = i => p.buttons[i] && p.buttons[i].pressed, [x = 0, y = 0] = p.axes;
-    // la disposition des touches de la console : A à droite, B en bas (ou à gauche)
-    for (const [i, t] of [[1, 'A'], [0, 'B'], [2, 'B'], [3, 'A'], [8, 'select'], [9, 'start'], [12, 'up'], [13, 'down'], [14, 'left'], [15, 'right']]) if (b(i)) veut.add(t);
-    if (x < -0.5) veut.add('left'); if (x > 0.5) veut.add('right'); if (y < -0.5) veut.add('up'); if (y > 0.5) veut.add('down');
-    menu = menu || b(4) || b(5) || b(16);
+    uneManette = true;
+    const [x = 0, y = 0] = p.axes;
+    p.buttons.forEach((b, i) => { if (b.pressed) tenus.add(i); });
+    if (x < -0.5) pousse.add('left'); if (x > 0.5) pousse.add('right'); if (y < -0.5) pousse.add('up'); if (y > 0.5) pousse.add('down');
   }
-  if (menu && !menuTenu && jeu) { if (enMenu()) fermer(); else ouvrir(); }
+  // la page « Boutons » attend un appui : il est pour elle, et ne compte qu'une fois relâché
+  if (ecouter(tenus)) { avantManette = new Set(TOUCHES); menuTenu = true; return; }
+  const veut = new Set([...demande(tenus), ...pousse]), menu = veut.delete('menu'), enJeu = !!jeu && !enMenu();
+  lireRaccourcis(veut, enJeu);
+  if (uneManette) lireVitesse(veut, enJeu);
+  if (menu && !menuTenu && jeu) { if (enMenu()) fermer(); else { document.body.classList.add('auclavier'); ouvrir(); } }
   menuTenu = menu;
   if (enMenu()) {
     const t = performance.now();
@@ -245,12 +253,13 @@ function auMenu(t) {
   if (!['up', 'down', 'left', 'right'].includes(t)) return;
   document.body.classList.add('auclavier');
   if (!ici) { tous[0].focus(); return; }
-  const c = b => { const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r]; }, [x, y, r0] = c(ici);
+  // le plus proche de ce côté-là, de bord à bord ; un bouton décalé de la ligne (ou de la colonne) passe après
+  const r0 = ici.getBoundingClientRect(), debout = t === 'up' || t === 'down';
   const note = b => {
-    const [a, e, r] = c(b), dx = a - x, dy = e - y, debout = t === 'up' || t === 'down', s = t === 'up' || t === 'left' ? -1 : 1, le = (debout ? dy : dx) * s;
-    if (b === ici || le < 4) return 1e9;
-    const large = debout ? Math.max(0, Math.max(r.left, r0.left) - Math.min(r.right, r0.right)) : Math.max(0, Math.max(r.top, r0.top) - Math.min(r.bottom, r0.bottom));
-    return le + large * 4 + Math.abs(debout ? dx : dy) * 0.2;
+    const r = b.getBoundingClientRect(), devant = { up: r0.top - r.bottom, down: r.top - r0.bottom, left: r0.left - r.right, right: r.left - r0.right }[t];
+    if (b === ici || devant < -4) return 1e9;
+    const ecart = debout ? Math.max(r.left, r0.left) - Math.min(r.right, r0.right) : Math.max(r.top, r0.top) - Math.min(r.bottom, r0.bottom);
+    return devant + (ecart > 0 ? 1000 + ecart * 4 : 0) + Math.abs(debout ? r.left + r.right - r0.left - r0.right : r.top + r.bottom - r0.top - r0.bottom) * 0.1;
   };
   const mieux = tous.reduce((m, b) => note(b) < note(m) ? b : m, ici);
   if (note(mieux) < 1e9) mieux.focus({ preventScroll: true });
@@ -270,10 +279,13 @@ function sauver(n) {
   dire(ok ? dit('C’est sauvé !', 'Saved!') : dit('Pas assez de place sur le téléphone', 'Not enough room on the phone'));
   lesPlaces();
 }
-function charger(n) {
-  const etat = relire(nomEtat('place' + n)), avant = jeu.etat();
+const charger = n => remettreInstant('place' + n);
+function remettreInstant(nom) {
+  const etat = relire(nomEtat(nom)), avant = jeu.etat();
+  if (!etat && nom === 'vite') { dire(dit('Rien de sauvé avec ce raccourci', 'Nothing saved with this shortcut yet')); return; }
   if (!etat || !jeu.remettre(etat)) { dire(dit('Cette sauvegarde ne se charge pas', 'This save cannot be loaded')); return; }
-  jeu.image(); jeu.montrer(); garderAuto(); fermer();
+  jeu.image(); jeu.montrer(); garderAuto();
+  if (enMenu()) fermer();                                   // (par le raccourci, on est déjà dans le jeu)
   dire(dit('Chargé.', 'Loaded.'), dit('Annuler', 'Undo'), () => { jeu.remettre(avant); garderAuto(); dire(dit('Comme avant.', 'As it was.')); });
 }
 function fiche(n) { try { return JSON.parse(atob(boite.lire(nomEtat('fiche' + n)) || '')); } catch (e) { return null; } }
@@ -324,6 +336,7 @@ $('#importer').onchange = async () => {
   champ.value = '';
   if (!o) { dire(dit('Ce n’est pas une sauvegarde de ce jeu', 'This is not a save from this game')); return; }
   const avant = jeu.pile(), etat = jeu.etat();
+  film.length = 0;
   jeu.naitre(); jeu.remettrePile(o); garderAuto(); fermer();
   dire(dit('Sauvegarde importée.', 'Save imported.'), dit('Annuler', 'Undo'), () => { jeu.remettrePile(avant); jeu.remettre(etat); garderAuto(); dire(dit('Comme avant.', 'As it was.')); });
 };
@@ -347,14 +360,17 @@ function lesRendus() {
 
 /* ---- Les menus ---- */
 function page(nom) {
+  const avant = ouverte;
+  oublierAttente();
   for (const b of document.querySelectorAll('.boite')) b.hidden = b.id !== 'p-' + nom;
   ouverte = nom; $('#voile').hidden = false;
-  if (document.body.classList.contains('auclavier')) { const b = $('#p-' + nom + ' button:not(.retour):not([disabled])'); if (b) b.focus({ preventScroll: true }); }
+  if (document.body.classList.contains('auclavier')) { const b = $(`#p-${nom} button[data-page="${avant}"]`) || $('#p-' + nom + ' button:not(.retour):not([disabled])'); if (b) b.focus({ preventScroll: true }); }
 }
 function ouvrir() { if (!jeu || enMenu()) return; toutLacher(); jeu.arreter(); garderAuto(); montrerMaj(); avantOptions = JSON.stringify(config); page('pause'); }
 function fermer() {
   if (!jeu) return;
   if (JSON.stringify(config) !== avantOptions) { appliquerOptions(); return; }
+  oublierAttente();
   $('#voile').hidden = true; ouverte = null;
   if (document.visibilityState === 'visible') jeu.jouer();
 }
@@ -404,7 +420,7 @@ $('#jouer').onclick = fermer;
 $('#son').onclick = () => { reglages.son = !reglages.son; montrerReglages(); };
 $('#vibre').onclick = () => { reglages.vibre = !reglages.vibre; montrerReglages(); };
 for (const b of document.querySelectorAll('.retour')) b.onclick = reculer;
-for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => { const p = b.dataset.page; if (p === 'places') lesPlaces(); else if (p === 'options') montrerFamilles(); page(p); if (p === 'image') lesRendus(); };
+for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => { const p = b.dataset.page; if (p === 'places') lesPlaces(); else if (p === 'options') montrerFamilles(); else if (p === 'boutons') montrerBoutons(); page(p); if (p === 'image') lesRendus(); };
 deuxFois($('#zero'), () => dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
 
 /** Le bouton Retour du téléphone : ouvrir la pause, revenir d'une page, puis mettre l'appli de côté. */

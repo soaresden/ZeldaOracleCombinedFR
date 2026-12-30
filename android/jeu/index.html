@@ -37,12 +37,13 @@
     <div class="haut"><button id="reprendre" class="gros" data-en="Resume">Reprendre</button><button class="drapeau" aria-label="Français / English"></button></div>
     <div class="deux"><button data-page="places" data-en="Saves">Sauvegardes</button><button data-page="options" data-en="Game options">Options du jeu</button></div>
     <div class="deux"><button id="son"></button><button id="vibre"></button></div>
+    <div class="deux"><button data-page="image" data-en="Picture">Image</button><button data-page="boutons" data-en="Buttons">Boutons</button></div>
     <div id="maj" hidden>
       <button id="majfaire"></button>
       <p data-en="First, save your game inside the game itself: that save follows you.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit.</p>
     </div>
     <button id="majretour" hidden></button>
-    <div class="deux"><button data-page="image" data-en="Picture">Image</button><button id="zero" data-en="Restart">Redémarrer</button></div>
+    <button id="zero" data-en="Restart the game">Redémarrer le jeu</button>
     <p data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
     <p class="petit"><span id="numero"></span><span data-en="Original mod by Daniel Jianoran, follow-up by soaresden. Emulator: binjgb, © Ben Smith.">Mod d’origine de Daniel Jianoran, suite par soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
   </div>
@@ -59,6 +60,24 @@
   <div class="boite" id="p-image" role="dialog" aria-label="Image" data-en-label="Picture" hidden>
     <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 data-en="Picture">Image</h2></div>
     <div id="rendus"></div>
+  </div>
+
+  <!-- Les boutons d'une manette ou d'une console Android -->
+  <div class="boite" id="p-boutons" role="dialog" aria-label="Boutons" data-en-label="Buttons" hidden>
+    <div class="tete"><button class="retour" aria-label="Retour">&lt;</button><h2 data-en="Buttons">Boutons</h2></div>
+    <p data-en="For a controller, or a handheld’s own buttons. Pick a box, then press the button you want.">Pour une manette, ou les boutons d’une console. Choisis une case, puis appuie sur le bouton voulu.</p>
+    <div id="lignes">
+      <button data-action="A"><img src="img/a.png" alt="A"><span></span></button>
+      <button data-action="B"><img src="img/b.png" alt="B"><span></span></button>
+      <button data-action="menu"><img src="img/menu.png" alt="Menu"><span></span></button>
+      <button data-action="select"><img src="img/select.png" alt="Select"><span></span></button>
+      <button data-action="start"><img src="img/start.png" alt="Start"><span></span></button>
+      <button data-action="sauver"><b data-en="Save">Sauver</b><span></span></button>
+      <button data-action="reculer"><b data-en="Rewind">Reculer</b><span></span></button>
+      <button data-action="avancer"><b data-en="Fast">Avancer</b><span></span></button>
+      <button data-action="charger"><b data-en="Load">Charger</b><span></span></button>
+    </div>
+    <div class="deux"><button id="echange" data-en="Swap A/B">Inverser A/B</button><button id="boutonszero" data-en="Reset">D’origine</button></div>
   </div>
 
   <!-- Les options : la langue et les familles, puis une famille -->
@@ -85,6 +104,7 @@
 <script src="rom.js"></script>
 <script src="options.js"></script>
 <script src="maj.js"></script>
+<script src="boutons.js"></script>
 <script src="appli.js"></script>
 </body>
 </html>

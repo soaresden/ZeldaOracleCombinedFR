@@ -17,6 +17,7 @@ class Noyau {
     this.marche = false;
     this.pileChange = false;
     this.naitre();
+    this.vite = 1;                                // l'avance rapide : tant de fois la vitesse du jeu, sans le son
     this.dernier = 0; this.reste = 0; this.moyenne = 1000 / 60;
     const tour = t => { requestAnimationFrame(tour); this.tour(t); };
     requestAnimationFrame(tour);
@@ -44,7 +45,7 @@ class Noyau {
     const M = this.M, e = this.e;
     for (;;) {
       const v = M._emulator_run_until_f64(e, M._emulator_get_ticks_f64(e) + 140448);
-      if (v & SON_PRET) this.son.pousser(this.vue(M._get_audio_buffer_ptr(e), Son.MORCEAU * 2));
+      if (v & SON_PRET && this.vite === 1) this.son.pousser(this.vue(M._get_audio_buffer_ptr(e), Son.MORCEAU * 2));
       if (v & NOUVELLE_IMAGE) break;
     }
     if (M._emulator_was_ext_ram_updated(e)) this.pileChange = true;
@@ -63,14 +64,16 @@ class Noyau {
     if (dt < 40) this.moyenne += (dt - this.moyenne) * 0.02;
     const hz = 1000 / this.moyenne, n = Math.max(1, Math.round(hz / IMAGES_S));
     const cale = Math.abs(hz / n / IMAGES_S - 1) < 0.015;
-    this.reste += dt / 1000 * (cale ? hz / n : IMAGES_S);
+    this.reste += dt / 1000 * (cale ? hz / n : IMAGES_S) * this.vite;
     let faites = 0;
-    while (this.reste >= (cale ? 0.8 : 1) && faites < 4) { this.image(); this.reste--; faites++; }
-    if (faites === 4) this.reste = 0;
+    while (this.reste >= (cale ? 0.8 : 1) && faites < 4 * this.vite) { this.image(); this.reste--; faites++; }
+    if (faites === 4 * this.vite) this.reste = 0;
     if (faites) this.montrer();
   }
 
   jouer() { this.marche = true; this.dernier = performance.now(); this.son.reprendre(); }
+  /** L'avance rapide (1 : la vitesse normale). */
+  presser(fois) { if (fois === this.vite) return; this.vite = fois; this.son.apres = 0; }
   arreter() { this.marche = false; this.son.couper(); }
 
   fichier(creer, faire) {

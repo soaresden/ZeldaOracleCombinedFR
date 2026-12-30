@@ -70,6 +70,13 @@ b { color: #ffe882; font-weight: normal; }
 #rendus b { display: block; font-size: 10px; margin-bottom: 6px; } #rendus .choisi b { color: #fff; }
 #rendus i { font-style: normal; font-size: 8px; line-height: 1.5; }
 
+#lignes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#lignes button { display: grid; grid-template-rows: 40px auto; gap: 6px; place-items: center; min-width: 0; padding: 6px 2px; background: rgba(0, 0, 0, .35); border-top-color: transparent; border-bottom-color: transparent; }
+#lignes button.sur { background: #ffe882; } #lignes .sur b { color: inherit; }
+#lignes img { max-width: 100%; }
+#lignes b { font-size: min(10px, 2.8vw); }
+#lignes span { font-size: 9px; min-height: 1.3em; }
+
 #langues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 #langues button { font-size: 7px; padding: 10px 0; background: rgba(0, 0, 0, .35); border-top-color: transparent; border-bottom-color: transparent; }
 #langues button.choisi { background: #e2801c; border-top-color: #ffd070; border-bottom-color: #8c3c08; }
@@ -107,6 +114,10 @@ b { color: #ffe882; font-weight: normal; }
   #rendus { grid-template-columns: repeat(3, 1fr); }
   #rendus button { grid-template-columns: 1fr; align-content: start; text-align: center; gap: 7px; }
   #rendus canvas { height: min(40vh, 170px); }
+  #lignes { gap: 6px; }
+  #lignes button { grid-template: 38px / 62px 1fr; padding: 0 6px; }
+  #lignes span { min-height: 0; }
+  #majretour:not([hidden]) ~ p { grid-column: 1 / -1; }
   #familles { grid-template-columns: 1fr 1fr; }
   #familles button:nth-child(even) { background: #480e80; border-top-color: #965cd6; border-bottom-color: #26064a; }
   #familles button:nth-child(4n+2), #familles button:nth-child(4n) { background: #960a16; border-top-color: #e85c48; border-bottom-color: #540010; }
@@ -126,6 +137,8 @@ b { color: #ffe882; font-weight: normal; }
   .boite { gap: 7px; padding: 9px; }
   button { padding: 9px 8px; }
   .place canvas { width: 56%; }
+  #lignes { gap: 6px; }
+  #lignes button { gap: 3px; padding: 2px; }
 }
 
 #mot { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%); background: #140c24; border: 2px solid #ffe882; border-radius: 7px; padding: 10px 12px; font-size: 10px; line-height: 1.5; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; }
@@ -142,6 +155,9 @@ b { color: #ffe882; font-weight: normal; }
   .tete .retour, #langues button, #familles button { padding: 6px; }
   #langues button { padding: 6px 0; }
   .rom { padding: 5px; }
+  #lignes { gap: 4px; }
+  #lignes button { grid-template: 32px / 54px 1fr; }
+  #lignes img { max-height: 32px; } #lignes b { font-size: 8px; }
   #liste { gap: 3px; }
   #liste button { padding: 4px 8px; font-size: 8px; }
   #texte p, #texte h3 { font-size: 7px; }

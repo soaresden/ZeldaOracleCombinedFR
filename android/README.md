@@ -39,6 +39,7 @@ The APK is written to `out/livraisons/`. Its version is the one in `docs/patches
 | `jeu/rom.js` | asks for the two games, applies the patch, writes one byte per option |
 | `jeu/options.js` | language and options, read from `docs/options.json`, like the web page |
 | `jeu/maj.js` | updates: looks at the web page for newer patches, and never installs them without a tap |
+| `jeu/boutons.js` | which gamepad button does what, and the shortcuts: rewind, fast forward, quick save and load |
 | `jeu/noyau.js` | the emulator and the sound |
 | `jeu/rendu.js` | the picture, three looks to choose from (pause, Picture): sharp pixels, Eagle, original Game Boy Color screen |
 | `dessins.py` | draws the pad, the buttons, the logo and the icon (nothing is taken from the games) |
