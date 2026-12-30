@@ -34,7 +34,7 @@ resserrées.
 
 - Elle demande tes deux ROMs **Europe** une seule fois, puis fabrique le jeu toute seule (aucun jeu dedans).
 - La langue et toutes les options se changent à tout moment, sans perdre sa partie.
-- Écran tactile ou manette, 4 sauvegardes instantanées, import et export du `.sav`.
+- Écran tactile ou manette (boutons au choix, retour en arrière, avance rapide), 4 sauvegardes instantanées, import et export du `.sav`.
 - Les nouvelles versions du jeu s'installent depuis la pause.
 
 Pour la fabriquer soi-même : [android/README.md](android/README.md) (en anglais).

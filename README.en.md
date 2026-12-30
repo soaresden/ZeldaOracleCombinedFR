@@ -33,7 +33,7 @@ languages with all options, including Tight letters.
 
 - It asks for your two **European** ROMs once, then makes the game by itself (no game inside).
 - The language and all the options can be changed at any time, without losing your game.
-- Touch screen or gamepad, 4 instant saves, `.sav` import and export.
+- Touch screen or gamepad (buttons of your choice, rewind, fast forward), 4 instant saves, `.sav` import and export.
 - New versions of the game install from the pause menu.
 
 To build it yourself: [android/README.md](android/README.md).
