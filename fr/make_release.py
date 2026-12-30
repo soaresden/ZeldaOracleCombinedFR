@@ -77,7 +77,8 @@ class Game:
         return self
 
     def shot(self, name):
-        self.pb.tick(1, True)
+        for _ in range(3):  # la 1re image dessinée par PyBoy décale la fenêtre d'une ligne
+            self.pb.tick(1, True)
         self.pb.screen.image.convert('RGB').save(os.path.join(SHOTS, name + '.png'), optimize=True)
         print(name)
         self.pb.stop(save=False)
