@@ -22,7 +22,7 @@ GAMES = [a for a in sys.argv[1:] if a in ('ages', 'seasons')]
 sys.argv = [a for a in sys.argv if a not in ('ages', 'seasons')]
 import test_gasha as G
 
-APPRAISAL, LESS_GRIND = 0x3fd9, 0x3fff
+APPRAISAL, LESS_GRIND, HUD_BOTTOM = 0x3fd9, 0x3fff, 0x3ff6
 ASK = {'ages': 0x355, 'seasons': 0x34e}                             # puis POOR et GIFT
 NAME, KEEP, KNOWN = 0x301c, 0x3017, 0x3007
 VASU = {'ages': (2, 0xee, 0x55), 'seasons': (3, 0x91, 0x55)}
@@ -232,7 +232,8 @@ class Test(G.Test):
 
     def shot(self):
         self.r.pb.tick(1, True)
-        return self.r.pb.screen.ndarray[24:, :, :3].tobytes()
+        rows = slice(0, 120) if self.m[0, HUD_BOTTOM] else slice(24, None)     # sans la barre d'état et ses Rubis
+        return self.r.pb.screen.ndarray[rows, :, :3].tobytes()
 
     def test_gift(self):
         for less, n, ring in ((0, 99, 20), (1, 49, 21)):
