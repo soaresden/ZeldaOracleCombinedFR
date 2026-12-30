@@ -39,6 +39,15 @@ if diff:
     raise SystemExit('ERREUR : banque 0 différente entre Ages et Seasons aux adresses '
                      + ' '.join('%04x' % i for i in diff[:16]))
 PYEOF
+# La console copie ces dessins par blocs de 16 octets : une adresse qui n'est pas un
+# multiple de 16 les décale à l'écran.
+$PYTHON - <<'PYEOF'
+import re
+bad = [g + ' ' + l.strip() for g in ('ages', 'seasons') for l in open(g + '.sym')
+       if re.match(r'[0-9a-f]{2}:[0-9a-f]{3}[1-9a-f] gfx_fr_', l)]
+if bad:
+    raise SystemExit('ERREUR : dessins mal alignés (multiple de 16) : ' + ', '.join(bad))
+PYEOF
 $PYTHON tools/misc/merge_games.py
 mv -f combined.gbc "$ROOT/out/${OUT_NAME:-combined.gbc}"
 echo "-> out/${OUT_NAME:-combined.gbc}"

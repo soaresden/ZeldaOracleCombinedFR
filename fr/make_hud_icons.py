@@ -11,6 +11,9 @@ barre) : 0 = blanc, 1 = rouge, 2 = fond, 3 = noir.
   dalle (16x8) devant les portes de la boutique de Vasu (option « icônes des
   portes »), tuiles $3a-$3d. Porte de gauche = Ages, droite = Seasons
   dans les deux jeux.
+- gfx/common/gfx_fr_shop_digits.bin : une case vide puis les chiffres 0 à 9 des prix des
+  boutiques (tuiles $20-$2a), repris de gfx_inventory_hud_1 : à part, ils ne gênent plus
+  les dessins de la barre d'état ($2c-$36).
 - gfx/common/gfx_fr_order_icons.bin : sprites 8x16 du choix de partie (ordre des
   deux jeux) : sablier, soleil, flèche, sablier éteint, soleil éteint. Couleurs :
   1 = noir, 2 = rouge, 3 = clair, 0 = transparent.
@@ -148,6 +151,12 @@ write(('seasons', 'gfx_fr_hud_extra.bin'), bytes.fromhex(
     '00e080e080e080e0c060e0a0e0a0e0a0'
     'e0a0e0a0e0a0e02040e080e000e000e0'
 ))
+
+# Prix des boutiques : case vide, puis les chiffres (couleur 3 sur couleur 0)
+DIGITS = ['0000000000000000', '003c666666663c00', '0018381818181800', '003c66063c607e00', '003c660c06663c00',
+          '000c1c3c6c7e0c00', '007c607c06067c00', '003c607c66663c00', '007e060c18181800', '003c663c66663c00',
+          '003c66663e063c00']
+write(('common', 'gfx_fr_shop_digits.bin'), b''.join(bytes([v, v]) for d in DIGITS for v in bytes.fromhex(d)))
 
 # Choix de partie : le dessin de la barre d'état en sprite (rouge -> 2, blanc -> 3,
 # noir -> 1), et sa version « éteinte » (silhouette d'une seule couleur)
