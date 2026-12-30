@@ -19,16 +19,19 @@ REL = os.path.join(ROOT, 'fr', 'release')
 SHOTS = os.path.join(ROOT, 'docs', 'screenshots')
 OUT = os.path.join(ROOT, 'out', 'release')
 VERSION = sys.argv[1] if len(sys.argv) > 1 else '1.0'
-OPTIONS = {o['id']: int(o['offset'], 16) for o in
-           json.load(open(os.path.join(ROOT, 'fr', 'options.json'), encoding='utf-8'))['options']}
+DATA = json.load(open(os.path.join(ROOT, 'fr', 'options.json'), encoding='utf-8'))
+OPTIONS = {o['id']: int(o['offset'], 16) for o in DATA['options']}
+OPTIONS['hud_bottom'] = 0x3ff6      # se choisit dans le jeu ; l'octet donne la place de départ
 
 # Séquences (voir fr/make_previews.py)
 BOOT = 'w1300,pstart,w150'
 NEW_AGES = BOOT + ',pstart,w150,pa,w60,pa,w60,pa,w20,pa,w20,pstart,w30,pa,w90,pa,w60,pa,w200' + ',pa,w50' * 30
 TO_VASU = 'oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10,pa,w90,pa,w40,pa,w300'
 EQUIP = 'mc684=01,mc685=05,mc6af=01,mc6b2=01,oc69a=22,mcbe9=ff,w30'
+# L'écran Progression, puis A sur la 6e ligne : les codes
 TO_TRACKER = ('oc6d1=04,oc6d2=10,m4000=00,oa676=70,oa677=40,m4000=01,oc6dd=c0,'
-              'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w60,pright,w10,pa,w90,pdown,w20,pdown,w40')
+              'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w60,pselect,w200,' + 'pdown,w20,' * 5
+              + 'pa,w150,pdown,w20,pdown,w40')
 MAP_REWARD = 'oc6d1=04,oc6d2=10,m4000=00,oa676=40,m4000=01,mcbca=00,mcc02=00,w30,pselect,w90'
 TO_GBA_SHOP = ('oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w10,pa,w90,pa,w40,pa,'
                'w3,mcc47=81,mcc48=58,mcc4a=45,w300,hup:40,w150')
@@ -96,9 +99,7 @@ def package():
     os.makedirs(OUT, exist_ok=True)
     name = os.path.join(OUT, 'ZeldaOraclesCombined-v%s.zip' % VERSION)
     with zipfile.ZipFile(name, 'w', zipfile.ZIP_DEFLATED) as z:
-        for lang in ('en', 'fr', 'de', 'it', 'es'):
-            z.write(os.path.join(ROOT, 'docs', 'patches', lang + '.bps'),
-                    'Zelda Oracles Combined (%s).bps' % lang.upper())
+        z.write(os.path.join(ROOT, 'docs', 'patches', 'zoc.bps'), 'Zelda Oracles Combined.bps')
         for f in ('readme.txt', 'join_roms.bat', 'join_roms.sh'):
             z.write(os.path.join(REL, f), f)
     print(name, os.path.getsize(name))

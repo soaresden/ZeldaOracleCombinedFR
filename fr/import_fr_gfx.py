@@ -180,4 +180,5 @@ def main():
             print('%-8s %-28s %s' % (game, name, 'recollée + recompressée' if kind == 'bin' else 'copiée'))
 
 
-main()
+if __name__ == '__main__':
+    main()

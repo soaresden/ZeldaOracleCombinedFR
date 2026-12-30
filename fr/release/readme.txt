@@ -11,20 +11,24 @@ shop, with a single shared inventory.
 
 Based on the "crossworld" hack of the oracles-disasm disassembly (Stewmath and
 contributors). The game code is the American one (the disassembly), with the
-texts and images of the European ROMs put back: each ROM holds one language,
-with no language menu at startup.
+texts and images of the European ROMs put back.
+
+The ROM holds all 5 languages. The game asks for yours, and for the place of the
+status bar (top or bottom), at the first start. To change later: Start menu,
+then Select up to the Options page (or hold Select during the startup logos).
 
 
 EASIEST WAY: THE WEB PAGE
 -------------------------
 https://soaresden.github.io/ZeldaOracleCombinedFR/
-Drop your two European ROMs, pick the language and tick the options: the page
-builds the ROM in your browser (nothing is uploaded).
+Drop your two European ROMs and tick the options: the page builds the ROM in
+your browser (nothing is uploaded). It also makes a 2 MB version for MBC3 flash
+carts, in one language.
 
 
 PATCHING BY HAND (BPS)
 ----------------------
-The patches apply to BOTH European ROMs joined end to end (Ages first):
+The patch applies to BOTH European ROMs joined end to end (Ages first):
 
   Legend of Zelda, The - Oracle of Ages (Europe) (En,Fr,De,Es,It).gbc
     2,097,152 bytes  CRC32 5933E3FA
@@ -39,10 +43,10 @@ The patches apply to BOTH European ROMs joined end to end (Ages first):
      SHA-1 B353C8B7EE2A597B4DAC207B02DCABC6BFB8C7C6
    (by hand: copy /b Ages.gbc + Seasons.gbc joined.gbc, or cat Ages.gbc
    Seasons.gbc > joined.gbc)
-2. Apply the BPS patch of your language to that file (Floating IPS, beat, or
-   any BPS patcher). The result is an 8 MB .gbc ROM.
+2. Apply "Zelda Oracles Combined.bps" to that file (Floating IPS, beat, or any
+   BPS patcher). The result is an 8 MB .gbc ROM.
 
-A ROM made from the BPS files has the default options (see below). To change
+A ROM made from the BPS file has the default options (see below). To change
 them, use the web page.
 
 
@@ -71,13 +75,11 @@ Door between the two games:
 - Icons in front of the doors: hourglass = Ages, sun = Seasons [on]
 Secrets between the two games:
 - Automatic secrets between the games: no more copying secrets [on]
-- List of secrets in the Start menu (3rd page, A on the hourglass / season
-  emblem) [on]
 - Rewards to collect marked on the map [off]
 Going for 100%:
 - Nothing is lost for good (100% in a single playthrough): opens the places
   and gives the rings that the order of the two games closed for good [on]
-- 100% counter in the Start menu (3rd page, A on the heart pieces): heart
+- Progress screen in the Start menu (Select, after the 3rd page): heart
   pieces, containers, essences, rings, trading sequence, secrets; A on a row
   lists what is missing with its map square [on]
 - Heart pieces still to collect blinking on the overworld map [off]
@@ -111,12 +113,19 @@ Display and lettering:
 - Tight letters: dialogues take fewer lines [off]
 - Current game icon in the status bar [on]
 - Letters and numbers around the map [on]
-- Status bar at the bottom of the screen, like Link's Awakening [off]
 - Combined Ages + Seasons title screen [on]
 
 
 VERSION HISTORY
 ---------------
+2.4 - All 5 languages in one ROM: you choose yours, and the place of the
+      status bar, in the game. The 100% counter and the list of secrets are now
+      one Progress screen (Start menu: Select, after the 3rd page). File
+      select: Link holds the Rod or the Harp, depending on the first game.
+      Fixed in Seasons: shop prices, stripes in the seed window, the Fool's
+      Ore drawn as the Cape, white line on the pirate ship. In Ages: icons of
+      the Rod and of the Magnetic Gloves. Text of the rings appraised in a
+      dungeon. Reported by Colibri78, thank you!
 2.3 - 3 new options: Gasha Seeds from afar, rings appraised on the spot,
       letters and numbers around the map. The web page keeps your two games
       in your browser, and fits the screen without scrolling. Nothing was
@@ -247,11 +256,18 @@ anglais, francais, allemand, italien ou espagnol (traductions officielles
 europeennes). Le plus simple : la page web ci-dessus (options a cocher).
 
 A la main : coller les deux ROMs europeennes (Ages puis Seasons) avec
-join_roms.bat / join_roms.sh, puis appliquer le patch BPS de sa langue.
+join_roms.bat / join_roms.sh, puis appliquer "Zelda Oracles Combined.bps".
 Le jeu est construit sur la version americaine (desassemblage oracles-disasm)
-avec les textes et images europeens : une seule langue par ROM.
+avec les textes et images europeens. Les 5 langues sont dans la ROM : le jeu
+demande la sienne, et la place de la barre, au premier demarrage (ensuite : menu
+Start, puis Select jusqu'a la page Options).
 
-Versions : 2.3 = 3 nouvelles options : graines Gasha à distance, anneaux
+Versions : 2.4 = les 5 langues dans une seule ROM, choisies dans le jeu avec la
+place de la barre ; ecran Progression (compteur 100 % et liste des codes) avec
+Select, apres la 3e page ; prix des boutiques de Seasons, fenetre des graines,
+Minerai Fou, ligne blanche du bateau des pirates, icones de la Baguette et des
+Gants Magnetiques, texte des anneaux evalues dans un donjon ;
+2.3 = 3 nouvelles options : graines Gasha à distance, anneaux
 évalués sur place, lettres et numéros autour de la carte ; la page web garde
 les deux jeux dans le navigateur ;
 2.2.2 = lettres resserrées : le jeu pouvait se figer pendant un

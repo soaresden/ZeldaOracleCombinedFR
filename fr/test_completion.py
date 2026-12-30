@@ -3,8 +3,9 @@ dans les deux jeux (PyBoy).
 
 Dans une nouvelle partie, le test met des drapeaux connus (quarts de cœur,
 réceptacles, essences, bagues, quête d'échange), puis :
-1. ouvre le menu (Start, 3e page, A sur les quarts de cœur) et vérifie le
-   total fait (wFrCompDone) ;
+1. ouvre l'écran Progression (Start, puis Select après la 3e page) et vérifie
+   le total fait (wFrCompDone), puis le tour complet : liste des codes, B,
+   Select vers les options, Select vers l'inventaire ;
 2. ouvre la liste de chaque catégorie et vérifie le nombre de choses qui
    manquent et les lignes affichées (wFrCompRowEntries), pages comprises ;
 3. ouvre la carte et compte les cœurs (sprites $6c) : un par quart pas pris
@@ -23,7 +24,7 @@ import test_items as ti
 from make_completion import HEARTS, CONTAINERS, ESSENCES, RINGS, TRADE
 
 OUT = os.path.join(ti.ROOT, 'out', 'test_completion')
-TO_MENU = 'w10,pstart,w60,pselect,w60,pselect,w60,pright,w10,pdown,w20,pa,w150'
+TO_MENU = 'w10,pstart,w60,pselect,w60,pselect,w60,pselect,w200'
 ROWS = 11
 HEART_TILE = 0x6c
 
@@ -61,7 +62,7 @@ def setup(r):
 
 
 def open_completion(r):
-    r.run(TO_MENU)   # le vrai chemin : Start, 3e page, A sur les quarts de cœur
+    r.run(TO_MENU)   # le vrai chemin : Start, puis Select après la 3e page
 
 
 def open_map(r):
@@ -193,6 +194,25 @@ def test_game(game, problems):
         r.run('pb,w150')
         st = state(r)
         check(problems, st['mode'] == 0, '%s : B revient au résumé' % game)
+
+    # Les codes : A sur la 6e ligne, B revient ici ; Select : options, puis inventaire
+    where = lambda: (r.pb.memory[r.addr('wOpenedMenuType')], r.pb.memory[r.addr('wSubmenuState')])
+    r.run('pdown,w20,' * 5 + 'pa,w150')
+    check(problems, where() == (0x0a, 0xff), '%s : A sur les codes ouvre leur liste' % game)
+    shot(r, 'codes')
+    r.run('pb,w150')
+    check(problems, where() == (0x0a, 0xfe) and state(r)['mode'] == 0, '%s : B revient des codes à la progression' % game)
+    r.run('pselect,w150')
+    check(problems, where()[0] == 0x0b, '%s : Select passe aux options' % game)
+    r.run('pselect,w150')
+    check(problems, where()[0] == 0x01, '%s : Select revient à l\'inventaire' % game)
+    # A sur le logo et sur les quarts de cœur n'ouvre plus rien
+    r.run('pselect,w60,pselect,w60,pright,w10,pa,w90')
+    check(problems, where()[0] == 0x01, '%s : A sur le logo n\'ouvre rien' % game)
+    r.run('pdown,w20,pa,w90')
+    check(problems, where()[0] == 0x01, '%s : A sur les quarts n\'ouvre rien' % game)
+    r.run('pselect,w200')
+    check(problems, where() == (0x0a, 0xfe), '%s : retour à la progression' % game)
 
     r.pb.memory[0, 0x3ffa] = 1   # OPT_MAP_HEARTS, décochée par défaut depuis la v1.7
     # Carte : un cœur par quart fixe pas pris sur cette carte (mode 0)

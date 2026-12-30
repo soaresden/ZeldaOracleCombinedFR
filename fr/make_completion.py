@@ -30,15 +30,15 @@ BOX = 11    # caractères visibles d'une ligne du cadre du bas
 # aide du cadre du bas, noms des époques (cadre du bas, 11 max)
 TEXTS = {
     'en': dict(labels=['Heart pcs.', 'Containers', 'Essences', 'Rings', 'Trading', 'Secrets', 'Total'],
-               done='All done!', hint=('A = list', ''), eras=('Present', 'Past')),
+               done='All done!', hint='A = list', eras=('Present', 'Past')),
     'fr': dict(labels=['Quarts', 'Réceptacle', 'Essences', 'Anneaux', 'Echanges', 'Secrets', 'Total'],
-               done='Tout est fait!', hint=('A = liste', ''), eras=('Présent', 'Passé')),
+               done='Tout est fait!', hint='A = liste', eras=('Présent', 'Passé')),
     'de': dict(labels=['Herzteile', 'Herzcont.', 'Essenzen', 'Ringe', 'Tausch', 'Geheimn.', 'Gesamt'],
-               done='Alles erledigt!', hint=('A = Liste', ''), eras=('Gegenwart', 'Vergangenh.')),
+               done='Alles erledigt!', hint='A = Liste', eras=('Gegenwart', 'Vergangenh.')),
     'it': dict(labels=['Pz. cuore', 'Contenit.', 'Essenze', 'Anelli', 'Scambi', 'Segreti', 'Totale'],
-               done='Tutto fatto!', hint=('A = lista', ''), eras=('Presente', 'Passato')),
+               done='Tutto fatto!', hint='A = lista', eras=('Presente', 'Passato')),
     'es': dict(labels=['Piezas', 'Contened.', 'Esencias', 'Anillos', 'Trueques', 'Secretos', 'Total'],
-               done='Completo!', hint=('A = lista', ''), eras=('Presente', 'Pasado')),
+               done='Completo!', hint='A = lista', eras=('Presente', 'Pasado')),
 }
 SEASONS_MAPS = ('Holodrum', 'Subrosia')
 
@@ -301,7 +301,11 @@ def main():
     assert len(encode(t['done'])) <= ROW
     lines.append(db(encode(t['done']) + [0]))
     lines.append('frCompHintBox:')
-    lines.append(db(line_box(bytes(encode(t['hint'][0])), bytes(encode(t['hint'][1])))))
+    box = line_box(bytes(encode(t['hint'])))
+    if not NO_SECRETS:      # 2e ligne : « Total  17% », le jeu écrit le nombre (frCompletion_printBox)
+        box[12:] = list(encode(t['labels'][6].rjust(6) + '    % '))
+    assert len(box) == 24
+    lines.append(db(box))
     lines.append('')
     lines.append('frCompStrings:')
     for data, label in strings.items():

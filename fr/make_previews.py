@@ -22,8 +22,9 @@ from pyboy import PyBoy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'docs', 'previews')
-OPTIONS = {o['id']: int(o['offset'], 16) for o in
-           json.load(open(os.path.join(ROOT, 'fr', 'options.json'), encoding='utf-8'))['options']}
+DATA = json.load(open(os.path.join(ROOT, 'fr', 'options.json'), encoding='utf-8'))
+OPTIONS = {o['id']: int(o['offset'], 16) for o in DATA['options']}
+OPTIONS['hud_bottom'] = 0x3ff6      # se choisit dans le jeu ; l'octet donne la place de départ
 SYMS = {}
 for line in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym')):
     m = re.match(r'([0-9a-f]{2}):([0-9a-f]{4}) (\S+)', line)
@@ -48,16 +49,12 @@ TO_GBA_SHOP = ('oc6d1=04,oc758=10,mcbca=00,mcc02=00,w30,pselect,w120,mcbb6=58,w1
 TO_HEROS_CAVE = 'mcc47=80,mcc48=48,mcc49=01,mcc4a=45,mcc4b=03,w250'
 # Épée et bouclier équipés (icônes A/B de la barre)
 EQUIP = 'mc684=01,mc685=05,mc6af=01,mc6b2=01,oc69a=22,mcbe9=ff,w30'
-# Ages fini, 3 échanges à des étapes différentes (fini, Farore, récompense),
-# menu Start page 3 avec le curseur sur le sablier
-TO_TRACKER = ('oc6d1=04,oc6d2=10,m4000=00,oa676=70,oa677=40,m4000=01,oc6dd=c0,'
-              'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w60,pright,w10')
 # Carte avec les quarts de cœur pas encore pris (cœurs clignotants)
 MAP_HEARTS = 'oc6d1=04,mcbca=00,mcc02=00,w30,pselect,w150'
 # Une partie un peu avancée (quarts, réceptacle, essence, bagues, objet d'échange),
-# menu Start page 3, A sur les quarts de cœur
+# menu Start, 3e page, puis (avec l'option) l'écran Progression
 TO_COMPLETION = ('oc6d1=04,oc70d=20,oc78b=20,oc913=20,oc6bf=01,oc616=0b,mc6c0=02,oc6a2=02,'
-                 'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w60,pright,w10,pdown,w20,pa,w150')
+                 'mcbca=00,mcc02=00,w10,pstart,w60,pselect,w60,pselect,w90')
 # Entrée d'un donjon (4:24), et salle du portail des boss (4:04)
 TO_DUNGEON = 'mcc47=84,mcc48=24,mcc49=01,mcc4a=75,mcc4b=03,w250'
 TO_PORTAL = 'hup:24'
@@ -241,16 +238,9 @@ def main(langs):
         g = Game(rom(lang), {'linked_warning': True}).run(
             NEW_AGES + ',' + TO_VASU + ',hright:22,hdown:60,w250,pa,w250,pa,w300' + extra)
         g.shot('linked_warning_on_' + lang).stop()
-        # Suivi des codes (curseur sur Troy : récompense à récupérer) ; sans
-        # l'option, A sur le sablier ne fait rien
-        g = Game(rom(lang), {'secrets_tracker': True}).run(
-            NEW_AGES + ',' + TO_TRACKER + ',pa,w90,pdown,w20,pdown,w40')
-        g.shot('secrets_tracker_on_' + lang).stop()
-        g = Game(rom(lang), {'secrets_tracker': False}).run(NEW_AGES + ',' + TO_TRACKER + ',pa,w60')
-        g.shot('secrets_tracker_off_' + lang).stop()
-        # Suivi 100 % (résumé) ; sans l'option, A sur les quarts ne fait rien
+        # Écran Progression ; sans l'option, la 3e page est la dernière avant les options
         for on in (True, False):
-            g = Game(rom(lang), {'completion': on}).run(NEW_AGES + ',' + TO_COMPLETION)
+            g = Game(rom(lang), {'completion': on}).run(NEW_AGES + ',' + TO_COMPLETION + (',pselect,w200' if on else ''))
             g.shot('completion_%s_%s' % ('on' if on else 'off', lang)).stop()
         # Écran de saisie d'un code (ce qu'on évite avec les codes automatiques)
         g = Game(rom(lang), {}).run(NEW_AGES).open_secret_menu().run('w120')

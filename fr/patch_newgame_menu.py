@@ -191,4 +191,5 @@ def main():
     print('menu nouvelle partie : AGES -> SEASONS / SEASONS -> AGES')
 
 
-main()
+if __name__ == '__main__':
+    main()

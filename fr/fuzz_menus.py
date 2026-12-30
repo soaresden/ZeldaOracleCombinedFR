@@ -1,5 +1,5 @@
 """Fuzz des menus : appuie au hasard sur les boutons (menu Start, carte, Select,
-raccourci Vasu, suivi des codes, boîte à bagues...) et s'arrête dès qu'un objet
+raccourci Vasu, progression, options, boîte à bagues...) et s'arrête dès qu'un objet
 qui n'était pas là apparaît dans l'inventaire (équiper ne fait qu'échanger les
 objets entre eux). Affiche alors les dernières actions pour les rejouer.
 

@@ -1,0 +1,156 @@
+# La page « Options » du jeu (fr/make_settings.py) : les cinq drapeaux et deux petits écrans.
+# Dessins repris de Zelda Gulls of Life (même auteur).
+# Drapeaux, 24 x 16 : w blanc, b bleu, r rouge, g vert, y jaune, k noir (les couleurs : COLORS, dans l'outil).
+
+# Royaume-Uni
+@en 24x16
+wwwwwwwwwwwwwwwwwwwwwwww
+wrrwwbbbbbwrrwbbbbbwwrrw
+wwwrrwwbbbwrrwbbbwwrrwww
+wbbwwrrwwbwrrwbwwrrwwbbw
+wbbbbwwrrwwrrwwrrwwbbbbw
+wbbbbbbwwrwrrwrwwbbbbbbw
+wwwwwwwwwwwrrwwwwwwwwwww
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wwwwwwwwwwwrrwwwwwwwwwww
+wbbbbbbwwrwrrwrwwbbbbbbw
+wbbbbwwrrwwrrwwrrwwbbbbw
+wbbwwrrwwbwrrwbwwrrwwbbw
+wwwrrwwbbbwrrwbbbwwrrwww
+wrrwwbbbbbwrrwbbbbbwwrrw
+wwwwwwwwwwwwwwwwwwwwwwww
+
+# France
+@fr 24x16
+wwwwwwwwwwwwwwwwwwwwwwww
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wbbbbbbbwwwwwwwwrrrrrrrw
+wwwwwwwwwwwwwwwwwwwwwwww
+
+# Allemagne
+@de 24x16
+wwwwwwwwwwwwwwwwwwwwwwww
+wkkkkkkkkkkkkkkkkkkkkkkw
+wkkkkkkkkkkkkkkkkkkkkkkw
+wkkkkkkkkkkkkkkkkkkkkkkw
+wkkkkkkkkkkkkkkkkkkkkkkw
+wkkkkkkkkkkkkkkkkkkkkkkw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wyyyyyyyyyyyyyyyyyyyyyyw
+wyyyyyyyyyyyyyyyyyyyyyyw
+wyyyyyyyyyyyyyyyyyyyyyyw
+wyyyyyyyyyyyyyyyyyyyyyyw
+wyyyyyyyyyyyyyyyyyyyyyyw
+wwwwwwwwwwwwwwwwwwwwwwww
+
+# Italie
+@it 24x16
+wwwwwwwwwwwwwwwwwwwwwwww
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wgggggggwwwwwwwwrrrrrrrw
+wwwwwwwwwwwwwwwwwwwwwwww
+
+# Espagne
+@es 24x16
+wwwwwwwwwwwwwwwwwwwwwwww
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wyyyyyryyryyyyyyyyyyyyyw
+wyyyyyrrrryyyyyyyyyyyyyw
+wyyyyrwrrwryyyyyyyyyyyyw
+wyyyyrrwwrryyyyyyyyyyyyw
+wyyyyyrrrryyyyyyyyyyyyyw
+wyyyyyyrryyyyyyyyyyyyyyw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrrrrrrrrrw
+wwwwwwwwwwwwwwwwwwwwwwww
+
+# Le petit écran du jeu, 48 x 40 : la barre d'état (8 lignes), à poser en haut ou en bas, et l'image (32 lignes).
+# barre : . beige, r rouge, b bleu, k noir ; image : . sable, v vert, b mer, k noir
+
+@barre 48x8
+................................................
+.kkk..k....k...kk..........rr.rr..rr.rr..rr.rr..
+.k.k..k...k.k..kk....b.....rrrrr..rrrrr..rrrrr..
+.kk...k...kkk.kkk...bbb....rrrrr..rrrrr..rrrrr..
+.k.k.kkk..k.k.k......b......rrr....rrr....rrr...
+.kkk..k...k.k.k..............r......r......r....
+................................................
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+
+@image 48x32
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvkkkkvvvvvkkkkvvvvvkkkkvvvvvvvvkkkkkkkkvvvvvvv
+vvkvvvvkvvvkvvvvkvvvkvvvvkvvvvvvkbbbbbbbbkvvvvvv
+vkvv.vvvkvkvv.vvvkvkvv.vvvkvvvvkbbbbbbbbbbkvvvvv
+vkv.vvvvkvkv.vvvvkvkv.vvvvkvvvvkkkkkkkkkkkkvvvvv
+vkvvvvvvkvkvvvvvvkvkvvvvvvkvvvvvk........kvvvvvv
+vvkvvvvkvvvkvvvvkvvvkvvvvkvvvvvvk..kkk...kvvvvvv
+vvvkkkkvvvvvkkkkvvvvvkkkkvvvvvvvk..k.k.k.kvvvvvv
+vvvvkkvvvvvvvkkvvvvvvvkkvvvvvvvvk..k.k...kvvvvvv
+vvvkkkkvvvvvvvvvvvvvvvvvvvvvvvvvkkkkkkkkkkvvvvvv
+vvkvvvvkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vkvv.vvvkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+.kv.vvvvkvv..vv..vv..vv..vv..vv..vv..vv..vv..vv.
+.kvvvvvvk.......................................
+..kvvvvk........................................
+...kkkk...............kkkk......................
+....kk...............kvvvvk...k...........bbbbbb
+....................kvvvvvvk.............bbbbbbb
+....................kk....kk............bbbbbbbb
+....................k.k..k.k...........bbbbbbbbb
+..........k..........k....k...........bbbbbbbbbb
+.....................kvvvvk..........bbbbbbbbbbb
+....................k.vvvv.k........bbbb..bbbbbb
+.....................kvkkvk........bbbbbbb.bbbbb
+....k................kk..kk.......bbbbbbbbbbbbbb
+.................................bbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbb
+..............k................bbbbbbbbbbbbbbbbb
+..............................bbbbbb..bbbbbbbbbb
+.............................bbbbbbbbb.bbbb..bbb
+............................bbbbbbbbbbbbbbbbb.bb
+...........................bbbbbbbbbbbbbbbbbbbbb
+
+# Le coin du cadre, autour du choix (d or, D clair, k noir)
+@coin 8x8
+.kkkkkk.
+kDDDDDDk
+kDddddk.
+kDdkkk..
+kDdk....
+kDdk....
+kDk.....
+.k......
