@@ -106,6 +106,7 @@ def package():
     print(name, os.path.getsize(name))
 
 
-if '--no-shots' not in sys.argv:
-    screenshots()
-package()
+if __name__ == '__main__':
+    if '--no-shots' not in sys.argv:
+        screenshots()
+    package()
