@@ -14,61 +14,61 @@
   },
   "game": {
     "file": "patches/zoc.bps",
-    "size": 1706434,
-    "targetCrc32": "46e4ffe2"
+    "size": 1706816,
+    "targetCrc32": "35b709ff"
   },
   "patches": {
     "en": {
       "file": "patches/en.bps",
-      "size": 1706434,
-      "targetCrc32": "46e4ffe2"
+      "size": 1706816,
+      "targetCrc32": "35b709ff"
     },
     "fr": {
       "file": "patches/fr.bps",
-      "size": 1706434,
-      "targetCrc32": "46e4ffe2"
+      "size": 1706816,
+      "targetCrc32": "35b709ff"
     },
     "de": {
       "file": "patches/de.bps",
-      "size": 1706434,
-      "targetCrc32": "46e4ffe2"
+      "size": 1706816,
+      "targetCrc32": "35b709ff"
     },
     "it": {
       "file": "patches/it.bps",
-      "size": 1706434,
-      "targetCrc32": "46e4ffe2"
+      "size": 1706816,
+      "targetCrc32": "35b709ff"
     },
     "es": {
       "file": "patches/es.bps",
-      "size": 1706434,
-      "targetCrc32": "46e4ffe2"
+      "size": 1706816,
+      "targetCrc32": "35b709ff"
     }
   },
   "mbc3": {
     "en": {
       "file": "patches/mbc3-en.bps",
-      "size": 555298,
-      "targetCrc32": "69bd3005"
+      "size": 555683,
+      "targetCrc32": "5a5ca672"
     },
     "fr": {
       "file": "patches/mbc3-fr.bps",
-      "size": 556310,
-      "targetCrc32": "0f7d46e1"
+      "size": 556695,
+      "targetCrc32": "bf08a0ed"
     },
     "de": {
       "file": "patches/mbc3-de.bps",
-      "size": 581695,
-      "targetCrc32": "0cff848d"
+      "size": 582080,
+      "targetCrc32": "ed376e9d"
     },
     "it": {
       "file": "patches/mbc3-it.bps",
-      "size": 551553,
-      "targetCrc32": "5ae77f52"
+      "size": 551939,
+      "targetCrc32": "97f9477c"
     },
     "es": {
       "file": "patches/mbc3-es.bps",
-      "size": 561873,
-      "targetCrc32": "73ba91cd"
+      "size": 562258,
+      "targetCrc32": "86bbf010"
     }
   }
 }

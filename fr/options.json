@@ -448,8 +448,8 @@
       "default": false,
       "fr": "Lettres resserrées",
       "en": "Tight letters",
-      "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre :\n- les dialogues tiennent sur moins de lignes\n- le dessin des lettres ne change pas\n> Idée des versions Redux de ShadowOne333",
-      "enDesc": "Letters follow each other without wide gaps, like in a book:\n- dialogues take fewer lines\n- the letters themselves are unchanged\n> An idea from ShadowOne333's Redux versions",
+      "frDesc": "Les lettres se suivent sans grand vide entre elles, comme dans un livre :\n- les dialogues tiennent sur moins de lignes\n- le texte qui défile dans le menu Start est resserré aussi\n- le dessin des lettres ne change pas\n> Idée des versions Redux de ShadowOne333",
+      "enDesc": "Letters follow each other without wide gaps, like in a book:\n- dialogues take fewer lines\n- the scrolling text of the Start menu is tight too\n- the letters themselves are unchanged\n> An idea from ShadowOne333's Redux versions",
       "preview": {
         "on": "tight_text_on_{lang}.png",
         "off": "tight_text_off_{lang}.png"

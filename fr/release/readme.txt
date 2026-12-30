@@ -122,6 +122,9 @@ VERSION HISTORY
       status bar, in the game. The 100% counter and the list of secrets are now
       one Progress screen (Start menu: Select, after the 3rd page). File
       select: Link holds the Rod or the Harp, depending on the first game.
+      Tight letters: the text of the Start menu too.
+      Fixed: the Great Fairy could freeze the game when Link had more than 16
+      hearts and very little health left.
       Fixed in Seasons: shop prices, stripes in the seed window, the Fool's
       Ore drawn as the Cape, white line on the pirate ship. In Ages: icons of
       the Rod and of the Magnetic Gloves. Text of the rings appraised in a
@@ -264,7 +267,8 @@ Start, puis Select jusqu'a la page Options).
 
 Versions : 2.4 = les 5 langues dans une seule ROM, choisies dans le jeu avec la
 place de la barre ; ecran Progression (compteur 100 % et liste des codes) avec
-Select, apres la 3e page ; prix des boutiques de Seasons, fenetre des graines,
+Select, apres la 3e page ; lettres resserrees aussi dans le menu Start ; Grande
+Fee : plus de blocage avec plus de 16 coeurs ; prix des boutiques de Seasons, fenetre des graines,
 Minerai Fou, ligne blanche du bateau des pirates, icones de la Baguette et des
 Gants Magnetiques, texte des anneaux evalues dans un donjon ;
 2.3 = 3 nouvelles options : graines Gasha à distance, anneaux

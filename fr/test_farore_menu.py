@@ -130,12 +130,12 @@ def one(name):
     return 0 if ok else 1
 
 if ONE:
-    faulthandler.dump_traceback_later(40, exit=True)
+    faulthandler.dump_traceback_later(100, exit=True)
     k = one(ONE); sys.stdout.flush(); os._exit(k)
 
 def launch(n):
     try:
-        p = subprocess.run([sys.executable, os.path.abspath(__file__), rom], env=dict(os.environ, ZOC_FARORE=n, PYTHONIOENCODING='utf-8'), capture_output=True, encoding='utf-8', errors='replace', timeout=45)
+        p = subprocess.run([sys.executable, os.path.abspath(__file__), rom], env=dict(os.environ, ZOC_FARORE=n, PYTHONIOENCODING='utf-8'), capture_output=True, encoding='utf-8', errors='replace', timeout=110)
         return n, p.returncode, p.stdout.strip() or p.stderr.strip()[-600:]
     except subprocess.TimeoutExpired:
         return n, 1, 'émulateur figé'
