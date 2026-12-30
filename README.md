@@ -14,26 +14,32 @@ ajoute des améliorations de confort qu'on choisit à la génération.
 > **Base américaine.** Le jeu reste construit sur la **version américaine** : le
 > code est celui du désassemblage oracles-disasm (fait à partir des ROMs US),
 > dans lequel on remet les textes et les images des ROMs européennes. La ROM
-> générée contient donc **une seule langue**, choisie sur la page, sans menu de
-> langue au démarrage comme dans les versions européennes.
+> générée contient **les 5 langues** : on choisit la sienne au premier démarrage.
 
 ## 👉 Fabriquer sa ROM : [la page web](https://soaresden.github.io/ZeldaOracleCombinedFR/)
 
 On y dépose ses deux ROMs **Europe** (Oracle of Ages et Oracle of Seasons,
-En,Fr,De,Es,It ; en `.gbc` ou directement en `.zip`), on choisit la langue et
-les options, et la page fabrique la
-ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est distribuée ici.
+En,Fr,De,Es,It ; en `.gbc` ou directement en `.zip`), on coche les options, et la
+page fabrique la ROM dans le navigateur (rien n'est envoyé). Aucune ROM n'est
+distribuée ici.
+
+**La langue et la place de la barre d'état se choisissent dans le jeu** :
+
+- au premier démarrage, le jeu les demande ;
+- ensuite : menu Start, puis Select jusqu'à la page Options ;
+- ou garder Select appuyé pendant les logos du démarrage.
 
 La version **Cartouche flash 2 Mo (MBC3)** contient les deux jeux dans la
 langue de ton choix parmi les cinq, avec toutes les options, même les lettres
-resserrées.
+resserrées. Il n'y a pas la place pour les cinq langues : c'est la seule où la
+langue se choisit sur la page.
 
 ## Sur Android : [l'appli](https://github.com/soaresden/ZeldaOracleCombinedFR/releases/latest/download/ZeldaOracles-android.apk)
 
 ![L'appli : l'écran titre, les options, le jeu en paysage](android/captures.png)
 
 - Elle demande tes deux ROMs **Europe** une seule fois, puis fabrique le jeu toute seule (aucun jeu dedans).
-- La langue et toutes les options se changent à tout moment, sans perdre sa partie.
+- Toutes les options se changent à tout moment, sans perdre sa partie ; la langue et la barre, dans le jeu.
 - Écran tactile ou manette (boutons au choix, retour en arrière, avance rapide), 4 sauvegardes instantanées, import et export du `.sav`.
 - Les nouvelles versions du jeu s'installent depuis la pause.
 
@@ -88,11 +94,10 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | Icônes des portes | Sablier (vers Ages) et soleil (vers Seasons) gravés sur la dalle devant les portes. |
 | **Les codes entre les deux jeux** | |
 | Codes transmis tout seuls | Plus besoin de recopier les codes : quand un personnage demande le code donné dans l'autre aventure, il est transmis tout seul (Farore aussi). |
-| Liste des codes | Menu Start, 3e page : A sur le sablier (Ages) ou l'emblème des saisons (Seasons). Où en est chacun des 10 codes :<br>• pas encore reçu<br>• récompense à récupérer<br>• Farore à voir<br>• terminé<br>Dans la première aventure, la liste s'ouvre une fois celle-ci finie. |
 | Récompenses des codes sur la carte | Un cercle clignote sur la carte :<br>• première aventure finie : là où un personnage a un objet à donner<br>• partie liée : chez Farore, quand un code de retour est prêt |
 | **Finir à 100 %** | |
 | Rien n'est perdu pour toujours | Dans les jeux d'origine, finir un jeu avant l'autre fermait des lieux et faisait perdre 4 anneaux. Ici, une seule partie suffit pour tout trouver :<br>• Grotte du Héros : ouverte dès la première aventure (dans Seasons, la seconde grotte remplace la première une fois ses 3 coffres ouverts)<br>• Mers des Tempêtes d'Ages : les deux s'ouvrent, la seconde après le départ des pirates<br>• 4 anneaux perdus : donnés en plus par Mamamu, Plen, le maître plongeur et la fée du temple<br>• Anneau de la Victoire : donné par Vasu une fois Ganon vaincu<br>D'après les recherches de d0k3. |
-| Compteur 100 % | Menu Start, 3e page : A sur les quarts de cœur. Ce que tu as déjà, et le pourcentage total :<br>• quarts et réceptacles de cœur<br>• essences<br>• anneaux<br>• quête d'échange, et où aller ensuite<br>• codes entre les jeux<br>A sur une ligne montre ce qui manque, avec la case de la carte (◄ ► pour les pages). |
+| Écran Progression | Un écran de plus dans le menu Start : Select, après la 3e page. Ce que tu as déjà, et le pourcentage total :<br>• quarts et réceptacles de cœur<br>• essences<br>• anneaux<br>• quête d'échange, et où aller ensuite<br>• codes entre les jeux<br>A sur une ligne montre ce qui manque, avec la case de la carte (◄ ► pour les pages). Sur les codes : où en est chacun des 10 (pas encore reçu, récompense à récupérer, Farore à voir, terminé) ; dans la première aventure, cette liste s'ouvre une fois celle-ci finie. |
 | Quarts de cœur sur la carte | Un cœur clignote sur la carte du monde partout où un quart de cœur attend encore (grottes : sur la case de l'entrée) ; il disparaît une fois pris. |
 | Terre meuble sur la carte | Une pousse clignote sur la carte là où on peut encore planter une Graine Gasha (cases déjà visitées seulement). |
 | **Confort de jeu** | |
@@ -111,12 +116,15 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | **Affichage et écriture** | |
 | Lettres resserrées | Les lettres se suivent sans grand vide entre elles : les dialogues tiennent sur moins de lignes. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
-| Barre d'état en bas | Comme dans Link's Awakening (en haut par défaut) : la barre est en bas partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte. |
+| Barre d'état en bas | Se choisit **dans le jeu**, avec la langue. Comme dans Link's Awakening (en haut par défaut) : la barre est en bas partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte. |
 | Écran titre combiné | Logo, bandeaux AGES et SEASONS en diagonale sur fond orange / bleu. Sinon, titre d'Ages. |
 
 Les options sont des octets de la ROM (table à `$3FF0`, signature
 `ZOCFROPT` à `$3FE0`, voir `fr/options.json`) : la page les écrit selon les
-cases cochées, le jeu les lit. Une seule ROM, un patch par langue.
+cases cochées, le jeu les lit. Une seule ROM, un seul patch, 5 langues.
+
+La langue et la place de la barre, choisies dans le jeu, sont gardées dans la mémoire de
+la cartouche (banque 2, `$BFF0`), à part des sauvegardes.
 
 ## Jeux séparés
 
@@ -136,17 +144,18 @@ combined. Compilation : `./build_hud_all.sh`.
 
 | Quoi | Comment |
 | --- | --- |
+| Les 5 langues dans une ROM | `fr/make_langs.py` : l'anglais à la place habituelle du désassemblage, les quatre autres dans `oracles-disasm/lang/<langue>/` ; il appelle les scripts ci-dessous pour chacune. Page de réglages : `fr/make_settings.py` (drapeaux, `fr/reglages.txt`) et `code/crossworldSettings.s`. |
 | Textes (≈ 4 100) | `fr/make_fr_text.py --lang=xx` extrait la langue choisie des ROMs EU (ordre réel : EN FR DE IT ES, voir `fr/lang.py`). Les ~60 textes ajoutés par le hack sont des copies de textes de l'autre jeu. Textes propres au projet : `fr/extra_text.yaml`, en 5 langues. |
-| Images avec du texte | `fr/import_fr_gfx.py --lang=xx` : menus, sélection de fichier, sauvegarde, Game Over, secrets, cartes-titres des donjons, « À suivre… » (en-têtes à 5 langues des ROMs EU). |
+| Images avec du texte | `fr/import_fr_gfx.py --lang=xx` : menus, sélection de fichier, sauvegarde, Game Over, secrets, cartes-titres des donjons, « À suivre… » (en-têtes à 5 langues des ROMs EU). `fr/make_progress_title.py` : le titre de l'écran Progression, avec les lettres de ces images. |
 | Liste des secrets | `fr/make_secret_names.py --lang=xx` : noms de la liste de Farore (traduits dans les ROMs EU) et textes du suivi des codes. |
 | Menu AGES / SEASONS | `fr/patch_newgame_menu.py` : lettres du menu posées sur les boutons, pour les 5 langues. |
 | Police | `fr/import_fr_font.py` : police européenne (glyphes accentués en plus). |
 | Titre, icônes | `fr/import_title.py` (`fr/title_combined.png`, voir `fr/title_src/`), `fr/make_hud_icons.py`. |
 | Code | Branche [`fr/crossworld1`](https://github.com/soaresden/oracles-disasm/tree/fr/crossworld1) du fork : 3e base de texte (la VF ne tient pas dans l'adressage US), options, menus, icônes, avertissement, codes automatiques, marqueurs, suivi des codes (liste de Farore déplacée hors de la banque 2), corrections. |
-| Tests | `fr/test_items.py` (PyBoy) : dans les deux jeux, chaque objet donné comme le jeu le fait, avec un niveau 0, objets de donjon (carte, boussole, clés) dans les 8 donjons, puis après un aller-retour entre les jeux ; vérifie l'inventaire et l'affichage du menu. `fr/fuzz_menus.py` : appuis au hasard dans les menus (carte, Select, raccourci Vasu, suivi, bagues) en surveillant qu'aucun objet n'apparaisse ou ne disparaisse. `fr/test_completion.py` : suivi 100 % et cœurs sur la carte. `fr/test_secrets_max.py` : secrets de retour de Farore et Tingle avec un équipement déjà au maximum, bip de vie faible au-delà de 16 cœurs. `fr/test_nage.py` : la nage avec le costume de sirène, en tapotant et en gardant la direction appuyée, option coupée puis active. `fr/test_fins.py` : fin des deux aventures, ce qu'elle écrit dans la sauvegarde. `fr/test_gasha.py` : graines Gasha à distance (liste, carte, plantation, récolte). `fr/test_anneaux.py` : les 64 anneaux évalués sur place. `fr/test_page.html` : la page web tient dans l'écran, sans défilement, sur 17 tailles. `build.sh` s'arrête si la banque 0 (commune aux deux jeux) diffère entre Ages et Seasons. |
+| Tests | `fr/test_tout.py` les lance tous, 4 à la fois (`python fr/test_tout.py out fr,de`). `fr/test_items.py` (PyBoy) : dans les deux jeux, chaque objet donné comme le jeu le fait, avec un niveau 0, objets de donjon (carte, boussole, clés) dans les 8 donjons, puis après un aller-retour entre les jeux ; vérifie l'inventaire et l'affichage du menu. `fr/fuzz_menus.py` : appuis au hasard dans les menus (carte, Select, raccourci Vasu, suivi, bagues) en surveillant qu'aucun objet n'apparaisse ou ne disparaisse. `fr/test_completion.py` : écran Progression et cœurs sur la carte. `fr/test_settings.py` : langue et barre choisies dans le jeu, gardées après extinction. `fr/test_secrets_max.py` : secrets de retour de Farore et Tingle avec un équipement déjà au maximum, bip de vie faible au-delà de 16 cœurs. `fr/test_nage.py` : la nage avec le costume de sirène, en tapotant et en gardant la direction appuyée, option coupée puis active. `fr/test_fins.py` : fin des deux aventures, ce qu'elle écrit dans la sauvegarde. `fr/test_gasha.py` : graines Gasha à distance (liste, carte, plantation, récolte). `fr/test_anneaux.py` : les 64 anneaux évalués sur place. `fr/test_page.html` : la page web tient dans l'écran, sans défilement, sur 17 tailles. `build.sh` s'arrête si la banque 0 (commune aux deux jeux) diffère entre Ages et Seasons. |
 | Images de la page | `fr/make_previews.py` (captures) et `fr/make_gifs.py` (images animées), jouées dans PyBoy. |
-| Publication | `fr/make_release.py` : captures 160×144 et zip (patchs, lisez-moi, scripts pour coller les ROMs). |
-| Patchs | `fr/bps.py`, `fr/make_patches.py` : patch BPS par langue, de « ROM Ages EU + ROM Seasons EU » vers la ROM finale (`docs/patches/`). |
+| Publication | `fr/make_release.py` : captures 160×144 et zip (patch, lisez-moi, scripts pour coller les ROMs). |
+| Patchs | `fr/bps.py`, `fr/make_patches.py` : un patch BPS, de « ROM Ages EU + ROM Seasons EU » vers la ROM finale (`docs/patches/`). |
 
 ## Compiler soi-même (Windows)
 
@@ -163,15 +172,14 @@ Prérequis : [MSYS2](https://www.msys2.org/) dans `C:\msys64` (avec `cmake`,
 ./build.sh
 ```
 
-La ROM (française) sort dans `out/combined.gbc` (ou `OUT_NAME=...`). Pour
-compiler les 5 langues et refaire les patchs de la page :
+La ROM sort dans `out/combined.gbc` (ou `OUT_NAME=...`). Pour regénérer les 5
+langues, compiler, et refaire le patch et les images de la page :
 
 ```bash
 ./build_all.sh
 ```
 
-Pour une seule langue (ici l'allemand), régénérer puis compiler :
-`python fr/make_fr_text.py --lang=de && python fr/import_fr_gfx.py --lang=de && python fr/patch_newgame_menu.py`, puis `./build.sh`.
+`NO_LANGS=1` garde les langues déjà générées, `NO_PREVIEWS=1` ne refait pas les images.
 
 ## Crédits
 
@@ -189,8 +197,9 @@ Pour une seule langue (ici l'allemand), régénérer puis compiler :
 
 - Testé dans un émulateur : intro complète, titre, nouvelle partie dans les
   deux ordres, passage entre les jeux, raccourci, icônes, avertissement,
-  codes automatiques, marqueurs de récompense, suivi des codes, barre en bas.
-- Suivi 100 % et cœurs sur la carte : testés dans les deux jeux par
+  codes automatiques, marqueurs de récompense, suivi des codes, barre en bas,
+  choix de la langue.
+- Écran Progression et cœurs sur la carte : testés dans les deux jeux par
   `fr/test_completion.py` (comptes, listes de ce qui manque, pages, cœurs
   affichés sur la carte), et joués sur console.
 - Le hack crossworld lui-même reste une preuve de concept (voir

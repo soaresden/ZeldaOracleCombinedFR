@@ -183,20 +183,6 @@
       }
     },
     {
-      "id": "secrets_tracker",
-      "group": "secrets",
-      "offset": "0x3ff8",
-      "default": true,
-      "fr": "Liste des codes",
-      "en": "List of secrets",
-      "frDesc": "Menu Start, 3e page : appuie sur A sur le sablier (Ages) ou l'emblème des saisons (Seasons).\nTu vois où en est chacun des 10 codes :\n- pas encore reçu\n- récompense à récupérer\n- Farore à voir\n- terminé\nDans la première aventure, la liste s'ouvre une fois celle-ci finie.",
-      "enDesc": "Start menu, 3rd page: press A on the hourglass (Ages) or the seasons emblem (Seasons).\nYou see where each of the 10 secrets stands:\n- not received yet\n- reward to collect\n- see Farore\n- complete\nIn the first adventure, the list opens once it is finished.",
-      "preview": {
-        "on": "secrets_tracker_on_{lang}.png",
-        "off": "secrets_tracker_off_{lang}.png"
-      }
-    },
-    {
       "id": "reward_markers",
       "group": "secrets",
       "offset": "0x3ff7",
@@ -232,10 +218,10 @@
       "hudFrDesc": "Menu Start, 3e page : appuie sur A sur les quarts de cœur.\nTu vois ce que tu as déjà, et le pourcentage total :\n- quarts et réceptacles de cœur\n- essences\n- anneaux\n- quête d'échange, et où aller ensuite\nA sur une ligne montre ce qui manque, avec la case de la carte.",
       "hudEnDesc": "Start menu, 3rd page: press A on the heart pieces.\nYou see what you already have, and the total percentage:\n- heart pieces and containers\n- essences\n- rings\n- trading sequence, and where to go next\nA on a row shows what is missing, with its map square.",
       "default": true,
-      "fr": "Compteur 100 %",
-      "en": "100% counter",
-      "frDesc": "Menu Start, 3e page : appuie sur A sur les quarts de cœur.\nTu vois ce que tu as déjà, et le pourcentage total :\n- quarts et réceptacles de cœur\n- essences\n- anneaux\n- quête d'échange, et où aller ensuite\n- codes entre les jeux\nA sur une ligne montre ce qui manque, avec la case de la carte.",
-      "enDesc": "Start menu, 3rd page: press A on the heart pieces.\nYou see what you already have, and the total percentage:\n- heart pieces and containers\n- essences\n- rings\n- trading sequence, and where to go next\n- secrets between the games\nA on a row shows what is missing, with its map square.",
+      "fr": "Écran Progression",
+      "en": "Progress screen",
+      "frDesc": "Un écran de plus dans le menu Start : Select, après la 3e page.\nTu vois ce que tu as déjà, et le pourcentage total :\n- quarts et réceptacles de cœur\n- essences\n- anneaux\n- quête d'échange, et où aller ensuite\n- codes entre les jeux\nA sur une ligne montre ce qui manque, avec la case de la carte, ou où en est chacun des 10 codes.",
+      "enDesc": "One more screen in the Start menu: Select, after the 3rd page.\nYou see what you already have, and the total percentage:\n- heart pieces and containers\n- essences\n- rings\n- trading sequence, and where to go next\n- secrets between the games\nA on a row shows what is missing, with its map square, or where each of the 10 secrets stands.",
       "preview": {
         "on": "completion_on_{lang}.png",
         "off": "completion_off_{lang}.png"
@@ -499,24 +485,6 @@
       }
     },
     {
-      "id": "hud_bottom",
-      "group": "look",
-      "offset": "0x3ff6",
-      "hudOffset": "0x3ff0",
-      "hudDefault": true,
-      "hudFrDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
-      "hudEnDesc": "Like Link's Awakening. Without this box, it stays at the top.",
-      "default": false,
-      "fr": "Barre d'état en bas",
-      "en": "Status bar at the bottom",
-      "frDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
-      "enDesc": "Like Link's Awakening. Without this box, it stays at the top.",
-      "preview": {
-        "on": "hud_bottom_on.png",
-        "off": "hud_bottom_off.png"
-      }
-    },
-    {
       "id": "title_combined",
       "group": "look",
       "offset": "0x3ff0",
@@ -528,6 +496,24 @@
       "preview": {
         "on": "title_combined_on.png",
         "off": "title_combined_off.png"
+      }
+    }
+  ],
+  "hudOptions": [
+    {
+      "id": "hud_bottom",
+      "group": "look",
+      "hudOffset": "0x3ff0",
+      "hudDefault": true,
+      "hudFrDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
+      "hudEnDesc": "Like Link's Awakening. Without this box, it stays at the top.",
+      "fr": "Barre d'état en bas",
+      "en": "Status bar at the bottom",
+      "frDesc": "Comme dans Link's Awakening. Sans cette case, elle reste en haut.",
+      "enDesc": "Like Link's Awakening. Without this box, it stays at the top.",
+      "preview": {
+        "on": "hud_bottom_on.png",
+        "off": "hud_bottom_off.png"
       }
     }
   ]

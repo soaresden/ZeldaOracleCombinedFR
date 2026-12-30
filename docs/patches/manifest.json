@@ -1,5 +1,5 @@
 {
-  "version": "2.3",
+  "version": "2.4",
   "source": {
     "ages": {
       "size": 2097152,
@@ -12,58 +12,63 @@
       "file": "Legend of Zelda, The - Oracle of Seasons (Europe) (En,Fr,De,Es,It).gbc"
     }
   },
+  "game": {
+    "file": "patches/zoc.bps",
+    "size": 1706434,
+    "targetCrc32": "46e4ffe2"
+  },
   "patches": {
     "en": {
       "file": "patches/en.bps",
-      "size": 515922,
-      "targetCrc32": "a29c6be2"
+      "size": 1706434,
+      "targetCrc32": "46e4ffe2"
     },
     "fr": {
       "file": "patches/fr.bps",
-      "size": 560601,
-      "targetCrc32": "67c489ee"
+      "size": 1706434,
+      "targetCrc32": "46e4ffe2"
     },
     "de": {
       "file": "patches/de.bps",
-      "size": 763977,
-      "targetCrc32": "6e0ae522"
+      "size": 1706434,
+      "targetCrc32": "46e4ffe2"
     },
     "it": {
       "file": "patches/it.bps",
-      "size": 697370,
-      "targetCrc32": "553f8323"
+      "size": 1706434,
+      "targetCrc32": "46e4ffe2"
     },
     "es": {
       "file": "patches/es.bps",
-      "size": 602332,
-      "targetCrc32": "3571a0e2"
+      "size": 1706434,
+      "targetCrc32": "46e4ffe2"
     }
   },
   "mbc3": {
     "en": {
       "file": "patches/mbc3-en.bps",
-      "size": 551492,
-      "targetCrc32": "67df342e"
+      "size": 555298,
+      "targetCrc32": "69bd3005"
     },
     "fr": {
       "file": "patches/mbc3-fr.bps",
-      "size": 552498,
-      "targetCrc32": "301c431a"
+      "size": 556310,
+      "targetCrc32": "0f7d46e1"
     },
     "de": {
       "file": "patches/mbc3-de.bps",
-      "size": 577821,
-      "targetCrc32": "813e93a2"
+      "size": 581695,
+      "targetCrc32": "0cff848d"
     },
     "it": {
       "file": "patches/mbc3-it.bps",
-      "size": 547717,
-      "targetCrc32": "c1f13ad3"
+      "size": 551553,
+      "targetCrc32": "5ae77f52"
     },
     "es": {
       "file": "patches/mbc3-es.bps",
-      "size": 558088,
-      "targetCrc32": "16165c70"
+      "size": 561873,
+      "targetCrc32": "73ba91cd"
     }
   }
 }
