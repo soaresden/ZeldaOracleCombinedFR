@@ -266,7 +266,7 @@ function auMenu(t) {
 }
 
 /* ---- Les sauvegardes ---- */
-const nomEtat = n => `${n}-${version}`;                 // un instant ne vaut que pour la langue et la version du jeu qui l'ont fait
+const nomEtat = n => `${n}-${version}`;                 // un instant ne vaut que pour la version du jeu qui l'a fait
 function garderPile() { jeu.pileChange = false; boite.ecrire('pile', enTexte(jeu.pile())); }
 /** L'instant présent, pour reprendre là où on s'est arrêté. */
 function garderAuto() { if (jeu) { garderPile(); boite.ecrire(nomEtat('auto'), enTexte(jeu.etat())); } }
@@ -379,18 +379,16 @@ function reculer() {
   else if (ouverte === 'pause') fermer();
   else if (jeu && ouverte) page('pause');
 }
-/** Les options changées : la partie continue au même endroit ; une autre langue repart de l'écran titre. */
+/** Les options changées : la partie continue au même endroit. */
 async function appliquerOptions() {
   garderConfig();
-  const memeLangue = JSON.parse(avantOptions).langue === config.langue, etat = jeu.etat(), pile = jeu.pile();
+  const etat = jeu.etat(), pile = jeu.pile();
   avantOptions = JSON.stringify(config);
   try {
     jeu.rom = await fabriquer();
-    jeu.naitre(); jeu.remettrePile(pile);
-    version = laVersion();
-    if (memeLangue) jeu.remettre(etat);
+    jeu.naitre(); jeu.remettrePile(pile); jeu.remettre(etat);
     garderAuto(); fermer();
-    dire(memeLangue ? dit('C’est réglé !', 'All set!') : dit('Le jeu repart dans l’autre langue', 'The game restarts in the other language'));
+    dire(dit('C’est réglé !', 'All set!'));
   } catch (e) { dire(e.message); }
 }
 let minuterie;
@@ -432,7 +430,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 document.addEventListener('touchstart', () => document.body.classList.remove('auclavier'), { passive: true });
 
 /* ---- En route ---- */
-const laVersion = () => config.langue + '-' + catalogue.manifeste.patches[config.langue].targetCrc32;
+const laVersion = () => 'zoc-' + catalogue.manifeste.game.targetCrc32;
 addEventListener('resize', ranger);
 ranger();
 (async () => {
@@ -440,7 +438,7 @@ ranger();
   await choisirCatalogue();
   const connu = lireConfig();
   await trouverLesJeux();
-  if (!connu) {                                             // la première fois : la langue et les options, avant de jouer
+  if (!connu) {                                             // la première fois : les options, avant de jouer
     lireConfig();                                           // (le bouton 🇬🇧/🇫🇷 a pu servir entre-temps)
     montrerFamilles(); page('options');
     $('#p-options .retour').hidden = true;

@@ -102,10 +102,10 @@ public class Jeu extends Activity {
         web.requestFocus();
     }
 
-    /** maj/manifest.json, maj/options.json, maj/fr.bps : ce qu'il y a sur la page web. (Appelé hors du fil de
+    /** maj/manifest.json, maj/options.json, maj/zoc.bps : ce qu'il y a sur la page web. (Appelé hors du fil de
         l'écran : on a le droit d'attendre le réseau. La page vérifie tout avant de s'en servir.) */
     static WebResourceResponse telecharger(String quoi) {
-        String u = quoi.equals("options.json") ? PAGE + quoi : quoi.equals("manifest.json") || quoi.matches("[a-z]{2}\\.bps") ? PAGE + "patches/" + quoi : null;
+        String u = quoi.equals("options.json") ? PAGE + quoi : quoi.equals("manifest.json") || quoi.equals("zoc.bps") ? PAGE + "patches/" + quoi : null;
         try {
             if (u == null) throw new IOException(quoi);
             HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();

@@ -1,4 +1,4 @@
-/* La ROM du joueur : ses deux jeux (Europe), demandés une fois et gardés, puis le patch de la langue choisie et
+/* La ROM du joueur : ses deux jeux (Europe), demandés une fois et gardés, puis le patch et
    les options, comme le fait la page web (docs/index.html). L'appli ne contient aucun jeu, seulement les patchs. */
 'use strict';
 const JEUX = { ages: 0x5933e3fa, seasons: 0xdbac1357 };
@@ -96,15 +96,15 @@ function montrerRoms() {
   }
 }
 
-/** Le jeu prêt : les deux ROM bout à bout, le patch de la langue, puis un octet par option et la somme de contrôle. */
-let nu = null;                                              // { langue, crc, rom } : patché, sans les options (changer une option va vite)
+/** Le jeu prêt : les deux ROM bout à bout, le patch, puis un octet par option et la somme de contrôle. */
+let nu = null;                                              // { crc, rom } : patché, sans les options (changer une option va vite)
 async function fabriquer() {
-  const l = config.langue, crc = parseInt(catalogue.manifeste.patches[l].targetCrc32, 16);
-  if (!nu || nu.langue !== l || nu.crc !== crc) {
-    const patch = await lePatch(l), source = new Uint8Array(4194304);
+  const crc = parseInt(catalogue.manifeste.game.targetCrc32, 16);
+  if (!nu || nu.crc !== crc) {
+    const patch = await lePatch(), source = new Uint8Array(4194304);
     if (!patch) throw new Error(dit('patch introuvable', 'patch not found'));
     source.set(jeux.ages, 0); source.set(jeux.seasons, 2097152);
-    nu = { langue: l, crc, rom: appliquerBps(source, patch) };
+    nu = { crc, rom: appliquerBps(source, patch) };
     if (crc !== u32(patch, patch.length - 8)) throw new Error(dit('patch d’une autre version', 'patch from another version'));
   }
   const rom = nu.rom.slice(), sig = parseInt(catalogue.options.signatureOffset, 16);

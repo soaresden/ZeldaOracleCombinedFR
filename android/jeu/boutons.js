@@ -57,7 +57,7 @@ let filme = 0, recule = false, filmDe = '';
 function lireVitesse(veut, compte) {
   const presse = veut.delete('avancer') && compte && !recule;
   if (!jeu) { veut.delete('reculer'); return; }
-  if (filmDe !== version) { film.length = 0; filmDe = version; }          // (autre langue, autre version : ces instants ne valent plus)
+  if (filmDe !== version) { film.length = 0; filmDe = version; }          // (autre version : ces instants ne valent plus)
   if (presse) dire('>>');
   jeu.presser(presse ? 4 : 1);
   const tenu = veut.delete('reculer') && compte, t = performance.now();

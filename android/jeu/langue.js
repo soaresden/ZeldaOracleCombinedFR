@@ -1,7 +1,7 @@
 'use strict';
 /* Les menus de l'appli : la langue du téléphone (français, sinon anglais), ou celle du bouton 🇬🇧/🇫🇷 (sb.lang).
    Dans la page, data-en porte l'anglais ; dans le code, dit('français', 'English').
-   La langue du jeu, elle, se choisit dans les options. */
+   La langue du jeu, elle, se choisit dans le jeu (menu Start, page Options). */
 let enFrancais = /^fr/i.test(localStorage.getItem('sb.lang') || navigator.language || '');
 const dit = (fr, en) => enFrancais ? fr : en;
 

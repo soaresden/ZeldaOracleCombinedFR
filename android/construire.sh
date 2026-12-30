@@ -7,7 +7,7 @@
 # toujours plus grand ; tiré de la version et de REVISION si on n'en donne pas (2.2.1, révision 1 -> 202011).   -essai : pour la mise au point
 # Réglages (settings) : ANDROID_HOME  APP_ID  APP_NAME  KEYSTORE  KEYSTORE_PASS_FILE  OUT
 # La clé doit rester la même : sans elle, Android refuse les mises à jour (elle n'est pas sur GitHub).
-REVISION=4     # +1 quand l'appli change sans que le jeu change de version (app-only change: add 1)
+REVISION=1     # +1 quand l'appli change sans que le jeu change de version (app-only change: add 1)
 set -e
 arret() { echo "$1" >&2; echo "(guide: android/README.md)" >&2; exit 1; }
 absolu() { case "$1" in ''|/*|[A-Za-z]:*) printf '%s' "$1";; *) printf '%s/%s' "$PWD" "$1";; esac; }
@@ -39,7 +39,7 @@ mkdir -p "$T/assets/jeu/patches" "$T/assets/jeu/previews" "$T/cls" "$T/dex"
 # La page de l'appli, et ce qu'elle partage avec la page web : les patchs, les options et leurs images
 cp -r jeu/. "$T/assets/jeu/"
 cp ../docs/options.json "$T/assets/jeu/"
-cp ../docs/patches/manifest.json ../docs/patches/{en,fr,de,it,es}.bps "$T/assets/jeu/patches/"
+cp ../docs/patches/manifest.json ../docs/patches/zoc.bps "$T/assets/jeu/patches/"
 cp ../docs/previews/*.{png,gif} "$T/assets/jeu/previews/"
 ! find "$T/assets" -iname '*.gb*' -o -iname '*.sav' | grep . || arret "Un jeu dans l'appli ? / a ROM inside the app?"
 

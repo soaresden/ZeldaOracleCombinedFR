@@ -77,9 +77,6 @@ b { color: #ffe882; font-weight: normal; }
 #lignes b { font-size: min(10px, 2.8vw); }
 #lignes span { font-size: 9px; min-height: 1.3em; }
 
-#langues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-#langues button { font-size: 7px; padding: 10px 0; background: rgba(0, 0, 0, .35); border-top-color: transparent; border-bottom-color: transparent; }
-#langues button.choisi { background: #e2801c; border-top-color: #ffd070; border-bottom-color: #8c3c08; }
 #familles { display: grid; gap: 6px; }
 #familles button { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; font-size: 10px; padding: 10px; }
 #familles button:nth-child(even) { background: #960a16; border-top-color: #e85c48; border-bottom-color: #540010; }
@@ -121,7 +118,6 @@ b { color: #ffe882; font-weight: normal; }
   #familles { grid-template-columns: 1fr 1fr; }
   #familles button:nth-child(even) { background: #480e80; border-top-color: #965cd6; border-bottom-color: #26064a; }
   #familles button:nth-child(4n+2), #familles button:nth-child(4n) { background: #960a16; border-top-color: #e85c48; border-bottom-color: #540010; }
-  #langues button { font-size: 9px; padding: 8px 0; }
   button.gros, label.gros { padding: 10px 8px; }
   #fam { grid-template-rows: minmax(0, 1fr); grid-template-columns: 1fr 1fr; }
   #liste { align-content: center; }
@@ -152,8 +148,7 @@ b { color: #ffe882; font-weight: normal; }
   button, .bouton { padding: 6px 6px; }
   button.gros, label.gros { padding: 7px 8px; font-size: 12px; }
   p { line-height: 1.45; font-size: 8px; }
-  .tete .retour, #langues button, #familles button { padding: 6px; }
-  #langues button { padding: 6px 0; }
+  .tete .retour, #familles button { padding: 6px; }
   .rom { padding: 5px; }
   #lignes { gap: 4px; }
   #lignes button { grid-template: 32px / 54px 1fr; }
