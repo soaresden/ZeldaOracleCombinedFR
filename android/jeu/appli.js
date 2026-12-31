@@ -187,6 +187,31 @@ function appliquer() {
 }
 function toutLacher() { doigts.clear(); clavier.clear(); sansStick.clear(); relaches.clear(); manette = new Set(); appliquer(); }
 
+/* ---- Glisser depuis le bord gauche ou droit : Retour, comme dans les autres applis ---- */
+// Android ne le fait pas à notre place : ses bords sont coupés (Jeu.java), sinon la croix ferait quitter le jeu. La page
+// le fait donc elle-même : partout dans les menus et, pendant le jeu, à toute hauteur où il n'y a pas de bouton.
+let glisse = null;
+function boutonACote(x, y) {
+  if (enMenu() || document.body.classList.contains('sansdoigts')) return false;
+  if (!zones) mesurer();
+  return Object.values(zones).some(z => (z.x < innerWidth / 2) === (x < innerWidth / 2) && Math.abs(y - z.y) < z.h * 1.45);
+}
+const FLECHE = document.createElement('div');
+FLECHE.id = 'fleche'; FLECHE.textContent = '<'; document.body.append(FLECHE);
+for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
+  document.addEventListener(nom, e => {
+    const t = e.changedTouches[0], sens = t.clientX < 28 ? 1 : t.clientX > innerWidth - 28 ? -1 : 0;
+    if (nom === 'touchstart') glisse = e.touches.length === 1 && sens && !boutonACote(t.clientX, t.clientY) ? { id: t.identifier, sens, x: t.clientX, y: t.clientY, loin: false } : null;
+    else if (glisse && t.identifier === glisse.id) {
+      const l = (t.clientX - glisse.x) * glisse.sens, h = Math.abs(t.clientY - glisse.y), fini = nom === 'touchend' && glisse.loin;
+      glisse.loin = l > 44 && l > h;                        // (revenir vers le bord avant de lâcher : on annule)
+      if (nom !== 'touchmove' || h > 60 && h > l) glisse = null;
+      if (fini) { if (reglages.vibre) boite.tic(); window.retour(); }
+    }
+    FLECHE.className = glisse && glisse.loin ? (glisse.sens > 0 ? 'vu' : 'vu adroite') : '';
+    if (glisse) FLECHE.style.top = glisse.y + 'px';
+  }, { passive: true });
+
 for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
   document.addEventListener(nom, e => {
     if (enMenu() || e.target.closest('#menu, #mot')) return;
@@ -195,7 +220,7 @@ for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
     if (jeu && jeu.marche && jeu.son.ctx.state !== 'running') jeu.son.reprendre();
     for (const t of e.changedTouches) {
       if (nom === 'touchstart') doigts.set(t.identifier, { x: t.clientX, y: t.clientY });
-      else if (nom === 'touchmove') { const d = doigts.get(t.identifier); if (d) { d.x = t.clientX; d.y = t.clientY; } }
+      else if (nom === 'touchmove') { const d = doigts.get(t.identifier); if (d && !(glisse && glisse.id === t.identifier)) { d.x = t.clientX; d.y = t.clientY; } }
       else doigts.delete(t.identifier);
     }
     appliquer();

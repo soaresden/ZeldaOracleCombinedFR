@@ -43,6 +43,7 @@ public class Jeu extends Activity {
     @Override protected void onCreate(Bundle etat) {
         super.onCreate(etat);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);   // la page va jusqu'aux bords, même à côté de l'appareil photo (d'office depuis Android 15)
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);   // (version d'essai)
         web = new WebView(this);
         web.setBackgroundColor(0xFF2A1450);
@@ -88,7 +89,7 @@ public class Jeu extends Activity {
             }
         });
 
-        if (Build.VERSION.SDK_INT >= 29)         // glisser depuis le bord ne doit pas quitter le jeu : la croix est là
+        if (Build.VERSION.SDK_INT >= 29)         // glisser depuis le bord ne doit pas quitter le jeu : la croix est là. La page fait elle-même ce « Retour »-là (appli.js)
             web.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
                 @Override public void onLayoutChange(View v, int g, int h, int d, int b, int a, int c, int e, int f) {
                     v.setSystemGestureExclusionRects(Collections.singletonList(new Rect(0, 0, d - g, b - h)));

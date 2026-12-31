@@ -137,6 +137,10 @@ b { color: #ffe882; font-weight: normal; }
   #lignes button { gap: 3px; padding: 2px; }
 }
 
+/* La petite flèche, quand on glisse depuis un bord : on peut lâcher */
+#fleche { position: fixed; left: 0; z-index: 9; width: 38px; height: 44px; margin-top: -22px; line-height: 44px; text-align: center; font-size: 18px; color: #ffe882; background: #140c24; border: 2px solid #ffe882; border-left: 0; border-radius: 0 12px 12px 0; transform: translateX(-110%); transition: transform .12s; pointer-events: none; }
+#fleche.adroite { left: auto; right: 0; border: 2px solid #ffe882; border-right: 0; border-radius: 12px 0 0 12px; transform: translateX(110%); }
+#fleche.vu { transform: none; }
 #mot { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%); background: #140c24; border: 2px solid #ffe882; border-radius: 7px; padding: 10px 12px; font-size: 10px; line-height: 1.5; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; }
 #mot.vu { opacity: 1; }
 #mot.vu button { pointer-events: auto; display: inline-block; margin-left: 10px; padding: 7px 9px; font-size: 10px; }
