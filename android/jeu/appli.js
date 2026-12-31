@@ -25,6 +25,7 @@ const reglages = Object.assign({ son: true, vibre: true, image: 'net' }, JSON.pa
 function ranger() {
   const r = window.devicePixelRatio || 1, cadre = document.documentElement.getBoundingClientRect();   // (innerWidth est arrondi)
   const W = Math.round(cadre.width * r), H = Math.round(cadre.height * r);
+  if (!W || !H) return;                                             // (l'appli s'ouvre parfois avant d'avoir une taille : « resize » suivra)
   const bord = c => { const d = document.createElement('div'); d.style.cssText = `position:fixed;visibility:hidden;height:env(safe-area-inset-${c})`; document.body.append(d); const h = d.offsetHeight * r; d.remove(); return h; };
   const haut = bord('top'), bas = bord('bottom'), gauche = bord('left'), droite = bord('right');
   // des pixels tous de la même taille ; Eagle, lui, peut remplir l'écran
