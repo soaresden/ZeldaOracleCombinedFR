@@ -118,6 +118,10 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
+2.4.2 - Fixed: in Ages, the background no longer turns into scrambled tiles
+      for a moment when Link travels through time (portals and harp tunes).
+      Display only: a 2.4.1 ROM is still fine. Android app: it could stay on a
+      black screen when starting. Thanks to Colibri78!
 2.4.1 - Fixed: in Seasons, the portal of the boss cave could no longer be
       found once the 3 chests of the Hero's Cave were open. It is now on the
       left as you come in. The Maku Seed no longer flashes on the 3rd page of
@@ -270,7 +274,8 @@ avec les textes et images europeens. Les 5 langues sont dans la ROM : le jeu
 demande la sienne, et la place de la barre, au premier demarrage (ensuite : menu
 Start, puis Select jusqu'a la page Options).
 
-Versions : 2.4.1 = Seasons : portail de la grotte des boss retrouve, a gauche en entrant
+Versions : 2.4.2 = Ages : le decor ne se brouille plus pendant les voyages dans le temps ;
+2.4.1 = Seasons : portail de la grotte des boss retrouve, a gauche en entrant
 dans la Grotte du Heros ; 2.4 = les 5 langues dans une seule ROM, choisies dans le jeu avec la
 place de la barre ; ecran Progression (compteur 100 % et liste des codes) avec
 Select, apres la 3e page ; lettres resserrees aussi dans le menu Start ; Grande
