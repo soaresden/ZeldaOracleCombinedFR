@@ -31,7 +31,7 @@ button:active, .bouton:active, label.gros:active { filter: brightness(1.3); }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .deux > :last-child, #zero { background: #960a16; border-top-color: #e85c48; border-bottom-color: #540010; }
 button.gros, label.gros { background: #e2801c; border-top-color: #ffd070; border-bottom-color: #8c3c08; font-size: 14px; padding: 14px 8px; }
-button.sur, .deux > button.sur { background: #ffe882; color: #540010; border-top-color: #fff; border-bottom-color: #8c5c08; }
+button.sur, .deux > button.sur, #zero.sur { background: #ffe882; color: #540010; border-top-color: #fff; border-bottom-color: #8c5c08; }
 button[disabled] { opacity: .35; }
 input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .auclavier :focus { outline: 3px solid #ffe882; outline-offset: 2px; }
