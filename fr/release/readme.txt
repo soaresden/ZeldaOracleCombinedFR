@@ -118,6 +118,11 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
+2.4.1 - Fixed: in Seasons, the portal of the boss cave could no longer be
+      found once the 3 chests of the Hero's Cave were open. It is now on the
+      left as you come in. The Maku Seed no longer flashes on the 3rd page of
+      the Start menu on the way to the Progress screen. Android app: swipe
+      from the left or right edge to go back. Thanks to Colibri78!
 2.4 - All 5 languages in one ROM: you choose yours, and the place of the
       status bar, in the game. The 100% counter and the list of secrets are now
       one Progress screen (Start menu: Select, after the 3rd page). File
@@ -265,7 +270,8 @@ avec les textes et images europeens. Les 5 langues sont dans la ROM : le jeu
 demande la sienne, et la place de la barre, au premier demarrage (ensuite : menu
 Start, puis Select jusqu'a la page Options).
 
-Versions : 2.4 = les 5 langues dans une seule ROM, choisies dans le jeu avec la
+Versions : 2.4.1 = Seasons : portail de la grotte des boss retrouve, a gauche en entrant
+dans la Grotte du Heros ; 2.4 = les 5 langues dans une seule ROM, choisies dans le jeu avec la
 place de la barre ; ecran Progression (compteur 100 % et liste des codes) avec
 Select, apres la 3e page ; lettres resserrees aussi dans le menu Start ; Grande
 Fee : plus de blocage avec plus de 16 coeurs ; prix des boutiques de Seasons, fenetre des graines,
