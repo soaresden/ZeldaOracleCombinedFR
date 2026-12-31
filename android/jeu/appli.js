@@ -15,7 +15,7 @@ const boite = window.Oracles || (() => {
     ecrire: (nom, t) => { try { localStorage.setItem('oracles-' + nom, t); } catch (e) { gros[nom] = t; } return true; },
     lire: nom => gros[nom] || localStorage.getItem('oracles-' + nom),
     exporter: (nom, t) => { const a = document.createElement('a'); a.href = 'data:application/octet-stream;base64,' + t; a.download = nom; a.click(); },
-    tic: () => {}, bas: () => {}
+    tic: () => {}, bas: () => {}, entree: () => {}
   };
 })();
 function relire(nom) { const t = boite.lire(nom); try { return t ? enOctets(t) : null; } catch (e) { return null; } }
@@ -185,7 +185,7 @@ function appliquer() {
   }
   if (neuve && reglages.vibre && doigts.size) boite.tic();
 }
-function toutLacher() { doigts.clear(); clavier.clear(); sansStick.clear(); manette = new Set(); appliquer(); }
+function toutLacher() { doigts.clear(); clavier.clear(); sansStick.clear(); relaches.clear(); manette = new Set(); appliquer(); }
 
 for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
   document.addEventListener(nom, e => {
@@ -206,20 +206,36 @@ const CLAVIER = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRigh
 for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   const t = CLAVIER[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (!t) return;
-  if (enMenu()) { if (nom === 'keydown' && t !== 'start' && !e.repeat) { e.preventDefault(); auMenu(t); } return; }
+  if (enMenu()) {
+    if (nom === 'keyup' || e.repeat) return;
+    if (t !== 'start') { e.preventDefault(); auMenu(t); return; }
+    const b = encadre();                                    // (Entrée appuie toute seule sur un bouton, mais pas sur un choix de fichier)
+    if (b && b.tagName === 'LABEL') { e.preventDefault(); b.click(); }
+    return;
+  }
   e.preventDefault();
   if (nom === 'keydown') clavier.add(t); else clavier.delete(t);
   appliquer();
 });
 // Une manette sans stick, que le navigateur ne voit pas : la coquille Android dit ses boutons (Jeu.java, dispatchKeyEvent).
-const sansStick = new Set(); let unSansStick = false;
-window.bouton = (i, oui) => { unSansStick = true; if (oui) sansStick.add(i); else sansStick.delete(i); };
+// Elle dit aussi ceux des manettes à stick : le navigateur les cache jusqu'au premier appui, qui serait perdu.
+// Un bouton relâché reste tenu jusqu'à la lecture suivante : même le plus court des appuis est vu.
+const sansStick = new Set(), relaches = new Set(); let unSansStick = false;
+const lesManettes = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean);
+window.bouton = (i, oui, stick) => {
+  if (!stick) unSansStick = true;
+  if (!oui) relaches.add(i); else if (!stick || !lesManettes().length) { sansStick.add(i); relaches.delete(i); }
+};
+/** Une manette dont le bouton Select envoie « Retour » : c'est Select dans le jeu, et un pas en arrière dans les menus.
+    Il ne sort jamais de l'appli, même sans jeu. */
+window.retourManette = oui => { if (oui && enMenu() && !attente && ouverte !== 'roms') reculer(); else window.bouton(8, oui); };
 let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
   const tenus = new Set(sansStick), pousse = new Set();     // (les numéros des boutons tenus ; le stick)
+  for (const i of relaches) sansStick.delete(i);
+  relaches.clear();
   let uneManette = unSansStick;
-  for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
-    if (!p) continue;
+  for (const p of lesManettes()) {
     uneManette = true;
     const [x = 0, y = 0] = p.axes;
     p.buttons.forEach((b, i) => { if (b.pressed) tenus.add(i); });
@@ -243,15 +259,24 @@ function lireManette() {
   if (veut.size && !document.body.classList.contains('sansdoigts')) { document.body.classList.add('sansdoigts'); ranger(); }
   if ([...veut].join() !== [...manette].join()) { manette = veut; appliquer(); }
 }
+/** Dans un menu, ce que la croix encadre. Au premier lancement, c'est d'office « Choisir les fichiers ». */
+const lesBoutons = () => [...document.querySelectorAll('.boite:not([hidden]) button:not([disabled]), .boite:not([hidden]) label')].filter(b => b.offsetParent && b.offsetWidth);
+const encadre = () => lesBoutons().find(b => b === document.activeElement) || (ouverte === 'roms' ? $('#p-roms label') : null);
+/** Appuyer dessus. Un fichier ne s'ouvre que sur une vraie touche ou un doigt, et la page ne fait que lire la manette :
+    l'appli envoie alors une vraie touche Entrée (lue plus haut, avec le clavier). */
+function appuyer(b) {
+  if (b.tagName === 'LABEL' && !(navigator.userActivation || {}).isActive) boite.entree(); else b.click();
+}
 /** Dans un menu : la croix va au bouton le plus proche, A appuie, B revient. */
 function auMenu(t) {
-  const p = $('.boite:not([hidden])'), tous = [...p.querySelectorAll('button:not([disabled]), label')].filter(b => b.offsetParent && b.offsetWidth);
-  if (t === 'B') { reculer(); return; }
-  let ici = tous.includes(document.activeElement) ? document.activeElement : null;
-  for (const l of tous) if (l.tagName === 'LABEL') l.tabIndex = -1;
-  if (t === 'A') { if (ici) ici.click(); return; }
-  if (!['up', 'down', 'left', 'right'].includes(t)) return;
+  const fleche = ['up', 'down', 'left', 'right'].includes(t), tous = lesBoutons(), b = encadre();
+  if (!tous.length) return;                                 // (le jeu se prépare)
   document.body.classList.add('auclavier');
+  if (ouverte === 'roms' && !fleche) t = 'A';               // (premier lancement : rien derrière, tous les boutons appuient)
+  if (t === 'B') { reculer(); return; }
+  if (t === 'A' && b) { appuyer(b); return; }
+  if (!fleche && t !== 'A') return;
+  const ici = tous.includes(document.activeElement) ? document.activeElement : null;
   if (!ici) { tous[0].focus(); return; }
   // le plus proche de ce côté-là, de bord à bord ; un bouton décalé de la ligne (ou de la colonne) passe après
   const r0 = ici.getBoundingClientRect(), debout = t === 'up' || t === 'down';
@@ -364,7 +389,7 @@ function page(nom) {
   oublierAttente();
   for (const b of document.querySelectorAll('.boite')) b.hidden = b.id !== 'p-' + nom;
   ouverte = nom; $('#voile').hidden = false;
-  if (document.body.classList.contains('auclavier')) { const b = $(`#p-${nom} button[data-page="${avant}"]`) || $('#p-' + nom + ' button:not(.retour):not([disabled])'); if (b) b.focus({ preventScroll: true }); }
+  if (document.body.classList.contains('auclavier')) { const b = $(`#p-${nom} button[data-page="${avant}"]`) || $(`#p-${nom} label.gros, #p-${nom} button:not(.retour):not([disabled])`); if (b) b.focus({ preventScroll: true }); }
 }
 function ouvrir() { if (!jeu || enMenu()) return; toutLacher(); jeu.arreter(); garderAuto(); montrerMaj(); avantOptions = JSON.stringify(config); page('pause'); }
 function fermer() {

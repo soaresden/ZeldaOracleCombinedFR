@@ -163,6 +163,11 @@ public class Jeu extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); } });
         }
 
+        /** Une vraie touche Entrée : la page n'ouvre un fichier que sur une touche ou un doigt, et une manette n'en est pas. */
+        @JavascriptInterface public void entree() {
+            runOnUiThread(new Runnable() { @Override public void run() { for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) web.dispatchKeyEvent(new KeyEvent(a, KeyEvent.KEYCODE_ENTER)); } });
+        }
+
         /** Donner un fichier à la personne : elle choisit où le ranger. */
         @JavascriptInterface public void exporter(final String nom, final String texte) {
             runOnUiThread(new Runnable() { @Override public void run() {
@@ -190,20 +195,46 @@ public class Jeu extends Activity {
         }
     }
 
-    /** La page ne voit que les manettes qui ont un stick. Les boutons des autres lui sont dits ici, avec les mêmes
-        numéros qu'une manette du navigateur ; leur croix arrive toute seule, comme les flèches d'un clavier. */
+    /** La page ne voit que les manettes qui ont un stick, et seulement après leur premier appui. Les boutons lui sont donc
+        dits ici, avec les mêmes numéros qu'une manette du navigateur ; elle ne garde que ceux qu'elle n'a pas vus
+        elle-même. La croix d'une manette sans stick arrive toute seule, comme les flèches d'un clavier. */
     static final int[] BOUTONS = {KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y,
         KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2,
         KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_BUTTON_THUMBL, KeyEvent.KEYCODE_BUTTON_THUMBR,
         0, 0, 0, 0, KeyEvent.KEYCODE_BUTTON_MODE};
+    /** Une manette, ou l'autre moitié d'une manette : ses touches « Retour » et « Accueil » sont parfois un appareil à
+        part, de la même marque et du même modèle. Un clavier complet n'en est une que s'il a un stick. */
+    static boolean manette(InputDevice d) {
+        if (d == null) return false;
+        for (int n : InputDevice.getDeviceIds()) {
+            InputDevice m = InputDevice.getDevice(n);
+            if (m != null && (m.getId() == d.getId() || d.getVendorId() != 0 && modele(m).equals(modele(d)))
+                && (m.supportsSource(InputDevice.SOURCE_JOYSTICK) || m.supportsSource(InputDevice.SOURCE_GAMEPAD) && m.getKeyboardType() != InputDevice.KEYBOARD_TYPE_ALPHABETIC)) return true;
+        }
+        return false;
+    }
+    static String modele(InputDevice d) { return d.getVendorId() + ":" + d.getProductId(); }
+    /** Le « Retour » d'une manette est son bouton Select : beaucoup de manettes pour Android n'en ont pas d'autre. Sauf
+        si elle a déjà montré un vrai Select, ou si elle fait partie d'une console : c'est alors le Retour d'Android. */
+    boolean retourEstSelect(InputDevice d) {
+        return !getPreferences(MODE_PRIVATE).getBoolean(modele(d), false) && (Build.VERSION.SDK_INT < 29 || d.isExternal());
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         InputDevice d = e.getDevice();
-        if (d == null || !d.supportsSource(InputDevice.SOURCE_JOYSTICK))
-            for (int i = 0; i < BOUTONS.length; i++)
-                if (BOUTONS[i] != 0 && BOUTONS[i] == e.getKeyCode()) {
-                    if (e.getRepeatCount() == 0) web.evaluateJavascript("window.bouton && bouton(" + i + "," + (e.getAction() == KeyEvent.ACTION_DOWN) + ")", null);
-                    return true;
-                }
+        boolean appui = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BUTTON_SELECT && appui && d != null) getPreferences(MODE_PRIVATE).edit().putBoolean(modele(d), true).apply();
+        // un bouton que personne n'a pris, Android le double d'une autre touche : A d'une Entrée, B d'un Retour. (La croix, on la garde.)
+        if ((e.getFlags() & KeyEvent.FLAG_FALLBACK) != 0 && (e.getKeyCode() < KeyEvent.KEYCODE_DPAD_UP || e.getKeyCode() > KeyEvent.KEYCODE_DPAD_RIGHT) && manette(d)) return true;
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && manette(d) && retourEstSelect(d)) {
+            if (e.getRepeatCount() == 0) web.evaluateJavascript("window.retourManette && retourManette(" + appui + ")", null);
+            return true;
+        }
+        boolean stick = d != null && d.supportsSource(InputDevice.SOURCE_JOYSTICK);
+        for (int i = 0; i < BOUTONS.length; i++)
+            if (BOUTONS[i] != 0 && BOUTONS[i] == e.getKeyCode()) {
+                if (e.getRepeatCount() == 0) web.evaluateJavascript("window.bouton && bouton(" + i + "," + appui + "," + stick + ")", null);
+                if (!stick) return true;
+            }
         return super.dispatchKeyEvent(e);
     }
 

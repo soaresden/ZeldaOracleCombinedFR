@@ -49,6 +49,10 @@ The APK is written to `out/livraisons/`. Its version is the one in `docs/patches
 - The language and the place of the status bar are chosen in the game itself: Start, then Select up to the Options page.
 - The four save slots belong to the patch they were made with. The `.sav` follows you everywhere.
 - Apps older than 2.4 look for one patch per language: `make_patches.py` still lists five, which are the same file.
+- Many gamepads made for Android send `Back` instead of `Select`: `Jeu.java` (`retourEstSelect`) turns it into Select, and into
+  one step back in the menus. The phone's own Back, a keyboard's, a handheld's, or that of a gamepad with a real Select stays Back.
+- A web page may open the file picker only from a real key or a finger. For a gamepad, `appuyer()` (`appli.js`) asks the shell
+  for a real Enter key.
 - To publish an update for the installed apps: change `VERSION`, run `python fr/make_patches.py`, push `docs/`.
 - When only the app changes, add 1 to `REVISION` in `construire.sh`: Android refuses an APK with a smaller number.
 
