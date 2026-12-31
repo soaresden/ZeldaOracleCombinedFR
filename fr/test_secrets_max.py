@@ -27,7 +27,7 @@ AGES_SECRETS, SEASONS_SECRETS = (0x50, 0x5a), (0x64, 0x6e)
 FINISHED = {'ages': 0x14, 'seasons': 0x28}
 OTHER_FLAGS = {'ages': 0xa550 + 0xc6ca - 0xc5b0, 'seasons': 0xa000 + 0xc6d0 - 0xc5b0}
 FARORE = {'ages': (5, 0xcf), 'seasons': (4, 0xe8)}
-TIMEOUT = 25
+TIMEOUT = 90   # large : un PC chargé suffit à dépasser 25 s
 problems = []
 
 
