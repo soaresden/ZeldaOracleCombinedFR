@@ -261,7 +261,6 @@
       "group": "full",
       "offset": "0x3fdb",
       "default": false,
-      "new": true,
       "fr": "Graines Gasha à distance",
       "en": "Gasha Seeds from afar",
       "frDesc": "Appuie sur A sur les Graines Gasha de l'inventaire : la liste de tes terres meubles s'ouvre, avec la carte.\n- plante et récolte de là, sans te déplacer\n- ennemis encore à battre : en rouge au début, en vert quand la noix est bientôt mûre\n- un message te prévient quand une noix est mûre\n- seulement les terres que tu as déjà trouvées",
@@ -290,7 +289,6 @@
       "group": "comfort",
       "offset": "0x3fd9",
       "default": true,
-      "new": true,
       "fr": "Anneaux évalués sur place",
       "en": "Rings appraised on the spot",
       "frDesc": "Quand tu reçois un anneau, le jeu propose de l'évaluer tout de suite, sans aller chez Vasu.\n- même prix que chez lui : 20 rubis\n- un anneau que tu as déjà : racheté 30 rubis\n- refusé, ou pas assez de rubis ? Plus tard : A sur les anneaux dans l'inventaire\n- à partir de ta première visite chez Vasu",
@@ -442,6 +440,35 @@
       }
     },
     {
+      "id": "us_rooms",
+      "group": "look",
+      "offset": "0x3ff8",
+      "default": 0,
+      "new": true,
+      "fr": "Salles d'Europe ou d'Amérique",
+      "en": "European or American rooms",
+      "frDesc": "Nintendo avait retouché quatre salles pour la version européenne.",
+      "enDesc": "Nintendo had changed four rooms for the European version.",
+      "choices": [
+        {
+          "value": 0,
+          "fr": "Europe",
+          "en": "Europe",
+          "frDesc": "- pas d'arbuste à côté du levier du pont (Ages)\n- d'autres meubles dans une maison (Ages)\n- un ennemi de moins dans deux donjons, un par jeu",
+          "enDesc": "- no bush next to the lever of the bridge (Ages)\n- other furniture in one house (Ages)\n- one enemy less in two dungeons, one per game",
+          "preview": "us_rooms_0.png"
+        },
+        {
+          "value": 1,
+          "fr": "Amérique",
+          "en": "America",
+          "frDesc": "- un arbuste à côté du levier du pont (Ages)\n- les meubles d'origine dans une maison (Ages)\n- un ennemi de plus dans deux donjons, un par jeu",
+          "enDesc": "- a bush next to the lever of the bridge (Ages)\n- the original furniture in one house (Ages)\n- one more enemy in two dungeons, one per game",
+          "preview": "us_rooms_1.png"
+        }
+      ]
+    },
+    {
       "id": "tight_text",
       "group": "look",
       "offset": "0x3fef",
@@ -474,7 +501,6 @@
       "group": "look",
       "offset": "0x3fda",
       "default": true,
-      "new": true,
       "fr": "Lettres et numéros autour de la carte",
       "en": "Letters and numbers around the map",
       "frDesc": "Colonnes A, B, C… et lignes 1, 2, 3… : pratique pour se repérer, ou pour dire à quelqu'un « c'est en H9 ».",

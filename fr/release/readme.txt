@@ -110,6 +110,9 @@ More to play:
 - Bombchus dropped by enemies, once you have had some [off]
 - Seed tree in Goron Mountain (Pegasus Seeds, Gale Seed destination) [off]
 Display and lettering:
+- European or American rooms: Nintendo had changed four rooms for Europe (a
+  bush next to a lever, the furniture of a house, one enemy in two dungeons)
+  [European]
 - Tight letters: dialogues take fewer lines [off]
 - Current game icon in the status bar [on]
 - Letters and numbers around the map [on]
@@ -118,6 +121,11 @@ Display and lettering:
 
 VERSION HISTORY
 ---------------
+2.5 - New setting: European or American rooms, for the four rooms Nintendo had
+      changed for Europe. Fixed, as in the European games: the boss Octogon
+      (Ages, dungeon 6) always appears; in the Hero's Cave of Ages, a block can
+      be pushed to leave the corner of the portal; chest and key icons are
+      right on the map of four dungeon rooms. A 2.4.3 ROM is still fine.
 2.4.3 - Fixed: in Ages, no more bush next to the lever of the bridge (as in the
       European game), the burnt bush of the Yoll Graveyard no longer grows back,
       and one house has the furniture of the European game. Small details: a
@@ -278,7 +286,10 @@ avec les textes et images europeens. Les 5 langues sont dans la ROM : le jeu
 demande la sienne, et la place de la barre, au premier demarrage (ensuite : menu
 Start, puis Select jusqu'a la page Options).
 
-Versions : 2.4.3 = Ages : plus d'arbuste a cote du levier du pont, et celui du cimetiere ne
+Versions : 2.5 = reglage Salles d'Europe ou d'Amerique ; comme dans les jeux europeens, le boss
+Octogone (Ages, donjon 6) apparait a coup sur, un bloc de la Grotte du Heros (Ages) se pousse pour
+sortir du coin du portail, icones de coffre et de cle justes sur le plan de quatre salles ;
+2.4.3 = Ages : plus d'arbuste a cote du levier du pont, et celui du cimetiere ne
 repousse plus une fois brule ;
 2.4.2 = Ages : le decor ne se brouille plus pendant les voyages dans le temps ;
 2.4.1 = Seasons : portail de la grotte des boss retrouve, a gauche en entrant

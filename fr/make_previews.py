@@ -58,6 +58,7 @@ TO_COMPLETION = ('oc6d1=04,oc70d=20,oc78b=20,oc913=20,oc6bf=01,oc616=0b,mc6c0=02
 # Entrée d'un donjon (4:24), et salle du portail des boss (4:04)
 TO_DUNGEON = 'mcc47=84,mcc48=24,mcc49=01,mcc4a=75,mcc4b=03,w250'
 TO_PORTAL = 'hup:24'
+TO_LEVER = 'mcc47=80,mcc48=54,mcc49=01,mcc4a=66,mcc4b=03,w250'        # le pont du levier (Ages)
 TO_BOSS_CAVE = 'mcc47=84,mcc48=04,mcc49=01,mcc4a=63,mcc4b=03,w250'
 MAP_REWARD ='oc6d1=04,oc6d2=10,m4000=00,oa676=40,m4000=01,mcbca=00,mcc02=00,w30,pselect,w90'
 
@@ -203,6 +204,8 @@ def main(langs):
         g.shot('full_completion_' + suffix).stop()
     g = Game(rom(base), {'boss_cave': False}).run(NEW_AGES + ',' + FINISHED + ',' + TO_BOSS_CAVE)
     g.run('hup:10,w60').shot('boss_cave_off').stop()
+    for n in (0, 1):
+        Game(rom(base), {'us_rooms': n}).run(NEW_AGES + ',' + TO_LEVER).shot('us_rooms_%d' % n).stop()
     # Porte vers l'autre jeu : par endroit, ouverte, fermée au début (doors_later), sans icônes
     for n, place in ((0, TO_VASU), (1, TO_FARORE)):
         Game(rom(base), {'doors_place': n}).run(NEW_AGES + ',' + place).shot('doors_place_%d' % n).stop()

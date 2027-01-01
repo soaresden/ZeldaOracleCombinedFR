@@ -114,6 +114,7 @@ de droite à Seasons (dans un des deux jeux, l'une des deux ramène en ville).
 | Des Missiles laissés par les ennemis | Une fois qu'on en a eu, les ennemis laissent parfois des Missiles (Bombchus) à la place de bombes. |
 | Arbre à graines au mont Goron | Dans Seasons : des Graines Pégase, et une arrivée de plus pour les Graines Vent. |
 | **Affichage et écriture** | |
+| Salles d'Europe ou d'Amérique | Nintendo avait retouché quatre salles pour l'Europe. Europe (par défaut) ou Amérique :<br>• l'arbuste à côté du levier du pont (Ages)<br>• les meubles d'une maison (Ages)<br>• un ennemi dans deux donjons, un par jeu |
 | Lettres resserrées | Les lettres se suivent sans grand vide entre elles : les dialogues tiennent sur moins de lignes, le texte du menu Start aussi. Le dessin des lettres ne change pas. Idée des versions Redux de ShadowOne333. |
 | Icône du jeu dans la barre | Sablier dans Ages, soleil dans Seasons, à côté des rubis. |
 | Barre d'état en bas | Se choisit **dans le jeu**, avec la langue. Comme dans Link's Awakening (en haut par défaut) : la barre est en bas partout où elle s'affiche (jeu, menu Start, évaluation des bagues, ondulations des voyages dans le temps) et le reste remonte. |

@@ -111,6 +111,7 @@ one to Seasons (in each game, one of them leads back to town).
 | Bombchus dropped by enemies | Once you have had some, enemies sometimes drop Bombchus instead of bombs. |
 | Seed tree in Goron Mountain | In Seasons: Pegasus Seeds, and one more destination for Gale Seeds. |
 | **Display and lettering** | |
+| European or American rooms | Nintendo had changed four rooms for Europe. Europe (default) or America:<br>• the bush next to the lever of the bridge (Ages)<br>• the furniture in one house (Ages)<br>• one enemy in two dungeons, one per game |
 | Tight letters | Letters follow each other without wide gaps: dialogues take fewer lines, and so does the text of the Start menu. The letters themselves are unchanged. An idea from ShadowOne333's Redux versions. |
 | Game icon in the status bar | Hourglass in Ages, sun in Seasons, next to the rupees. |
 | Status bar at the bottom | Chosen **in the game**, with the language. Like Link's Awakening (top by default): the bar is at the bottom wherever it shows (game, Start menu, ring appraisal, time travel ripples) and the rest moves up. |
