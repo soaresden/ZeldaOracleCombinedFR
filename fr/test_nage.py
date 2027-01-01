@@ -29,12 +29,12 @@ def play(game):
         m[A('wObtainedTreasureFlags') + t // 8] |= 1 << t % 8
     bad = 0
 
-    def swim(group, room, line, held):
+    def measure(group, room, line, held, wait):
         # (repartir d'une autre salle : Link y arrive toujours pareil)
         for g, s, pos in ((0, 0x8a, 0x45), (group, room, line << 4 | 1)):
             for k, v in (('wWarpDestGroup', 0x80 | g), ('wWarpDestRoom', s), ('wWarpDestPos', pos), ('wWarpTransition', 1), ('wWarpTransition2', 3)):
                 m[A(k)] = v
-            tick(150, False)
+            tick(150 + wait, False)
         where = m[A('wActiveGroup')], m[A('wActiveRoom')]
         if where != (group, room):
             return None
@@ -53,6 +53,12 @@ def play(game):
                 r.pb.button_release('right')
                 tick(8, False)
         return m[0xd00d] - x
+
+    def swim(group, room, line, held):
+        """la médiane de cinq mesures : après un changement de salle, l'émulateur et le jeu sont parfois décalés
+        d'une fraction d'image, un coup dure alors trois ou cinq images et la distance change (option active ou pas)"""
+        d = [measure(group, room, line, held, wait) for wait in ((0,) if held else (0, 7, 14, 21, 28))]
+        return None if None in d else sorted(d)[len(d) // 2]
 
     for name, group, room, line in PLACES[game]:
         d = {}
